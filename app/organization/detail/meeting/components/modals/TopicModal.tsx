@@ -32,7 +32,7 @@ interface TopicModalProps {
     keywords?: string[];
     summary?: string;
   } | null;
-  topicMetadataModelType: 'gpt' | 'local';
+  topicMetadataModelType: 'gpt' | 'local' | 'local-lfm';
   topicMetadataSelectedModel: string;
   topicMetadataMode: 'overwrite' | 'merge';
   topicMetadataLocalModels: Array<{ value: string; label: string }>;
@@ -1081,7 +1081,7 @@ export default function TopicModal({
                       <select
                         value={topicMetadataModelType}
                         onChange={(e) => {
-                          const newType = e.target.value as 'gpt' | 'local';
+                          const newType = e.target.value as 'gpt' | 'local' | 'local-lfm';
                           setTopicMetadataModelType(newType);
                           if (typeof window !== 'undefined') {
                             localStorage.setItem('topicMetadataGenerationModelType', newType);
@@ -1106,6 +1106,7 @@ export default function TopicModal({
                       >
                         <option value="gpt">GPT</option>
                         <option value="local">ローカル</option>
+                        <option value="local-lfm">ローカル（LFM）</option>
                       </select>
                     </label>
                     <label style={{ fontSize: '12px', color: '#6B7280', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '4px' }}>
@@ -1145,7 +1146,7 @@ export default function TopicModal({
                             <option value="gpt-4o">gpt-4o</option>
                             <option value="gpt-4o-mini">gpt-4o-mini</option>
                           </>
-                        ) : topicMetadataLocalModels.length === 0 ? (
+                        ) : (topicMetadataModelType === 'local' || topicMetadataModelType === 'local-lfm') && topicMetadataLocalModels.length === 0 ? (
                           <option>モデルが見つかりません</option>
                         ) : (
                           topicMetadataLocalModels.map((model) => (
