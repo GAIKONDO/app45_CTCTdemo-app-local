@@ -81,6 +81,9 @@ export function RAGSearchTab() {
         organizationId: filterParams.organizationId,
         entityType: filterParams.entityType,
         relationType: filterParams.relationType,
+        topicSemanticCategory: filterParams.topicSemanticCategory,
+        resultType: filterParams.resultType,
+        summaryType: filterParams.summaryType,
       });
       
       // グラフ表示用のデータを準備（タイムアウト付き）
@@ -145,6 +148,9 @@ export function RAGSearchTab() {
       searchFiltersHook.setSelectedOrganizationId(historyItem.filters.organizationId || '');
       searchFiltersHook.setEntityTypeFilter(historyItem.filters.entityType || 'all');
       searchFiltersHook.setRelationTypeFilter(historyItem.filters.relationType || 'all');
+      searchFiltersHook.setTopicSemanticCategory(historyItem.filters.topicSemanticCategory || '');
+      searchFiltersHook.setResultTypeFilter(historyItem.filters.resultType || 'all');
+      searchFiltersHook.setSummaryTypeFilter(historyItem.filters.summaryType || 'all');
     }
     searchHistoryHook.setShowHistory(false);
     // 検索を実行
@@ -180,6 +186,7 @@ export function RAGSearchTab() {
       organizationId: filters?.organizationId,
       entityType: filters?.entityType,
       relationType: filters?.relationType,
+      topicSemanticCategory: filters?.topicSemanticCategory,
     });
 
     console.log('[RAGSearchTab] 検索実行:', { query, searchFilters });
@@ -206,16 +213,38 @@ export function RAGSearchTab() {
     await handleSearchWithQuery(searchQuery);
   };
 
+  const filteredResults = useMemo(() => {
+    const allowedTypes = ['entity', 'relation', 'topic', 'incidentSummary'] as const;
+    const normalizeSectionType = (value?: string) => (value || '').toLowerCase().replace(/_/g, '-');
+
+    return ragSearchHook.searchResults.filter(result => {
+      if (!allowedTypes.includes(result.type as any)) {
+        return false;
+      }
+
+      if (searchFiltersHook.resultTypeFilter !== 'all' && result.type !== searchFiltersHook.resultTypeFilter) {
+        return false;
+      }
+
+      if (result.type === 'incidentSummary' && searchFiltersHook.summaryTypeFilter !== 'all') {
+        const sectionType = normalizeSectionType(result.incidentSummary?.sectionType);
+        return sectionType === searchFiltersHook.summaryTypeFilter;
+      }
+
+      return true;
+    });
+  }, [ragSearchHook.searchResults, searchFiltersHook.resultTypeFilter, searchFiltersHook.summaryTypeFilter]);
+
   // 結果のタイプ別にグループ化
   const groupedResults = useMemo(() => {
     const groups = {
-      entities: ragSearchHook.searchResults.filter(r => r.type === 'entity'),
-      relations: ragSearchHook.searchResults.filter(r => r.type === 'relation'),
-      topics: ragSearchHook.searchResults.filter(r => r.type === 'topic'),
-      summaries: ragSearchHook.searchResults.filter(r => r.type === 'incidentSummary'),
+      entities: filteredResults.filter(r => r.type === 'entity'),
+      relations: filteredResults.filter(r => r.type === 'relation'),
+      topics: filteredResults.filter(r => r.type === 'topic'),
+      summaries: filteredResults.filter(r => r.type === 'incidentSummary'),
     };
     return groups;
-  }, [ragSearchHook.searchResults]);
+  }, [filteredResults]);
 
   return (
     <>
@@ -255,6 +284,12 @@ export function RAGSearchTab() {
             onEntityTypeFilterChange={searchFiltersHook.setEntityTypeFilter}
             relationTypeFilter={searchFiltersHook.relationTypeFilter}
             onRelationTypeFilterChange={searchFiltersHook.setRelationTypeFilter}
+            topicSemanticCategory={searchFiltersHook.topicSemanticCategory}
+            onTopicSemanticCategoryChange={searchFiltersHook.setTopicSemanticCategory}
+            resultTypeFilter={searchFiltersHook.resultTypeFilter}
+            onResultTypeFilterChange={searchFiltersHook.setResultTypeFilter}
+            summaryTypeFilter={searchFiltersHook.summaryTypeFilter}
+            onSummaryTypeFilterChange={searchFiltersHook.setSummaryTypeFilter}
             dateFilterType={searchFiltersHook.dateFilterType}
             onDateFilterTypeChange={searchFiltersHook.setDateFilterType}
             dateRangeStart={searchFiltersHook.dateRangeStart}
@@ -272,10 +307,10 @@ export function RAGSearchTab() {
           />
 
           {/* 検索結果 */}
-          {ragSearchHook.searchResults.length > 0 && (
+          {filteredResults.length > 0 && (
             <div style={{ marginBottom: '24px' }}>
               <SearchResultsHeader
-                totalCount={ragSearchHook.searchResults.length}
+                totalCount={filteredResults.length}
                 groupedResults={groupedResults}
                 viewMode={viewMode}
                 onViewModeChange={setViewMode}
@@ -287,13 +322,13 @@ export function RAGSearchTab() {
                 onShowEmbeddingStats={modalHandlers.handleShowEmbeddingStats}
                 onShowDataQualityReport={modalHandlers.handleShowDataQualityReport}
                 onShowEvaluationPanel={modalHandlers.handleShowEvaluationPanel}
-                searchResults={ragSearchHook.searchResults}
+                searchResults={filteredResults}
               />
 
               {/* ビューモードに応じた表示 */}
               {viewMode === 'list' ? (
                 <SearchResultsList
-                  results={ragSearchHook.searchResults}
+                  results={filteredResults}
                   selectedResult={selectedResult}
                   onSelectResult={setSelectedResult}
                   onClearSelection={() => setSelectedResult(null)}
@@ -307,7 +342,7 @@ export function RAGSearchTab() {
                   graphEntities={graphEntities}
                   graphRelations={graphRelations}
                   isLoadingGraphData={isLoadingGraphData}
-                  searchResults={ragSearchHook.searchResults}
+                  searchResults={filteredResults}
                   onEntityClick={setSelectedResult}
                 />
               )}
@@ -323,7 +358,7 @@ export function RAGSearchTab() {
           )}
 
           {/* 検索前の説明 */}
-          {ragSearchHook.searchResults.length === 0 && !ragSearchHook.isSearching && (
+          {filteredResults.length === 0 && !ragSearchHook.isSearching && (
             <SearchEmptyState />
           )}
         </div>

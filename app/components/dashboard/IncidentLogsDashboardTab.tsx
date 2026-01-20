@@ -4,9 +4,8 @@ import { useState } from 'react';
 import { useIncidentLogsDashboard } from '@/app/hooks/useIncidentLogsDashboard';
 import { IncidentLogsStatisticsCards } from './IncidentLogsStatisticsCards';
 import { IncidentLogsFilters } from './IncidentLogsFilters';
-import { IncidentLogsTimeSeriesChart } from './IncidentLogsTimeSeriesChart';
-import { IncidentLogsCategoryAnalysis } from './IncidentLogsCategoryAnalysis';
-import { IncidentLogsResponsibleAnalysis } from './IncidentLogsResponsibleAnalysis';
+import { IncidentLogsResponsibleCountChart } from './IncidentLogsResponsibleCountChart';
+import { IncidentLogsCloseDurationChart } from './IncidentLogsCloseDurationChart';
 
 export function IncidentLogsDashboardTab() {
   const { 
@@ -19,10 +18,6 @@ export function IncidentLogsDashboardTab() {
     availableFilters,
   } = useIncidentLogsDashboard();
 
-  const [chartType, setChartType] = useState<'monthly' | 'weekly'>('monthly');
-  const [viewType, setViewType] = useState<'bar' | 'line'>('line');
-  const [selectedCategoryType, setSelectedCategoryType] = useState<'category1' | 'category2' | 'category3'>('category1');
-  const [selectedResponsibleType, setSelectedResponsibleType] = useState<'group' | 'person'>('group');
   const [showFilters, setShowFilters] = useState(false);
 
   if (loading) {
@@ -149,268 +144,21 @@ export function IncidentLogsDashboardTab() {
       {/* 統計サマリーカード */}
       <IncidentLogsStatisticsCards statistics={statistics} />
 
-      {/* 時系列チャート */}
-      <div style={{ marginTop: '32px' }}>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '16px',
-        }}>
-          <h3 style={{
-            fontSize: '18px',
-            fontWeight: '600',
-            color: '#1A1A1A',
-            margin: 0,
-          }}>
-            時系列分析
-          </h3>
-          <div style={{
-            display: 'flex',
-            gap: '8px',
-            alignItems: 'center',
-          }}>
-            <div style={{
-              display: 'flex',
-              gap: '8px',
-              backgroundColor: '#F3F4F6',
-              padding: '4px',
-              borderRadius: '6px',
-            }}>
-              <button
-                onClick={() => setChartType('monthly')}
-                style={{
-                  padding: '6px 12px',
-                  border: 'none',
-                  borderRadius: '4px',
-                  fontSize: '14px',
-                  fontWeight: chartType === 'monthly' ? '600' : '400',
-                  backgroundColor: chartType === 'monthly' ? '#FFFFFF' : 'transparent',
-                  color: chartType === 'monthly' ? '#1A1A1A' : '#6B7280',
-                  cursor: 'pointer',
-                  boxShadow: chartType === 'monthly' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                月別
-              </button>
-              <button
-                onClick={() => setChartType('weekly')}
-                style={{
-                  padding: '6px 12px',
-                  border: 'none',
-                  borderRadius: '4px',
-                  fontSize: '14px',
-                  fontWeight: chartType === 'weekly' ? '600' : '400',
-                  backgroundColor: chartType === 'weekly' ? '#FFFFFF' : 'transparent',
-                  color: chartType === 'weekly' ? '#1A1A1A' : '#6B7280',
-                  cursor: 'pointer',
-                  boxShadow: chartType === 'weekly' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-              >
-                週別
-              </button>
-            </div>
-            <div style={{
-              display: 'flex',
-              gap: '8px',
-              backgroundColor: '#F3F4F6',
-              padding: '4px',
-              borderRadius: '6px',
-            }}>
-              <button
-                onClick={() => setViewType('line')}
-                style={{
-                  padding: '6px 12px',
-                  border: 'none',
-                  borderRadius: '4px',
-                  fontSize: '14px',
-                  fontWeight: viewType === 'line' ? '600' : '400',
-                  backgroundColor: viewType === 'line' ? '#FFFFFF' : 'transparent',
-                  color: viewType === 'line' ? '#1A1A1A' : '#6B7280',
-                  cursor: 'pointer',
-                  boxShadow: viewType === 'line' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-                title="折れ線グラフ"
-              >
-                📈
-              </button>
-              <button
-                onClick={() => setViewType('bar')}
-                style={{
-                  padding: '6px 12px',
-                  border: 'none',
-                  borderRadius: '4px',
-                  fontSize: '14px',
-                  fontWeight: viewType === 'bar' ? '600' : '400',
-                  backgroundColor: viewType === 'bar' ? '#FFFFFF' : 'transparent',
-                  color: viewType === 'bar' ? '#1A1A1A' : '#6B7280',
-                  cursor: 'pointer',
-                  boxShadow: viewType === 'bar' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                  transition: 'all 0.2s ease',
-                }}
-                title="棒グラフ"
-              >
-                📊
-              </button>
-            </div>
-          </div>
+      {/* 担当者別件数 + クローズまでの期間 */}
+      <div style={{
+        marginTop: '32px',
+        display: 'flex',
+        gap: '24px',
+        flexWrap: 'wrap',
+      }}>
+        <div style={{ flex: '1 1 320px' }}>
+          <IncidentLogsResponsibleCountChart incidentLogs={incidentLogs} />
         </div>
-        <IncidentLogsTimeSeriesChart
-          incidentLogs={incidentLogs}
-          chartType={chartType}
-          viewType={viewType}
-        />
+        <div style={{ flex: '1 1 320px' }}>
+          <IncidentLogsCloseDurationChart incidentLogs={incidentLogs} />
+        </div>
       </div>
 
-      {/* カテゴリ分析 */}
-      <div style={{ marginTop: '32px' }}>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '16px',
-        }}>
-          <h3 style={{
-            fontSize: '18px',
-            fontWeight: '600',
-            color: '#1A1A1A',
-            margin: 0,
-          }}>
-            カテゴリ分析
-          </h3>
-          <div style={{
-            display: 'flex',
-            gap: '8px',
-            backgroundColor: '#F3F4F6',
-            padding: '4px',
-            borderRadius: '6px',
-          }}>
-            <button
-              onClick={() => setSelectedCategoryType('category1')}
-              style={{
-                padding: '6px 12px',
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '14px',
-                fontWeight: selectedCategoryType === 'category1' ? '600' : '400',
-                backgroundColor: selectedCategoryType === 'category1' ? '#FFFFFF' : 'transparent',
-                color: selectedCategoryType === 'category1' ? '#1A1A1A' : '#6B7280',
-                cursor: 'pointer',
-                boxShadow: selectedCategoryType === 'category1' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              カテゴリ1
-            </button>
-            <button
-              onClick={() => setSelectedCategoryType('category2')}
-              style={{
-                padding: '6px 12px',
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '14px',
-                fontWeight: selectedCategoryType === 'category2' ? '600' : '400',
-                backgroundColor: selectedCategoryType === 'category2' ? '#FFFFFF' : 'transparent',
-                color: selectedCategoryType === 'category2' ? '#1A1A1A' : '#6B7280',
-                cursor: 'pointer',
-                boxShadow: selectedCategoryType === 'category2' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              カテゴリ2
-            </button>
-            <button
-              onClick={() => setSelectedCategoryType('category3')}
-              style={{
-                padding: '6px 12px',
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '14px',
-                fontWeight: selectedCategoryType === 'category3' ? '600' : '400',
-                backgroundColor: selectedCategoryType === 'category3' ? '#FFFFFF' : 'transparent',
-                color: selectedCategoryType === 'category3' ? '#1A1A1A' : '#6B7280',
-                cursor: 'pointer',
-                boxShadow: selectedCategoryType === 'category3' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              カテゴリ3
-            </button>
-          </div>
-        </div>
-        <IncidentLogsCategoryAnalysis
-          incidentLogs={incidentLogs}
-          categoryType={selectedCategoryType}
-        />
-      </div>
-
-      {/* 担当者/グループ分析 */}
-      <div style={{ marginTop: '32px' }}>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '16px',
-        }}>
-          <h3 style={{
-            fontSize: '18px',
-            fontWeight: '600',
-            color: '#1A1A1A',
-            margin: 0,
-          }}>
-            担当者/グループ分析
-          </h3>
-          <div style={{
-            display: 'flex',
-            gap: '8px',
-            backgroundColor: '#F3F4F6',
-            padding: '4px',
-            borderRadius: '6px',
-          }}>
-            <button
-              onClick={() => setSelectedResponsibleType('group')}
-              style={{
-                padding: '6px 12px',
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '14px',
-                fontWeight: selectedResponsibleType === 'group' ? '600' : '400',
-                backgroundColor: selectedResponsibleType === 'group' ? '#FFFFFF' : 'transparent',
-                color: selectedResponsibleType === 'group' ? '#1A1A1A' : '#6B7280',
-                cursor: 'pointer',
-                boxShadow: selectedResponsibleType === 'group' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              担当グループ
-            </button>
-            <button
-              onClick={() => setSelectedResponsibleType('person')}
-              style={{
-                padding: '6px 12px',
-                border: 'none',
-                borderRadius: '4px',
-                fontSize: '14px',
-                fontWeight: selectedResponsibleType === 'person' ? '600' : '400',
-                backgroundColor: selectedResponsibleType === 'person' ? '#FFFFFF' : 'transparent',
-                color: selectedResponsibleType === 'person' ? '#1A1A1A' : '#6B7280',
-                cursor: 'pointer',
-                boxShadow: selectedResponsibleType === 'person' ? '0 1px 2px rgba(0,0,0,0.1)' : 'none',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              担当者
-            </button>
-          </div>
-        </div>
-        <IncidentLogsResponsibleAnalysis
-          incidentLogs={incidentLogs}
-          analysisType={selectedResponsibleType}
-        />
-      </div>
     </div>
   );
 }

@@ -5,6 +5,9 @@ export function useSearchFilters() {
   const [selectedOrganizationId, setSelectedOrganizationId] = useState<string>('');
   const [entityTypeFilter, setEntityTypeFilter] = useState<string>('all');
   const [relationTypeFilter, setRelationTypeFilter] = useState<string>('all');
+  const [topicSemanticCategory, setTopicSemanticCategory] = useState<string>('');
+  const [resultTypeFilter, setResultTypeFilter] = useState<string>('all');
+  const [summaryTypeFilter, setSummaryTypeFilter] = useState<string>('all');
   const [showFilters, setShowFilters] = useState(false);
   const [dateFilterType, setDateFilterType] = useState<'none' | 'created' | 'updated'>('none');
   const [dateRangeStart, setDateRangeStart] = useState<string>('');
@@ -32,6 +35,9 @@ export function useSearchFilters() {
     setSelectedOrganizationId('');
     setEntityTypeFilter('all');
     setRelationTypeFilter('all');
+    setTopicSemanticCategory('');
+    setResultTypeFilter('all');
+    setSummaryTypeFilter('all');
     setDateFilterType('none');
     setDateRangeStart('');
     setDateRangeEnd('');
@@ -44,6 +50,9 @@ export function useSearchFilters() {
       organizationId: selectedOrganizationId || undefined,
       entityType: entityTypeFilter !== 'all' ? entityTypeFilter : undefined,
       relationType: relationTypeFilter !== 'all' ? relationTypeFilter : undefined,
+      topicSemanticCategory: topicSemanticCategory || undefined,
+      resultType: resultTypeFilter !== 'all' ? resultTypeFilter : undefined,
+      summaryType: summaryTypeFilter !== 'all' ? summaryTypeFilter : undefined,
       dateFilterType,
       dateRangeStart: dateRangeStart || undefined,
       dateRangeEnd: dateRangeEnd || undefined,
@@ -81,6 +90,7 @@ export function useSearchFilters() {
     organizationId?: string;
     entityType?: string;
     relationType?: string;
+    topicSemanticCategory?: string;
   }) => {
     const filterParams = getFilterParams();
     const dateFilters = getDateFilters();
@@ -89,6 +99,7 @@ export function useSearchFilters() {
       organizationId: overrideFilters?.organizationId || filterParams.organizationId,
       entityType: overrideFilters?.entityType || filterParams.entityType,
       relationType: overrideFilters?.relationType || filterParams.relationType,
+      topicSemanticCategory: overrideFilters?.topicSemanticCategory || filterParams.topicSemanticCategory,
       ...dateFilters,
       filterLogic: filterParams.filterLogic,
     };
@@ -101,6 +112,12 @@ export function useSearchFilters() {
     setEntityTypeFilter,
     relationTypeFilter,
     setRelationTypeFilter,
+    topicSemanticCategory,
+    setTopicSemanticCategory,
+    resultTypeFilter,
+    setResultTypeFilter,
+    summaryTypeFilter,
+    setSummaryTypeFilter,
     showFilters,
     setShowFilters,
     dateFilterType,

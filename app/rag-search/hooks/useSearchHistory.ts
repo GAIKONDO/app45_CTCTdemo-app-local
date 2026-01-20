@@ -33,6 +33,9 @@ export function useSearchHistory() {
       organizationId?: string;
       entityType?: string;
       relationType?: string;
+      topicSemanticCategory?: string;
+      resultType?: string;
+      summaryType?: string;
     }
   ) => {
     if (typeof window === 'undefined') return;
@@ -104,13 +107,12 @@ export function useSearchHistory() {
       e.preventDefault();
     }
     if (typeof window === 'undefined') return;
-    if (window.confirm('すべての検索履歴を削除しますか？')) {
-      try {
-        setSearchHistory([]);
-        localStorage.setItem('ragSearchHistory', JSON.stringify([]));
-      } catch (error) {
-        console.error('検索履歴の全削除エラー:', error);
-      }
+    try {
+      setSearchHistory([]);
+      localStorage.removeItem('ragSearchHistory');
+      setShowHistory(false);
+    } catch (error) {
+      console.error('検索履歴の全削除エラー:', error);
     }
   };
 

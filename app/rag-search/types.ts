@@ -6,6 +6,9 @@ export interface SearchHistory {
     organizationId?: string;
     entityType?: string;
     relationType?: string;
+    topicSemanticCategory?: string;
+    resultType?: string;
+    summaryType?: string;
   };
 }
 
@@ -15,6 +18,9 @@ export interface FilterPreset {
     organizationId?: string;
     entityType?: string;
     relationType?: string;
+    topicSemanticCategory?: string;
+    resultType?: string;
+    summaryType?: string;
     dateFilterType?: 'none' | 'created' | 'updated';
     dateRangeStart?: string;
     dateRangeEnd?: string;
