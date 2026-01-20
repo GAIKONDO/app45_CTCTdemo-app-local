@@ -1,0 +1,2989 @@
+<html xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"><head>
+<script src="../../ecl.js"></script>
+<script src="../../iine.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>2251513047_TableauServerのフェールオーバーについて</title>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:Order msdt:dt="string">655900.000000000</mso:Order>
+<mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
+<mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
+<mso:TemplateUrl msdt:dt="string"></mso:TemplateUrl>
+<mso:ContentTypeId msdt:dt="string">0x010100EA36518E1E21534EBFC135EB6658DFBB</mso:ContentTypeId>
+<mso:TriggerFlowInfo msdt:dt="string"></mso:TriggerFlowInfo>
+<mso:_SourceUrl msdt:dt="string"></mso:_SourceUrl>
+<mso:_SharedFileIndex msdt:dt="string"></mso:_SharedFileIndex>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head><body onLoad="init()">
+
+<DIV onclick="return _pprConsumeClick(event);" onkeypress="return false;" onkeyup="return false;" id=_pprBlockingDiv onkeydown="return false;" style="CURSOR: wait; HEIGHT: 0px; WIDTH: 0px; POSITION: absolute; LEFT: 0px; TOP: 0px"></DIV>
+<DIV id=_uixDownload class=x38 style="BEHAVIOR: url(#default#download)"></DIV>
+
+<SPAN id=_pprPageContent>
+<FORM id=DefaultFormName style="MARGIN: 0px" method=post name=DefaultFormName action=/OA_HTML/OA.jsp?page=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG&amp;language_code=JA&amp;searchType=customize&amp;fwkQBSearchTypeSource=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG__QueryRN__20009&amp;_ti=1428461952&amp;retainAM=N&amp;addBreadCrumb=N&amp;oapc=7&amp;oas=muamd9E5vWdwNkrvhUG79A..><INPUT id=_AM_TX_ID_FIELD type=hidden value=1 name=_AM_TX_ID_FIELD><INPUT id=_FORM type=hidden value=DefaultFormName name=_FORM><SPAN id=lovHFCId><INPUT id=lovAutoClearHFInputIncidentNum type=hidden value=N name=lovAutoClearHFInputIncidentNum>
+
+<INPUT id=lovCriteriaHiddenFieldInputIncidentNum type=hidden value=InputIncidentNum name=lovCriteriaHiddenFieldInputIncidentNum><INPUT id=lovPassiveCriteriaHFInputIncidentNum type=hidden name=lovPassiveCriteriaHFInputIncidentNum><INPUT id=BASE_FORM_NAME type=hidden value=DefaultFormName name=BASE_FORM_NAME><INPUT id=lovOnClickJSHiddenFieldInputIncidentNum type=hidden name=lovOnClickJSHiddenFieldInputIncidentNum><INPUT id=lovOnClickJSExecutedHiddenFieldInputIncidentNum type=hidden value=N name=lovOnClickJSExecutedHiddenFieldInputIncidentNum><INPUT id=lovJSHiddenFieldInputIncidentNum type=hidden name=lovJSHiddenFieldInputIncidentNum></SPAN><SPAN id=PageLayoutRN>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap>
+<TABLE cellSpacing=2 cellPadding=0 width="1%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD></TR>
+<TR>
+<TD vAlign=top noWrap></TD></TR></TBODY></TABLE></TD>
+<TD style="POSITION: relative; PADDING-BOTTOM: 8px; Z-INDEX: 10" vAlign=bottom align=right>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="OA.jsp?_rc=FNDPORTALRELEASEAM&amp;_ri=0&amp;retainAM=N&amp;_ti=1428461952&amp;oapc=7&amp;menu=Y&amp;oas=k8AvjQE4-Zsb1BmAhef9XA.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OALogout.jsp?menu=Y"></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OA.jsp?page=/oracle/apps/fnd/preferences/webui/PreferencesPG&amp;retainAM=Y&amp;_ti=1428461952&amp;oapc=7&amp;menu=Y&amp;addBreadCrumb=S&amp;OAPF=Y&amp;oas=bkXcYXQ9bOg7KWFDcd0gpg.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD width="100%" colSpan=2>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD width="100%">
+
+</TD>
+<TD></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<DIV>
+
+
+<DIV>
+<DIV class=x63>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H1 class=x18>サービス要求Q&amp;A時系列表示</H1></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR vAlign=top>
+<TD width="100%"></TD>
+<TD noWrap>
+<TABLE id=ButtonBarRN2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2 href="#"></A></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD>
+
+</TD></TR></TBODY></TABLE>
+
+
+<SPAN id=QATimeListHeaderRN>
+
+
+
+<TABLE id=SearchQAListHeader cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=7 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>検索条件入力</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=SearchQAContents cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=InputIncidentNum__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top noWrap>
+
+
+
+
+
+<SPAN id=InputIncidentNum__xc_0><INPUT onchange="return _LovInputVTF('InputIncidentNum',0,_getInputField(event),1,1);" onkeypress="return _submitOnEnter(event, 'DefaultFormName');" id=InputIncidentNum class=x4 value=2251513047 name=InputIncidentNum>
+
+</A></SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'SEARCHQA\',source:\'SearchButton\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'SearchButton\'});return false',this,event,true)" id=SearchButton href="#"></A></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+
+
+<SPAN id=RowSeparator>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=11></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+
+<TABLE id=QATimeListHeader1 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>サービス要求情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD><SPAN id=QATimeListContents1>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=IncidentNumber__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentNumber>2251513047</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=GroupName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当グループ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=GroupName>Tableauグループ</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=IncidentStatus__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentStatus>クローズ</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=Summary__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>問題要約</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Summary>TableauServerのフェールオーバーについて</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=ResourceName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=ResourceName>四井　五郎 (3191310)</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=QATimeListHeader2 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>製品情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=QATimeListContents2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category1Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ１</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category1Name>Tableau</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category2Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ２</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category2Name>Server</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category3Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ３</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category3Name></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+<SPAN id=QueryRN><SPAN id=ResultsTableRN>
+<TABLE cellSpacing=0 cellPadding=0 width="95%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE class=x1h border=3 cellSpacing=0 cellPadding=1 width="100%">
+<TBODY>
+<TR>
+<TH id=ResultsColumn2 class=x1r width="30%" scope=col><SPAN id=sortableHeader2 class=x24>QA情報
+
+</SPAN></TH>
+<TH id=ResultsColumn3 class="x1r x4m" scope=col><SPAN id=sortableHeader3 class=x24>内容</SPAN></TH></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:0>
+<TD id=ResultsTableRN:SpacerCell1:0>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:0 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:0 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:0 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:0 title=作成日>2014/04/09 19:50:47</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:0 title=作成完了日>2014/04/10 09:43:05</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:0 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:0 title=最終更新日>2014/04/10 09:43:05</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:0 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:0 title=添付>有</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:0>
+<TD id=ResultsTableRN:SpacerCell2:0>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:0 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:0 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:0 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:0><BR><PRE>Tableau Serverにて、ゲートウェイ機能のフェールオーバーが出来ましたが、フェールバックができない状況です。詳細は添付ファイルを解凍していただき、question_20140409.txtに問い合わせ内容を記しておりまので、ご確認及びご回答いただけますようお願い申し上げます。
+
+※添付いただいたお問い合わせ内容をIPアドレスの一部をマスクし貼付させていただきました。
+*****
+【お問い合わせ内容】
+
+Tableau Serverの冗長構成（フェールーオーバー）を同梱している
+「tbgw01_メンテ画面_01.png」のようにしています。
+
+tbgw02というサーバをバックアッププライマリの設定を行い、
+管理者ガイドをもとにフェールオーバーを行い、現在ゲートウェイ
+機能はtbgw02となっています。
+
+フェールバックをしようと、tbgw01に対して、再インストールを行い、
+バックアッププライマリの設定を行った後に、tbws02に対して
+シャットダウンを行い、tbgw01に対して以下のフェールオーバーの
+コマンドを投入しましたが、エラーとなります。
+
+
+D:\tableau\Tableau Server\8.1\bin&gt;tabadmin failoverprimary --primary ***.***.**.5
+  *** Error: Workers not responding: ***.***.**.7
+
+注）***.***.**.5→tbgw01
+
+
+　***.***.**.7に対して、tbgw01からpingは通ってます。Windows
+FireWallは無効にしていますので、通信を遮断している状況では
+ありません。
+
+　なお、日本語の管理者ガイドは8.1.3であり、8.1.4ではそもそも
+tabadmin failoverprimaryの操作方法も違っております。(8.1.4では
+-secondaryを指定するとエラーとなりました)
+
+　そこで、8.1.4でのゲートウェイのフェールオーバーの操作手順に
+ついて詳細に教えていだけないでしょうか。その手順もとにして、
+tbgw01にゲートウェイ機能を持たせたい（最初の状態に戻したい）と
+思ってます。
+
+　以上、よろしくお願い致します。
+
+
+--------------------------------------------------------------------
+【契約番号】: 21387
+
+【製品名】: Tableau Server
+【製品バージョン】: 8.1.4
+【Build Number】:
+【製品の言語】：English
+【データソース製品およびバージョン】:
+【OSおよびバージョン】: Windows Server 2008 R2 Standard Edition SP1
+
+--------------------------------------------------------------------
+*****
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:1>
+<TD id=ResultsTableRN:SpacerCell1:1>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:1 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:1 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:1 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:1 title=作成日>2014/04/10 09:35:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:1></SPAN><BR></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:1 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:1 title=最終更新日>2014/04/10 09:35:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:1 title=ステータス>登録ミス</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:1 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:1>
+<TD id=ResultsTableRN:SpacerCell2:1>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:1 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:1 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:1 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:1><BR><PRE>-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+    添付ファイルがあります。
+
+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+Tableau Serverにて、ゲートウェイ機能のフェールオーバーが出来ましたが、フェールバックができない状況です。詳細は添付ファイルを解凍していただき、question_20140409.txtに問い合わせ内容を記しておりまので、ご確認及びご回答いただけますようお願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:2>
+<TD id=ResultsTableRN:SpacerCell1:2>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:2 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:2 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:2 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:2 title=作成日>2014/04/10 09:43:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:2 title=作成完了日>2014/04/10 09:43:49</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:2 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:2 title=最終更新日>2014/04/10 09:45:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:2 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:2 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:2>
+<TD id=ResultsTableRN:SpacerCell2:2>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:2 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:2 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:2 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:2><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+本件は 四井 が担当させていだきます。よろしくお願いいたします。
+
+ご連絡いただきました内容について、調査・確認を行います。
+恐縮ではございますが、しばらくお時間いただけますようお願いいたします。
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:3>
+<TD id=ResultsTableRN:SpacerCell1:3>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:3 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:3 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:3 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:3 title=作成日>2014/04/10 11:25:11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:3 title=作成完了日>2014/04/30 16:02:54</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:3 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:3 title=最終更新日>2014/04/30 16:02:54</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:3 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:3 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:3>
+<TD id=ResultsTableRN:SpacerCell2:3>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:3 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:3 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:3 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:3><BR><PRE>[memo]
+★★調査メモ★★
+■環境
+【製品名】: Tableau Server
+【製品バージョン】: 8.1.4
+【Build Number】:
+【製品の言語】：English
+【データソース製品およびバージョン】:
+【OSおよびバージョン】: Windows Server 2008 R2 Standard Edition SP1
+
+＜構成＞
+  プライマリ：tbgw01(192.168.27.5) / バックアッププライマリ: tbgw02(192.168.27.6)
+    |-- tbws01 192.168.27.7 ←Tableau Workerをインストール
+    |-- tbws02 192.168.27.8 ←Tableau Workerをインストール
+
+■検証
+○実際にできるか確認
+・メーカー回答より、マニュアルの手順どおり。再度、戻すには再度フェールオーバーで
+  特別な手順はないとのこと。
+
+＜検証環境構成＞
+プライマリ：PRIM(192.168.2.63) / バックアッププライマリ: BKPRIM(192.168.2.64)
+    |-- WORKER 192.168.2.62 ←Tableau Workerをインストール / AD
+
+※分散構成、Workerとのフェールオーバー構成は割愛（マニュアル通りに実施）
+＊事前確認＊
+→Tableau Serverのサイトから管理者→メンテナンスにて、
+  以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認
+  PRIM
+    192.168.2.62
+
+1.プライマリ・バックアッププライマリのHA構成を設定
+  『バックアッププライマリの設定→バックアッププライマリの作成』の
+  手順1から手順8実施
+
+  PRIM(192.168.2.63)
+  手順1.   tabadmin stop
+  手順2,3. tabadmin failoverprimary --primary 192.168.2.63,192.168.2.64
+  手順4.   tabsvc.yml を PRIM -&gt; BKPRIMにコピー(任意の場所)  tabsvc.yml.1_prm_cpysrc
+  BKPRIM(192.168.2.64)
+  手順5.   コピーしたtabsvc.ymlを編集 tabsvc.yml.3_bkprm_aftedit(オリジナルのバックアップ tabsvc.yml.2_bkprm_org）
+           修正前）worker.hosts: PRIM, 192.168.2.62
+           修正後）worker.hosts: BKPRIM, 192.168.2.62
+  手順6.   Tableau Server インストール 
+           ※ライセンスアクティベーション実施。デフォルトインストールのまま。
+             Workerとか起動ユーザーとかの編集もしない。tabsvc.ymlに設定内容があったので。。
+             ここでは、独立のTableau Server。
+  手順7.   tabadmin stop
+  手順8.   sc config tabsvc start= disabled →Winサービスから「無効」になることを確認
+
+ →プライマリ 192.168.2.63 / バックアッププライマリ 192.168.2.64 という構成（初期の状態）
+
+＊動作確認＊
+PRIM(192.168.2.63)で tabadmin start 実行
+→Tableau Serverのサイトから管理者→メンテナンスにて、
+  以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認
+  PRIM
+    192.168.2.62 ←Worker
+  ※ここにはバクアッププライマリは表示されないのが正常
+
+2.プライマリ(PRIM)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+  →OSを停止/ネットワークを遮断 ※tabadmin stop で止めるとWorkerも停止するので注意。
+
+3.フェールオーバー
+ 『バックアッププライマリの設定→バックアッププライマリの設定』の
+ 手順1から手順6を実施
+
+  BKPRIM(192.168.2.64)
+  手順1.    コピー→編集したtabsvc.yml(tabsvc.yml.3_bkprm_aftedit)をProgramData\Tableau\Tableau Server\config 配下に上書き
+  手順2,3.  tabadmin failoverprimary --primary 192.168.2.64,192.168.2.63
+  手順4.    sc config tabsvc start= auto →Winサービスから「自動」になることを確認
+  手順5.    tabadmin start
+＊動作確認＊
+ →Tableau Serverのサイトから管理者→メンテナンスにて、
+   以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認
+   BKPRIM  ★切り替わったことを確認
+     192.168.2.62 ←Worker
+
+  PRIM(192.168.2.63)
+  手順6-1.  アンインストール  ※アンインストーラの実行中に停止処理があるようで、影響してWorkerが止まるのでネットワークを遮断
+  手順6-2.  Program Files と ProgramData の Tableau フォルダを削除
+  手順6-3.  『バックアッププライマリの設定→バックアッププライマリの作成』の手順4から手順8
+            4.BKPRIM(192.168.2.64)上tabsvc.yml を BKPRIM -&gt; PRIMにコピー(任意の場所)　tabsvc.yml.4_bkprm_cpysrc
+            5.PRIM(192.168.2.63)上 コピーしたtabsvc.ymlを編集　tabsvc.yml.6_prm_aftedit(オリジナルのバックアップ tabsvc.yml.5_prm_org）
+              修正前）worker.hosts: BKPRIM, 192.168.2.62
+              修正後）worker.hosts: PRIM, 192.168.2.62
+            6.PRIM(192.168.2.63)上Tableau Server インストール
+              ※ライセンスアクティベーション不要。デフォルトインストールのまま。
+                Workerとか起動ユーザーとかの編集もしない。tabsvc.ymlに設定内容があったので。。
+                ここでは、独立のTableau Server。
+            7.PRIM(192.168.2.63)上   tabadmin stop
+            8.PRIM(192.168.2.63)上   sc config tabsvc start= disabled →Winサービスから「無効」になることを確認
+
+→プライマリ 192.168.2.64 / バックアッププライマリ 192.168.2.63という構成
+
+＊念のための動作確認＊
+→PRIM側のネットワークを有効にし、すべてをOSから再起動
+  Tableau Serverのサイトから管理者→メンテナンスにて、
+   以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認（変更がないことを確認）
+   BKPRIM  ★BKPRIMのままであることを確認
+     192.168.2.62 ←Worker
+
+4.プライマリ(この時点ではBKPRIM)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+  →OSを停止orネットワークを遮断 ※tabadmin stop で止めるとWorkerも停止するので注意。
+
+5.再度、フェールオーバー
+  『バックアッププライマリの設定→バックアッププライマリの設定』の
+  手順1から手順6を実施
+
+  PRIM(192.168.2.63)
+  手順1.    コピー→編集したtabsvc.yml(tabsvc.yml.6_bkprm_aftedit) をProgramData\Tableau\Tableau Server\config 配下に上書き
+  手順2,3.  tabadmin failoverprimary --primary 192.168.2.63,192.168.2.64
+  手順4.    sc config tabsvc start= auto →Winサービスから「自動」になることを確認
+  手順5.    tabadmin start
+＊動作確認＊
+ →Tableau Serverのサイトから管理者→メンテナンスにて、
+   以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認
+   BKPRIM  ★★切り替わらない。★★
+     192.168.2.62 ←Worker
+   
+   tabadmin stop 実行
+   再度確認すると、
+   PRIM  ★★切り替わった★★
+     192.168.2.62 ←Worker
+
+  BKPRIM(192.168.2.64)
+  手順6-1.  アンインストール  ※アンインストーラの実行中に停止処理があるようで、影響してWorkerが止まるのでネットワークを遮断
+  手順6-2.  Program Files と ProgramData の Tableau フォルダを削除
+  手順6-3.  『バックアッププライマリの設定→バックアッププライマリの作成』の手順4から手順8
+            4.PRIM(192.168.2.63)上tabsvc.yml を PRIM -&gt; BKPRIMにコピー(任意の場所)
+            5.BKPRIM(192.168.2.64)上 コピーしたtabsvc.ymlを編集
+              修正前）worker.hosts: PRIM, 192.168.2.62
+              修正後）worker.hosts: BKPRIM, 192.168.2.62
+            6.BKPRIM(192.168.2.64)上Tableau Server インストール
+              ※ライセンスアクティベーション不要。デフォルトインストールのまま。
+                Workerとか起動ユーザーとかの編集もしない。tabsvc.ymlに設定内容があったので。。
+                ここでは、独立のTableau Server。
+            7.BKPRIM(192.168.2.64)上   tabadmin stop
+            8.BKPRIM(192.168.2.64)上   sc config tabsvc start= disabled →Winサービスから「無効」になることを確認
+
+→プライマリ 192.168.2.63 / バックアッププライマリ 192.168.2.64という構成
+
+＊念のための動作確認＊
+→BKPRIM側のネットワークを有効にし、すべてをOSから再起動
+  Tableau Serverのサイトから管理者→メンテナンスにて、
+  以下の構成で、各プロセスの状態が緑の「要求を待機中」であることを確認（変更がないことを確認）
+  PRIM  ★PRIMのままであることを確認
+     192.168.2.62 ←Worker
+
+→初期と同じ状態に戻る。
+
+○--secondaryがエラーになる。→ なる。
+→8.1.4以上では、
+  tabadmin failoverprimary --primary &lt;primary_ip&gt;,&lt;secondary_ip&gt;
+  または、
+  tabadmin failoverprimary --primary &lt;primary_computername&gt;
+  が正しいらしい。（英文のマニュアルより。）
+  
+  ※フェイルオーバーの場合、
+    上記のprimaryはセカンダリからプライマリに昇格する対象
+    上記のsecondaryはプライマリからセカンダリに降格する対象
+
+  C:\Program Files\Tableau\Tableau Server\8.1\bin&gt;tabadmin failoverprimary --primary 192.168.2.61 --secondary 192.168.2.62
+    *** Invalid option "--secondary" given.
+
+  Usage: &lt;script&gt; failoverprimary [options]
+
+  Set the primary and backup hosts.
+
+  Command options:
+          --primary [PRIMARY_IP]       Primary IP addresses
+
+  Global options:
+      -h, --help                       Display &lt;script&gt; help.
+      -c, --config CONFIG_NAME         Use the specified service configuration.
+
+  C:\Program Files\Tableau\Tableau Server\8.1\bin&gt;tabadmin failoverprimary --prima
+
+
+■参考情報
+・Resolving Worker Installation Issues When Upgrading Distributed Servers
+  http://kb.tableausoftware.com/articles/knowledgebase/Resolving-Worker-Installation-Issues-When-Upgrading-Distributed-Servers
+  →WorkerのNot Responding。サービスの確認と再インストール
+
+・英語版高可用性
+  http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha_gw.htm
+  →tabadmin failoverprimary のコマンド実行が 8.1.3以前と8.1.4以上とで違うと明記
+
+・高可用性
+  http://onlinehelp.tableausoftware.com/current/server/ja-jp/distrib_ha.htm
+   ・高可用性について
+   ・高可用性の要件
+   ・＠＠フェールオーバーおよび複数のゲートウェイの構成
+   ・ロード バランサーの追加
+   ・＠＠バックアップ プライマリの設定
+  →以前のプライマリをバックアッププライマリに設定する手順はあるが、
+    プライマリに戻す手順はない。→メーカーへ
+
+・Tableau Serverプロセス
+  http://onlinehelp.tableausoftware.com/current/server/ja-jp/help.htm#processes.htm
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:4>
+<TD id=ResultsTableRN:SpacerCell1:4>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:4 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:4 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:4 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:4 title=作成日>2014/04/10 13:10:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:4 title=作成完了日>2014/04/10 13:14:47</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:4 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:4 title=最終更新日>2014/04/10 13:15:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:4 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:4 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:4>
+<TD id=ResultsTableRN:SpacerCell2:4>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:4 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:4 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:4 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:4><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+最初にご質問内容の認識あわせをさせていただきたいのですが、
+ご質問内容(添付)には「フェールオーバーの手順」とございましたが、
+フェールバックの手順、つまり、フェールオーバー後に以前のプライマリを
+プライマリに戻す手順 という認識で正しいでしょうか。
+
+認識が正しい場合、元に戻す手順につきましては、情報がないため、
+メーカーへ問合せを行っております。
+返答が来次第ご連絡申し上げますので、今暫くお待ちくださいますよう、
+よろしくお願い申し上げます。
+
+一方、フェールオーバーの手順というより、V8.1での高可用性の手順となりますが、
+以下のマニュアルが最新です。
+
+  高可用性
+  http://onlinehelp.tableausoftware.com/current/server/ja-jp/distrib_ha.htm
+   ・高可用性について
+   ・高可用性の要件
+   ・＠＠フェールオーバーおよび複数のゲートウェイの構成
+   ・ロード バランサーの追加
+   ・＠＠バックアップ プライマリの設定 
+
+しかしながら、Tableau社のマニュアルは、バージョンの3桁目単位で
+区別されておらず、8.1.3 と 8.1.4 とで区別されていません。
+（8.1、8.0など2桁単位で、8.1.x、8.0.x 等という解釈です。）
+ご連絡内容の「日本語の管理者ガイドは8.1.3であり」は
+どこでご確認された情報かを念のために教えていただけないでしょうか。
+
+また、貴社Tableau Serverの構成は以下との認識です。
+認識に相違点等ございましたら、お手数ですが、ご指摘ください。
+  プライマリ：tbgw01(***.***.**.5) / バックアッププライマリ: tbgw02(※)
+    |-- ***.***.**.7
+    |-- ***.***.**.8
+
+  (※)tbgw02は、IPアドレスの第4オクテットが5/7/8ではない別マシン
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:5>
+<TD id=ResultsTableRN:SpacerCell1:5>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:5 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:5 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:5 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:5 title=作成日>2014/04/10 14:42:45</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:5 title=作成完了日>2014/04/11 16:21:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:5 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:5 title=最終更新日>2014/04/11 16:21:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:5 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:5 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:5>
+<TD id=ResultsTableRN:SpacerCell2:5>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:5 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:5 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:5 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:5><BR><PRE>Subject: [tableau-support:00815] Re: [SR:2251513047] TableauServerのフェールオーバーについて
+
+カスタマーサポートセンター様
+
+　お世話になっております。金本　矢野です。
+
+　インラインにてご回答いたします。
+
+&gt; ご質問内容(添付)には「フェールオーバーの手順」とございましたが、
+&gt; フェールバックの手順、つまり、フェールオーバー後に以前のプライマリを
+&gt; プライマリに戻す手順 という認識で正しいでしょうか。
+
+　結果的には、フェールバックが出来ていないという状況でありますが
+出ているエラー原因が、フェールオーバーでの手順に漏れがあったのか、
+それともフェールバックの手順が間違っているのか等現状がよくわから
+ない状況であるため、総して「フェールオーバーの手順」と問い合わせた
+次第です。
+　いただきました3.1.4の手順をもとにフェールオーバーからフェール
+バックまで再度行い、それでもまだエラーが出る場合は深堀調査をお願い
+したいと思っております。
+※もちろん、ご送付したエラー内容から何が原因で、手順の
+　どこがおかしいのかご回答いだると大変助かります。
+
+
+&gt; ご連絡内容の「日本語の管理者ガイドは8.1.3であり」は
+&gt; どこでご確認された情報かを念のために教えていただけないでしょうか。
+
+　Tableauの日本語サイト内で、「管理社ガイド」で検索をした際に
+表示されたものです。URLは以下になります。
+
+http://downloads.tableausoftware.com/quickstart/server-guides/ja-jp/server_admin81.pdf
+
+　内容的には、ご紹介していただきましたオンラインガイドと
+同じと認識しております。
+
+&gt; また、貴社Tableau Serverの構成は以下との認識です。
+&gt; 認識に相違点等ございましたら、お手数ですが、ご指摘ください。
+
+　以下のようになります。
+
+  プライマリ：tbgw01(192.168.27.5) / バックアッププライマリ: tbgw02(192.168.27.6)
+    |-- tbws01 192.168.27.7 ←Tableau Workerをインストール
+    |-- tbws02 192.168.27.8 ←Tableau Workerをインストール
+
+　以上、よろしくお願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:6>
+<TD id=ResultsTableRN:SpacerCell1:6>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:6 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:6 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:6 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:6 title=作成日>2014/04/11 16:21:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:6 title=作成完了日>2014/04/11 18:48:08</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:6 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:6 title=最終更新日>2014/04/11 18:48:08</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:6 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:6 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:6>
+<TD id=ResultsTableRN:SpacerCell2:6>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:6 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:6 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:6 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:6><BR><PRE>*2014.4.11 18:46 mitsui
+MI障害のためThunderbirdから送信。
+送信日時：2014.4.11 18:31
+
+-------------
+いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+ご連絡、および、詳細な情報ありがとうございます。
+ご質問内容につきましては承知いたしました。
+
+メーカーより返答がございましたので、ご報告申し上げます。
+
+以前のプライマリ(tbgw01)を再度プライマリに戻すには、
+  1.以前のプライマリをバックアッププライマリに設定し、
+  2.再度フェイルオーバーする
+とのことです。
+
+「以前のプライマリをバックアッププライマリに設定」の手順が、
+『バックアッププライマリの設定→バックアッププライマリの設定』
+の手順6に該当します。
+
+その時点でのプライマリがどちらであるかを考慮しつつ、
+マニュアル内の「プライマリ」、「バックアッププライマリ」の
+実際の対象を適宜読み替える必要はありますが、特別な手順は特にないようです。
+
+以上より、全体的な流れを簡単にまとめますと、
+※分散構成、Workerとのフェールオーバー構成は割愛いたします。
+
+○全体的な流れ
+1.プライマリ・バックアッププライマリのHA構成を設定
+  『バックアッププライマリの設定→バックアッププライマリの作成』の
+  手順1から手順8実施
+
+→プライマリ tbgw01 / バックアッププライマリ tbgw02 という構成（初期の状態）
+
+2.プライマリ(tbgw01)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+3.フェールオーバー
+ 『バックアッププライマリの設定→バックアッププライマリの設定』の
+ 手順1から手順6を実施
+  ※手順6のみ概要を記載します。
+   (手順6の概要)
+     ・以前のプライマリをアンインストール
+     ・以前のプライマリでマニュアルで指定されているフォルダを削除
+     ・『バックアッププライマリの設定→バックアッププライマリの作成』の
+       手順4から手順8を実施
+
+→この時点で、プライマリ tbgw02 / バックアッププライマリ tbgw01
+  という構成になる。
+
+4.プライマリ(この時点ではtbgw02)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+5.再度、フェールオーバー
+  『バックアッププライマリの設定→バックアッププライマリの設定』の
+  手順1から手順6を実施
+
+→初期と同じ状態に戻る。
+
+再度、上記の要領にて実施いただけますでしょうか。
+
+また、下記エラーにつきましては、現時点では原因はわかりません。
+   ----
+   Workers not responding: ***.***.**.7
+   ----
+一般的には、お調べいただいたWindowsのファイアウォールの設定以外に、
+Workerのサービスが起動していない ことに起因することもあるようです。
+
+上述の要領にて再度実施した際に、同じ事象が発生した場合は、
+Workerである「***.***.**.7」上で、Windowsのサービスより、
+「Tableau Service(tabsvc)」のステータスが「開始」となっていることを
+ご確認ください。
+
+なお、8.1.3のマニュアル、8.1.4のマニュアルとおっしゃっていたことの意味が
+わかりました。
+英語のマニュアルでは、Creating a Backup Primaryの手順4で以下の記載があり、
+  Version 8.1.3 and earlier　・・・・
+  Version 8.1.4 and later　・・・・
+日本語のマニュアルでは、上記の記載がなく「Version 8.1.3 and earlier」の
+部分と同じ手順のみであったため、日本語のマニュアルは8.1.3と
+ご連絡いただいたと解釈いたしました。
+（英語のマニュアルを作成後に他の言語の翻訳しているようで、
+翻訳漏れがあったのかもしれません。）
+
+以下に英語のマニュアルのリンクを提示いたしますので、こちらを正として、
+ご利用ください。
+  High Availabitliy
+  http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha.htm
+
+なお、上記でもうまくいかない場合は以下の情報をご提供ください。
+○ご提供いただきたい情報
+・実施手順の詳細
+・コマンド実行部分のスクリーンショット（実行コマンド、および、結果）
+・Tableau Serverのログファイル
+ （分散環境の場合はメインノードより）
+  a)コマンドプロンプトを管理者で実行し、binディレクトリに移動します。
+   （64bitのTableau Server、または、
+     32bitのOSで32bitのTableau Serverをインストールしている場合）
+    &gt; cd C:\Program Files\Tableau\Tableau Server\[version]\bin
+
+   （64bitのOSで32bitのTableau Server をインストールしている場合）
+    &gt; cd C:\Program Files (x86)\Tableau\Tableau Server\[version]\bin
+  b)続けて、ログファイルの取得コマンドを実行します。
+    &gt; tabadmin ziplogs -l -n -d mm/dd/yyyy
+    ※mm/dd/yyyy は、現象発生時の2日程前をご指定ください。
+    →binディレクトリ配下に logs.zip というファイルが生成されます。
+
+・各手順の実施時刻（ログと突き合わせします。）
+・（Workerのエラーが再発する場合）該当のWorkerサーバーにて
+  ・Windowsサービス画面でステータスが確認できる画面ショット
+  ・(念のため)プロセス画面の画面ショット
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:7>
+<TD id=ResultsTableRN:SpacerCell1:7>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:7 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:7 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:7 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:7 title=作成日>2014/04/18 13:47:33</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:7 title=作成完了日>2014/04/18 13:47:36</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:7 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:7 title=最終更新日>2014/04/18 13:49:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:7 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:7 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:7>
+<TD id=ResultsTableRN:SpacerCell2:7>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:7 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:7 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:7 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:7><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+本件につきまして、4/11 18:31 頃に以下の内容を連絡させていただきましたが、
+その後いかがでしょうか。
+お忙しいところ誠に恐れ入りますが、現在の状況をお知らせいただきたく、
+よろしくお願いいたします。
+
+また、既に解決に至っている、または、ご検討に時間を要する場合も、
+その旨をご連絡いただけますと幸いです。
+
+なお、弊社ケース管理の都合上で大変申し訳ございませんが、
+ステータスに変更のないままの SR 長期維持が難しいため、
+ご連絡がない場合は、本日より 10 営業日後に一旦クローズとさせていただきますので、
+ご了承くださいますようお願いいたします。
+# 一旦クローズとなりましても、新規お問合せの際に
+# 本SR番号を本文内に添えていただければ、関連SR として対応させていただきます。
+
+○ 4/11 18:31 送付 **********
+いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+ご連絡、および、詳細な情報ありがとうございます。
+ご質問内容につきましては承知いたしました。
+
+メーカーより返答がございましたので、ご報告申し上げます。
+
+以前のプライマリ(tbgw01)を再度プライマリに戻すには、
+  1.以前のプライマリをバックアッププライマリに設定し、
+  2.再度フェイルオーバーする
+とのことです。
+
+「以前のプライマリをバックアッププライマリに設定」の手順が、
+『バックアッププライマリの設定→バックアッププライマリの設定』
+の手順6に該当します。
+
+その時点でのプライマリがどちらであるかを考慮しつつ、
+マニュアル内の「プライマリ」、「バックアッププライマリ」の
+実際の対象を適宜読み替える必要はありますが、特別な手順は特にないようです。
+
+以上より、全体的な流れを簡単にまとめますと、
+※分散構成、Workerとのフェールオーバー構成は割愛いたします。
+
+○全体的な流れ
+1.プライマリ・バックアッププライマリのHA構成を設定
+  『バックアッププライマリの設定→バックアッププライマリの作成』の
+  手順1から手順8実施
+
+→プライマリ tbgw01 / バックアッププライマリ tbgw02 という構成（初期の状態）
+
+2.プライマリ(tbgw01)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+3.フェールオーバー
+ 『バックアッププライマリの設定→バックアッププライマリの設定』の
+ 手順1から手順6を実施
+  ※手順6のみ概要を記載します。
+   (手順6の概要)
+     ・以前のプライマリをアンインストール
+     ・以前のプライマリでマニュアルで指定されているフォルダを削除
+     ・『バックアッププライマリの設定→バックアッププライマリの作成』の
+       手順4から手順8を実施
+
+→この時点で、プライマリ tbgw02 / バックアッププライマリ tbgw01
+  という構成になる。
+
+4.プライマリ(この時点ではtbgw02)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+5.再度、フェールオーバー
+  『バックアッププライマリの設定→バックアッププライマリの設定』の
+  手順1から手順6を実施
+
+→初期と同じ状態に戻る。
+
+再度、上記の要領にて実施いただけますでしょうか。
+
+また、下記エラーにつきましては、現時点では原因はわかりません。
+   ----
+   Workers not responding: ***.***.**.7
+   ----
+一般的には、お調べいただいたWindowsのファイアウォールの設定以外に、
+Workerのサービスが起動していない ことに起因することもあるようです。
+
+上述の要領にて再度実施した際に、同じ事象が発生した場合は、
+Workerである「***.***.**.7」上で、Windowsのサービスより、
+「Tableau Service(tabsvc)」のステータスが「開始」となっていることを
+ご確認ください。
+
+なお、8.1.3のマニュアル、8.1.4のマニュアルとおっしゃっていたことの意味が
+わかりました。
+英語のマニュアルでは、Creating a Backup Primaryの手順4で以下の記載があり、
+  Version 8.1.3 and earlier　・・・・
+  Version 8.1.4 and later　・・・・
+日本語のマニュアルでは、上記の記載がなく「Version 8.1.3 and earlier」の
+部分と同じ手順のみであったため、日本語のマニュアルは8.1.3と
+ご連絡いただいたと解釈いたしました。
+（英語のマニュアルを作成後に他の言語の翻訳しているようで、
+翻訳漏れがあったのかもしれません。）
+
+以下に英語のマニュアルのリンクを提示いたしますので、こちらを正として、
+ご利用ください。
+  High Availabitliy
+  http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha.htm
+
+なお、上記でもうまくいかない場合は以下の情報をご提供ください。
+○ご提供いただきたい情報
+・実施手順の詳細
+・コマンド実行部分のスクリーンショット（実行コマンド、および、結果）
+・Tableau Serverのログファイル
+ （分散環境の場合はメインノードより）
+  a)コマンドプロンプトを管理者で実行し、binディレクトリに移動します。
+   （64bitのTableau Server、または、
+     32bitのOSで32bitのTableau Serverをインストールしている場合）
+    &gt; cd C:\Program Files\Tableau\Tableau Server\[version]\bin
+
+   （64bitのOSで32bitのTableau Server をインストールしている場合）
+    &gt; cd C:\Program Files (x86)\Tableau\Tableau Server\[version]\bin
+  b)続けて、ログファイルの取得コマンドを実行します。
+    &gt; tabadmin ziplogs -l -n -d mm/dd/yyyy
+    ※mm/dd/yyyy は、現象発生時の2日程前をご指定ください。
+    →binディレクトリ配下に logs.zip というファイルが生成されます。
+
+・各手順の実施時刻（ログと突き合わせします。）
+・（Workerのエラーが再発する場合）該当のWorkerサーバーにて
+  ・Windowsサービス画面でステータスが確認できる画面ショット
+  ・(念のため)プロセス画面の画面ショット
+
+以上、よろしくお願いいたします。
+
+**********
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:8>
+<TD id=ResultsTableRN:SpacerCell1:8>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:8 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:8 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:8 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:8 title=作成日>2014/04/18 16:28:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:8 title=作成完了日>2014/04/18 16:30:56</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:8 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:8 title=最終更新日>2014/04/18 16:30:56</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:8 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:8 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:8>
+<TD id=ResultsTableRN:SpacerCell2:8>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:8 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:8 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:8 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:8><BR><PRE>Subject: [tableau-support:01011] Re: [SR:2251513047] TableauServerのフェールオーバーについて
+
+カスタマーサポートセンター様
+
+　お世話になっております。金本　矢野です。
+
+　別件で、8.1.6へのバージョンアップ作業を行うことになり
+その時に、フェールオーバーのテストを行う予定でおります。
+
+　その作業を今日と来週の月曜日に行う予定でおりますので
+その結果をあらためてご連絡いたしますので、もう少々お待ち
+いただけますようお願い致します。
+
+　以上、よろしくお願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:9>
+<TD id=ResultsTableRN:SpacerCell1:9>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:9 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:9 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:9 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:9 title=作成日>2014/04/18 16:30:53</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:9 title=作成完了日>2014/04/18 16:32:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:9 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:9 title=最終更新日>2014/04/18 16:32:56</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:9 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:9 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:9>
+<TD id=ResultsTableRN:SpacerCell2:9>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:9 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:9 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:9 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:9><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+ご連絡ありがとうございます。
+状況につきまして、承知いたしました。
+
+それでは、ご連絡お待ちしてます。
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:10>
+<TD id=ResultsTableRN:SpacerCell1:10>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:10 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:10 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:10 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:10 title=作成日>2014/04/21 16:18:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:10 title=作成完了日>2014/04/21 16:19:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:10 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:10 title=最終更新日>2014/04/21 16:19:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:10 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:10 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:10>
+<TD id=ResultsTableRN:SpacerCell2:10>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:10 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:10 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:10 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:10><BR><PRE>Subject: [tableau-support:01026] Re: [SR:2251513047] TableauServerのフェールオーバーについて
+
+カスタマーサポートセンター　四井様
+
+　お世話になっております。金本　矢野です。
+
+　SR:2251513047のフェールオーバーのテストの件ですが
+別件のバージョンアップ対応に時間を要してしまい、
+結局、検証ができていない状況です。
+
+　この後、業務テスト（検証）作業が控えている関係で
+いつフェールオーバーの検証ができるのか日程調整を
+行っているところでございます。よって、以下の質問を
+ご回答いただきましたら、一旦クローズとしまして、
+検証結果後に新規で「2251513047」に関する内容という
+ことで再問合せしたいと思います。
+
+○質問
+　以下のコマンド投入について確認させてください。
+
+&gt; 3.フェールオーバー
+&gt;  『バックアッププライマリの設定→バックアッププライマリの設定』の
+&gt;  手順1から手順6を実施
+
+　の手順3ですが、8.1.3以前は以下のコマンドを投入する
+　ことになったと思います。
+
+　tabadmin failoverprimary --primary &lt;primary1&gt; --secondary &lt;primary2&gt;
+
+　8.1.4の場合は、以下のように入力するのでしょうか。
+
+　primary1→primary2にフェールオーバーするとします。
+　primary2で
+　　tabadmin failoverprimary --primary &lt;primary2&gt;
+　primary1で
+　　tabadmin failoverprimary --primary &lt;primary2&gt;
+　とこれごれのサーバでコマンドを投入するのでしょうか？
+
+　以上、よろしくお願い申し上げます。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:11>
+<TD id=ResultsTableRN:SpacerCell1:11>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:11 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:11 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:11 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:11 title=作成日>2014/04/21 16:19:47</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:11 title=作成完了日>2014/04/21 16:19:47</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:11 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:11 title=最終更新日>2014/04/21 16:21:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:11 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:11 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:11>
+<TD id=ResultsTableRN:SpacerCell2:11>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:11 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:11 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:11 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:11><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+ご連絡いただきました内容について確認の上、ご連絡させていただきますので
+今しばらくお時間をいただけますでしょうか。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:12>
+<TD id=ResultsTableRN:SpacerCell1:12>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:12 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:12 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:12 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:12 title=作成日>2014/04/22 13:21:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:12 title=作成完了日>2014/04/22 13:27:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:12 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:12 title=最終更新日>2014/04/22 13:30:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:12 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:12 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:12>
+<TD id=ResultsTableRN:SpacerCell2:12>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:12 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:12 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:12 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:12><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+お問い合わせの
+『バックアッププライマリの設定→バックアッププライマリの設定』の
+手順3の8.1.4以降の手順につきまして、回答させていただきます。
+
+4/18の回答にて、英語のマニュアルを正としていただきたい旨
+回答させていただいておりますが、以下が抜粋となります。
+
+http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha_gw.htm
+○オンライヘルプ-----
+Configuring the Backup Primary
+
+Follow this second set of steps in the event of a primary failure. 
+All steps should be performed on the backup primary computer.
+
+：（中略）
+
+3. Version 8.1.3 and earlier, (省略)
+Version 8.1.4 and later: Enter the following command, where primary2 is 
+either the IPv4 addresses of the backup primary (soon to be your new primary) 
+and the primary (soon to be your backup primary) or the computer name 
+of your backup primary (soon to be your new primary). 
+If you enter IPv4 addresses, separate each with a comma.
+
+tabadmin failoverprimary --primary &lt;primary2&gt;
+
+----
+
+「Configuring the Backup Primary」での作業は、
+手順6以外は、すべてバックアッププライマリ上で行います。
+
+上記説明にありますコマンドの使用方法は以下のとおりです。
+
+  tabadmin failoverprimary --primary &lt;primary2_ip address&gt;,&lt;primary1_ip address&gt;
+または、
+  tabadmin failoverprimary --primary &lt;primary2_computername&gt;
+
+※primary2は、バックアッププリマりでプリマりに昇格する対象
+  primary1は、プライマリでバックアッププリマりに降格する対象
+
+  実行時点での実際の対象は適宜読み替えてください。
+
+※ &lt;&gt;という記号は、実際に入力する記号ではなく代入を意味しています。
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:13>
+<TD id=ResultsTableRN:SpacerCell1:13>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:13 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:13 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:13 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:13 title=作成日>2014/04/30 15:54:41</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:13 title=作成完了日>2014/04/30 15:54:43</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:13 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:13 title=最終更新日>2014/04/30 15:56:45</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:13 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:13 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:13>
+<TD id=ResultsTableRN:SpacerCell2:13>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:13 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:13 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:13 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:13><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+本件につきまして、4/22 13:30 頃に以下の内容を連絡させていただきましたが、
+その後いかがでしょうか。
+
+前回、追加のご質問に回答することで一旦クローズの旨ご了承いただいて
+おりますので、追加のご質問についてご不明な点等がない場合は、
+本SRは一旦クローズさせていただきたいと考えています。
+
+なお、弊社ケース管理の都合上で大変申し訳ございませんが、
+ステータスに変更のないままの SR 長期維持が難しいため、
+ご連絡がない場合は、本日より 10 営業日後に一旦クローズとさせていただきますので、
+ご了承くださいますようお願いいたします。
+# 一旦クローズとなりましても、新規お問合せの際に
+# 本SR番号を本文内に添えていただければ、関連SR として対応させていただきます。
+
+○ 4/22 13:30 **********
+いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+お問い合わせの
+『バックアッププライマリの設定→バックアッププライマリの設定』の
+手順3の8.1.4以降の手順につきまして、回答させていただきます。
+
+4/18の回答にて、英語のマニュアルを正としていただきたい旨
+回答させていただいておりますが、以下が抜粋となります。
+
+http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha_gw.htm
+○オンライヘルプ-----
+Configuring the Backup Primary
+
+Follow this second set of steps in the event of a primary failure. 
+All steps should be performed on the backup primary computer.
+
+：（中略）
+
+3. Version 8.1.3 and earlier, (省略)
+Version 8.1.4 and later: Enter the following command, where primary2 is 
+either the IPv4 addresses of the backup primary (soon to be your new primary) 
+and the primary (soon to be your backup primary) or the computer name 
+of your backup primary (soon to be your new primary). 
+If you enter IPv4 addresses, separate each with a comma.
+
+tabadmin failoverprimary --primary &lt;primary2&gt;
+
+----
+
+「Configuring the Backup Primary」での作業は、
+手順6以外は、すべてバックアッププライマリ上で行います。
+
+上記説明にありますコマンドの使用方法は以下のとおりです。
+
+  tabadmin failoverprimary --primary &lt;primary2_ip address&gt;,&lt;primary1_ip address&gt;
+または、
+  tabadmin failoverprimary --primary &lt;primary2_computername&gt;
+
+※primary2は、バックアッププリマりでプリマりに昇格する対象
+  primary1は、プライマリでバックアッププリマりに降格する対象
+
+  実行時点での実際の対象は適宜読み替えてください。
+
+※ &lt;&gt;という記号は、実際に入力する記号ではなく代入を意味しています。
+
+以上、よろしくお願いいたします。
+**********
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:14>
+<TD id=ResultsTableRN:SpacerCell1:14>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:14 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:14 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:14 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:14 title=作成日>2014/04/30 16:03:06</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:14 title=作成完了日>2014/04/30 16:03:08</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:14 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:14 title=最終更新日>2014/05/09 09:06:43</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:14 title=ステータス>登録ミス</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:14 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:14>
+<TD id=ResultsTableRN:SpacerCell2:14>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:14 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:14 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:14 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:14><BR><PRE>登録ミス</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:15>
+<TD id=ResultsTableRN:SpacerCell1:15>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:15 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:15 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:15 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:15 title=作成日>2014/05/01 14:39:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:15 title=作成完了日>2014/05/01 14:40:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:15 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:15 title=最終更新日>2014/05/01 14:40:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:15 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:15 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:15>
+<TD id=ResultsTableRN:SpacerCell2:15>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:15 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:15 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:15 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:15><BR><PRE>Subject: [tableau-support:01218] Re: [SR:2251513047] TableauServerのフェールオーバーについて
+
+カスタマーサポートセンター　四井様
+
+　お世話になっております。金本　矢野です。
+
+　SR:2251513047のフェールオーバーのテストの件ですが
+作業日程の調整がとれ、5/1～5/2に行うこととなりました。
+
+　よって、一旦クローズとお伝えしましたが、申し訳ござい
+ませんが、5/7まで延長することは可能でしょうか。
+
+　以上、お手数お掛けして申し訳ございませんが、よろしく
+お願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:16>
+<TD id=ResultsTableRN:SpacerCell1:16>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:16 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:16 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:16 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:16 title=作成日>2014/05/01 14:40:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:16 title=作成完了日>2014/05/01 14:40:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:16 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:16 title=最終更新日>2014/05/01 14:41:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:16 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:16 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:16>
+<TD id=ResultsTableRN:SpacerCell2:16>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:16 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:16 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:16 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:16><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+ご連絡ありがとうございます。
+状況につきまして、承知いたしました。
+
+それでは、5/7までオープンのままお待ちしておりますので、
+お手数ですが、進捗があり次第、ご連絡ください。
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:17>
+<TD id=ResultsTableRN:SpacerCell1:17>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:17 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:17 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:17 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:17 title=作成日>2014/05/08 11:17:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:17 title=作成完了日>2014/05/08 11:17:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:17 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:17 title=最終更新日>2014/05/08 11:19:41</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:17 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:17 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:17>
+<TD id=ResultsTableRN:SpacerCell2:17>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:17 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:17 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:17 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:17><BR><PRE>いつもお世話になっております。
+
+SR:2251513047 『TableauServerのフェールオーバーについて』
+の件に関しまして、ご連絡申し上げます。
+
+本件につきまして、昨日(5/7)までオープンのご依頼があり、
+ご連絡をお待ちしておりましたが、その後いかがでしょうか。
+
+お忙しいところ誠に恐れ入りますが、現在の状況をお知らせいただきたく、
+よろしくお願いいたします。
+
+また、本件に関する追加でのご質問がないようでしたら、お手数ですが、
+クローズのご連絡をいただけますと幸いです。
+
+以上、よろしくお願いいたします。
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:18>
+<TD id=ResultsTableRN:SpacerCell1:18>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:18 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:18 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:18 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:18 title=作成日>2014/05/08 18:58:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:18 title=作成完了日>2014/05/09 09:03:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:18 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:18 title=最終更新日>2014/05/09 09:03:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:18 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:18 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:18>
+<TD id=ResultsTableRN:SpacerCell2:18>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:18 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:18 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:18 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:18><BR><PRE>ご返信が遅くなりまして申し訳ありません。
+ご回答いただきましたコマンド及び手順にて実施したところ、無事フェールオーバー及びフェールバックすることができました。
+よって、本件につきましてクローズでお願い致します。いろいろとご支援いただきましてありがとうございました。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:19>
+<TD id=ResultsTableRN:SpacerCell1:19>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:19 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:19 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:19 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:19 title=作成日>2014/05/09 09:03:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:19 title=作成完了日>2014/05/09 09:03:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:19 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:19 title=最終更新日>2014/05/09 09:04:29</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:19 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:19 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:19>
+<TD id=ResultsTableRN:SpacerCell2:19>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:19 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:19 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:19 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:19><BR><PRE>SR:2251513047 『TableauServerのフェールオーバーについて』
+
+いつもお世話になっております。
+
+お忙しい中ご連絡いただきまして、ありがとうございます。
+無事解決とのこと承知いたしました。
+
+それでは、本件クローズとさせていただきます。
+
+お問合せありがとうございました。
+今後ともよろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:20>
+<TD id=ResultsTableRN:SpacerCell1:20>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:20 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:20 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:20 title=作成者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:20 title=作成日>2014/05/09 09:07:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:20 title=作成完了日>2014/05/09 09:07:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:20 title=最終更新者>Z3191310</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:20 title=最終更新日>2014/05/09 09:07:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:20 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:20 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:20>
+<TD id=ResultsTableRN:SpacerCell2:20>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:20 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:20 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:20 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:20><BR><PRE>[summary]
+■Summary
+プライマリ/バックアッププライマリのHA構成において、
+フェールオーバー後に以前のプライマリを再度プライマリに戻す手順。
+
+→特に特別な手順はない。マニュアルに従って、
+  1.以前のプライマリをバックアッププライマリに設定し、
+  2.再度フェイルオーバーする
+  だけ。。
+
+※具体的な検証は、[memo]の■検証を参照
+※以下、全体的な流れ。
+※マニュアルは英文を正とすること。差異あり。
+
+・High Availabitliy（英文）
+  http://onlinehelp.tableausoftware.com/current/server/en-us/distrib_ha.htm
+
+・高可用性（日本語文）
+  http://onlinehelp.tableausoftware.com/current/server/ja-jp/distrib_ha.htm
+
+○全体的な流れ
+1.プライマリ・バックアッププライマリのHA構成を設定
+  『バックアッププライマリの設定→バックアッププライマリの作成』の
+  手順1から手順8実施
+
+→プライマリ tbgw01 / バックアッププライマリ tbgw02 という構成（初期の状態）
+
+2.プライマリ(tbgw01)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+3.フェールオーバー
+ 『バックアッププライマリの設定→バックアッププライマリの設定』の
+ 手順1から手順6を実施
+  ※手順6のみ概要を記載します。
+   (手順6の概要)
+     ・以前のプライマリをアンインストール
+     ・以前のプライマリでマニュアルで指定されているフォルダを削除
+     ・『バックアッププライマリの設定→バックアッププライマリの作成』の
+       手順4から手順8を実施
+
+→この時点で、プライマリ tbgw02 / バックアッププライマリ tbgw01
+  という構成になる。
+
+4.プライマリ(この時点ではtbgw02)をシャットダウン
+  ※プライマリで障害が発生したという想定です。
+
+5.再度、フェールオーバー
+  『バックアッププライマリの設定→バックアッププライマリの設定』の
+  手順1から手順6を実施
+
+→初期と同じ状態に戻る。
+
+++++++++
+→再度実施いただき、それでも解決しない場合は以下の情報を提供依頼。
+○ご提供いただきたい情報
+・実施手順の詳細
+・コマンド実行部分のスクリーンショット（実行コマンド、および、結果）
+・Tableau Serverのログファイル
+ （分散環境の場合はメインノードより）
+  a)コマンドプロンプトを管理者で実行し、binディレクトリに移動します。
+   （64bitのTableau Server、または、
+     32bitのOSで32bitのTableau Serverをインストールしている場合）
+    &gt; cd C:\Program Files\Tableau\Tableau Server\[version]\bin
+
+   （64bitのOSで32bitのTableau Server をインストールしている場合）
+    &gt; cd C:\Program Files (x86)\Tableau\Tableau Server\[version]\bin
+  b)続けて、ログファイルの取得コマンドを実行します。
+    &gt; tabadmin ziplogs -l -n -d mm/dd/yyyy
+    ※mm/dd/yyyy は、現象発生時の2日程前をご指定ください。
+    →binディレクトリ配下に logs.zip というファイルが生成されます。
+
+・各手順の実施時刻（ログと突き合わせします。）
+・（Workerのエラーが再発する場合）該当のWorkerサーバーにて
+  ・Windowsサービス画面でステータスが確認できる画面ショット
+  ・(念のため)プロセス画面の画面ショット
+------
+
+★Workerサーバーが停止しないように tabadmin stop は使わない。
+★サービスのみ停止
+★起動は確立しているものの、メンテナンス情報は再起動しないと更新されていなかった。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN><SPAN id=ResultsTableRN-hv></SPAN></SPAN></DIV>
+
+<DIV>
+<DIV>
+
+</DIV>
+<DIV class=x2i>
+
+</DIV>
+<DIV>
+
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD>
+<TD width="100%" align=right>
+<TABLE id=ButtonBarRN2_uixr cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2_uixr href="#"></A></TD></TR></TBODY></TABLE></TD>
+<TD></TD></TR>
+<TR>
+<TD colSpan=3>
+
+</TD></TR></TBODY></TABLE></DIV>
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 align=center border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<DIV class=xv><SPAN id=N51>Copyright 2006 ITOCHU Techno-Solutions Corporation.</SPAN></DIV>
+<DIV class=xx></DIV></TD>
+<TD class=xw></TD></TR></TBODY></TABLE></SPAN><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled><INPUT id=SearchButton$$unvalidated type=hidden value=false name=SearchButton$$unvalidated><INPUT id=SearchButton$$serverUnvalidated type=hidden value=false name=SearchButton$$serverUnvalidated><INPUT id=SearchButton$$processFormDataCalled type=hidden value=true name=SearchButton$$processFormDataCalled><INPUT id=ResultsTableRN$$unvalidated type=hidden value=false name=ResultsTableRN$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled><INPUT id=CsvOutput2$$unvalidated type=hidden value=false name=CsvOutput2$$unvalidated><INPUT id=CsvOutput2$$serverUnvalidated type=hidden value=false name=CsvOutput2$$serverUnvalidated><INPUT id=CsvOutput2$$processFormDataCalled type=hidden value=true name=CsvOutput2$$processFormDataCalled><SPAN id=_DefaultFormName_Postscript><INPUT type=hidden name=_FORMEVENT><INPUT type=hidden name=serverValidate><INPUT type=hidden name=evtSrcRowIdx><INPUT type=hidden name=evtSrcRowId><INPUT type=hidden name=event><INPUT type=hidden name=source><INPUT type=hidden name=_FORM_SUBMIT_BUTTON><INPUT type=hidden name=partialTargets><INPUT type=hidden name=partial><INPUT type=hidden name=searchText><INPUT type=hidden name=value><INPUT type=hidden name=state>
+
+
+
+</SPAN>
+
+</FORM></SPAN><INPUT disabled id=_pprSaveLib type=hidden><INPUT disabled id=_pprSaveScript type=hidden><INPUT disabled id=_pprSavePage type=hidden>
+
+<!-- Created by Oracle UIX , Accessibility:disabled, laf:oracle.desktop (blaf) --> 
+</body></html>

@@ -36,7 +36,7 @@ macro_rules! init_log_always {
 }
 
 pub use auth::{sign_up, sign_in, sign_out};
-pub use store::{get_doc, set_doc, update_doc, delete_doc, add_doc, get_collection, delete_meeting_note_with_relations, update_meeting_note_item_content};
+pub use store::{get_doc, set_doc, update_doc, delete_doc, add_doc, get_collection, delete_meeting_note_with_relations, delete_incident_log_with_relations, update_meeting_note_item_content};
 pub use export::{
     export_to_file, import_from_file, import_template_data_if_empty,
     export_organizations_and_members_to_file,
@@ -607,6 +607,129 @@ impl Database {
             [],
         )?;
         init_log!("✅ startupsテーブルを作成しました");
+        
+        // 障害ログテーブル（meetingNotesと同じ構造）
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS incidentLogs (
+                id TEXT PRIMARY KEY,
+                organizationId TEXT,
+                companyId TEXT,
+                title TEXT NOT NULL,
+                description TEXT,
+                content TEXT,
+                serviceRequestNumber TEXT,
+                problemSummary TEXT,
+                responsibleGroup TEXT,
+                responsiblePerson TEXT,
+                responsiblePersonNumber TEXT,
+                status TEXT,
+                category1 TEXT,
+                category2 TEXT,
+                category3 TEXT,
+                chromaSynced INTEGER DEFAULT 0,
+                chromaSyncError TEXT,
+                lastChromaSyncAttempt TEXT,
+                createdAt TEXT,
+                updatedAt TEXT,
+                FOREIGN KEY (organizationId) REFERENCES organizations(id),
+                CHECK ((organizationId IS NOT NULL AND companyId IS NULL) OR 
+                       (organizationId IS NULL AND companyId IS NOT NULL))
+            )",
+            [],
+        )?;
+        init_log!("✅ incidentLogsテーブルを作成しました");
+
+        // 障害ログAI生成データテーブル
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS incident_ai_summaries (
+                id TEXT PRIMARY KEY,
+                incidentLogId TEXT NOT NULL,
+                organizationId TEXT NOT NULL,
+                sectionType TEXT NOT NULL,
+                summaryText TEXT,
+                summary TEXT,
+                keywordsJson TEXT,
+                semanticCategory TEXT,
+                importance TEXT,
+                createdAt TEXT,
+                updatedAt TEXT,
+                FOREIGN KEY (incidentLogId) REFERENCES incidentLogs(id),
+                FOREIGN KEY (organizationId) REFERENCES organizations(id),
+                UNIQUE (incidentLogId, sectionType)
+            )",
+            [],
+        )?;
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS incident_ai_entities (
+                id TEXT PRIMARY KEY,
+                incidentLogId TEXT NOT NULL,
+                organizationId TEXT NOT NULL,
+                sectionType TEXT NOT NULL,
+                name TEXT NOT NULL,
+                type TEXT,
+                aliasesJson TEXT,
+                metadataJson TEXT,
+                createdAt TEXT,
+                updatedAt TEXT,
+                FOREIGN KEY (incidentLogId) REFERENCES incidentLogs(id),
+                FOREIGN KEY (organizationId) REFERENCES organizations(id)
+            )",
+            [],
+        )?;
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS incident_ai_relations (
+                id TEXT PRIMARY KEY,
+                incidentLogId TEXT NOT NULL,
+                organizationId TEXT NOT NULL,
+                sectionType TEXT NOT NULL,
+                sourceName TEXT NOT NULL,
+                targetName TEXT NOT NULL,
+                relationType TEXT,
+                description TEXT,
+                confidence REAL,
+                metadataJson TEXT,
+                createdAt TEXT,
+                updatedAt TEXT,
+                FOREIGN KEY (incidentLogId) REFERENCES incidentLogs(id),
+                FOREIGN KEY (organizationId) REFERENCES organizations(id)
+            )",
+            [],
+        )?;
+        init_log!("✅ incident_ai_* テーブルを作成しました");
+        
+        // incidentLogsテーブルに新しいカラムを追加（マイグレーション）
+        let _ = (|| -> rusqlite::Result<()> {
+            let columns_to_add = vec![
+                ("serviceRequestNumber", "TEXT"),
+                ("problemSummary", "TEXT"),
+                ("responsibleGroup", "TEXT"),
+                ("responsiblePerson", "TEXT"),
+                ("responsiblePersonNumber", "TEXT"),
+                ("status", "TEXT"),
+                ("category1", "TEXT"),
+                ("category2", "TEXT"),
+                ("category3", "TEXT"),
+            ];
+            
+            for (column_name, column_type) in columns_to_add {
+                let column_exists = conn.query_row(
+                    &format!("SELECT COUNT(*) FROM pragma_table_info('incidentLogs') WHERE name='{}'", column_name),
+                    [],
+                    |row| Ok(row.get::<_, i32>(0)? > 0),
+                ).unwrap_or(false);
+                
+                if !column_exists {
+                    init_log!("📝 incidentLogsテーブルに{}カラムを追加します", column_name);
+                    conn.execute(
+                        &format!("ALTER TABLE incidentLogs ADD COLUMN {} {}", column_name, column_type),
+                        [],
+                    )?;
+                    init_log!("✅ {}カラムを追加しました", column_name);
+                }
+            }
+            
+            Ok(())
+        })();
         
         // startupsテーブルにevaluationChartとevaluationChartSnapshotsカラムを追加（マイグレーション）
         let startups_columns_to_add = vec![
@@ -1447,7 +1570,8 @@ impl Database {
             "CREATE TABLE IF NOT EXISTS topics (
                 id TEXT PRIMARY KEY,
                 topicId TEXT NOT NULL,
-                meetingNoteId TEXT NOT NULL,
+                meetingNoteId TEXT,
+                incidentLogId TEXT,
                 organizationId TEXT,
                 companyId TEXT,
                 title TEXT NOT NULL,
@@ -1468,6 +1592,7 @@ impl Database {
                 createdAt TEXT NOT NULL,
                 updatedAt TEXT NOT NULL,
                 FOREIGN KEY (meetingNoteId) REFERENCES meetingNotes(id),
+                FOREIGN KEY (incidentLogId) REFERENCES incidentLogs(id),
                 FOREIGN KEY (organizationId) REFERENCES organizations(id),
                 CHECK ((organizationId IS NOT NULL AND companyId IS NULL) OR 
                        (organizationId IS NULL AND companyId IS NOT NULL))
@@ -1576,6 +1701,16 @@ impl Database {
                     init_log!("✅ searchCountカラムを追加しました");
                 }
                 
+                // incidentLogIdカラムの追加（非破壊的マイグレーション）
+                let incident_log_id_exists = columns.contains(&"incidentLogId".to_string());
+                if !incident_log_id_exists {
+                    init_log!("📝 topicsテーブルにincidentLogIdカラムを追加します");
+                    conn.execute("ALTER TABLE topics ADD COLUMN incidentLogId TEXT", [])?;
+                    init_log!("✅ incidentLogIdカラムを追加しました");
+                } else {
+                    init_log!("ℹ️  topicsテーブルにincidentLogIdカラムは既に存在します");
+                }
+                
                 // imagePathsカラムの追加（非破壊的マイグレーション）
                 let image_paths_exists = columns.contains(&"imagePaths".to_string());
                 if !image_paths_exists {
@@ -1668,6 +1803,13 @@ impl Database {
         conn.execute("CREATE INDEX IF NOT EXISTS idx_entities_searchable_text ON entities(searchableText)", [])?;
         // 複合インデックス: organizationId + chromaSynced（RAG検索のパフォーマンス向上）
         conn.execute("CREATE INDEX IF NOT EXISTS idx_entities_org_chroma ON entities(organizationId, chromaSynced)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_summaries_incidentLogId ON incident_ai_summaries(incidentLogId)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_summaries_sectionType ON incident_ai_summaries(sectionType)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_summaries_org_section ON incident_ai_summaries(organizationId, sectionType)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_entities_incidentLogId ON incident_ai_entities(incidentLogId)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_entities_org_section ON incident_ai_entities(organizationId, sectionType)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_relations_incidentLogId ON incident_ai_relations(incidentLogId)", [])?;
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_incident_ai_relations_org_section ON incident_ai_relations(organizationId, sectionType)", [])?;
         conn.execute("CREATE INDEX IF NOT EXISTS idx_relations_topicId ON relations(topicId)", [])?;
         conn.execute("CREATE INDEX IF NOT EXISTS idx_relations_yamlFileId ON relations(yamlFileId)", [])?;
         conn.execute("CREATE INDEX IF NOT EXISTS idx_relations_sourceEntityId ON relations(sourceEntityId)", [])?;

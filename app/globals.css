@@ -40,14 +40,11 @@ body {
 
 body {
   color: var(--color-text);
-  font-family: var(--font-inter), var(--font-noto), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  letter-spacing: 0.01em;
 }
 
 a {
@@ -460,6 +457,9 @@ p {
 
 .markdown-content {
   counter-reset: h2-counter;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
 }
 
 .markdown-content h2 {
@@ -486,6 +486,24 @@ p {
 
 .markdown-content h3::before {
   content: counter(h3-counter) ". ";
+}
+
+.markdown-content.markdown-content--numbered h2,
+.markdown-content.markdown-content--numbered h3 {
+  counter-increment: none;
+}
+
+.markdown-content.markdown-content--numbered h2::before,
+.markdown-content.markdown-content--numbered h3::before {
+  content: "";
+}
+
+.markdown-content .mermaid-rendered {
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
 }
 
 .markdown-content h4 {
@@ -532,12 +550,13 @@ p {
 }
 
 .markdown-content pre {
-  background-color: #F9FAFB;
+  background-color: #1F2937 !important;
   padding: 16px;
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: auto;
   margin-bottom: 12px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #374151;
+  color: #F9FAFB;
 }
 
 .markdown-content pre code {
@@ -545,7 +564,7 @@ p {
   padding: 0;
   font-family: monospace;
   font-size: 14px;
-  color: #374151;
+  color: #F9FAFB;
 }
 
 .markdown-content blockquote {
@@ -619,7 +638,7 @@ p {
   padding: 0;
   font-family: monospace;
   font-size: 14px;
-  color: #374151;
+  color: #F9FAFB !important;
 }
 
 .markdown-content h6 + ul,

@@ -2004,6 +2004,15 @@ export {
   deleteMeetingNote,
 } from './orgApi/meetingNotes';
 
+// 障害ログ関連
+export {
+  getAllIncidentLogs,
+  getIncidentLogs,
+  saveIncidentLog,
+  getIncidentLogById,
+  deleteIncidentLog,
+} from './orgApi/incidentLogs';
+
 // 制度関連
 export {
   getRegulations,

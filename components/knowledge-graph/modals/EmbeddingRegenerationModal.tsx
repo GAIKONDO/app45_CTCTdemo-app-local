@@ -1,17 +1,11 @@
 'use client';
 
-import type { Entity } from '@/types/entity';
-import type { Relation } from '@/types/relation';
-import type { TopicInfo } from '@/lib/orgApi';
-import { batchUpdateEntityEmbeddings } from '@/lib/entityEmbeddings';
-import { batchUpdateRelationEmbeddings } from '@/lib/relationEmbeddings';
-import { batchUpdateTopicEmbeddings } from '@/lib/topicEmbeddings';
+import React from 'react';
+import { saveTopicEmbedding } from '@/lib/topicEmbeddings';
 import { callTauriCommand } from '@/lib/localFirebase';
 import RegenerationSettings from './components/RegenerationSettings';
-import DataIntegritySection from './components/DataIntegritySection';
-import ConfirmDialogs from './components/ConfirmDialogs';
 import RegenerationProgress from './components/RegenerationProgress';
-import { devLog, devWarn, devDebug } from './utils/devLog';
+import { devLog } from './utils/devLog';
 
 interface EmbeddingRegenerationModalProps {
   isOpen: boolean;
@@ -64,46 +58,241 @@ interface EmbeddingRegenerationModalProps {
   setIsRegeneratingEmbeddings: (value: boolean) => void;
   isCancelledRef: React.MutableRefObject<boolean>;
   organizations: Array<{ id: string; name: string; title?: string; type?: string }>;
-  entities: Entity[];
-  relations: Relation[];
-  topics: TopicInfo[];
+  entities: Array<any>;
+  relations: Array<any>;
+  topics: Array<any>;
   updateMissingCountsOrganization: (selectedOrgId: string, selectedType: string) => Promise<void>;
   startRegeneration: () => void;
   completeRegeneration: () => void;
   cancelRegeneration: () => void;
 }
 
+type IncidentAiSummaryRow = {
+  id?: string;
+  incidentLogId?: string;
+  organizationId?: string;
+  sectionType?: string;
+  summaryText?: string;
+  summary?: string;
+  keywordsJson?: unknown;
+  semanticCategory?: string;
+  importance?: string;
+};
+
+type IncidentAiEntityRow = {
+  incidentLogId?: string;
+  sectionType?: string;
+  name?: string;
+  type?: string;
+  aliasesJson?: unknown;
+  metadataJson?: unknown;
+};
+
+type IncidentAiRelationRow = {
+  incidentLogId?: string;
+  sectionType?: string;
+  sourceName?: string;
+  targetName?: string;
+  relationType?: string;
+  description?: string;
+  confidence?: number | null;
+  metadataJson?: unknown;
+};
+
+const normalizeRow = (row: any) => row?.data || row || {};
+
+const parseJsonValue = <T,>(value: unknown, fallback: T): T => {
+  if (Array.isArray(value) || typeof value === 'object') {
+    return value as T;
+  }
+  if (typeof value === 'string') {
+    try {
+      return JSON.parse(value) as T;
+    } catch {
+      return fallback;
+    }
+  }
+  return fallback;
+};
+
+const parseKeywordsValue = (value: unknown): string[] => {
+  if (Array.isArray(value)) {
+    return value.map(String).map(v => v.trim()).filter(Boolean);
+  }
+  if (typeof value === 'string') {
+    const parsed = parseJsonValue<string[] | null>(value, null);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed.map(String).map(v => v.trim()).filter(Boolean);
+    }
+    return value
+      .split(',')
+      .map(item => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+};
+
+const summarySectionLabel: Record<string, string> = {
+  'incident-summary': '障害サマリ',
+  'response-summary': '対応サマリ',
+  'recovery-procedure': '復旧手順',
+};
+
 export default function EmbeddingRegenerationModal({
   isOpen,
   onClose,
   regenerationProgress,
   setRegenerationProgress,
-  regenerationType,
-  setRegenerationType,
-  missingCounts,
-  setMissingCounts,
-  isCountingMissing,
-  setIsCountingMissing,
-  showCleanupConfirm,
-  setShowCleanupConfirm,
-  showRepairEntityConfirm,
-  setShowRepairEntityConfirm,
-  showRepairRelationConfirm,
-  setShowRepairRelationConfirm,
-  showRepairTopicConfirm,
-  setShowRepairTopicConfirm,
   isRegeneratingEmbeddings,
   setIsRegeneratingEmbeddings,
   isCancelledRef,
-  organizations,
-  entities,
-  relations,
-  topics,
-  updateMissingCountsOrganization,
   startRegeneration,
   completeRegeneration,
   cancelRegeneration,
 }: EmbeddingRegenerationModalProps) {
+  const [embeddingProvider, setEmbeddingProvider] = React.useState<'openai' | 'ollama'>('ollama');
+  const [embeddingModel, setEmbeddingModel] = React.useState('nomic-embed-text');
+  const [summaryCounts, setSummaryCounts] = React.useState({
+    incident: { total: 0, embedded: 0 },
+    response: { total: 0, embedded: 0 },
+    recovery: { total: 0, embedded: 0 },
+    total: { total: 0, embedded: 0 },
+  });
+  const [countsLoading, setCountsLoading] = React.useState(false);
+  const [countsError, setCountsError] = React.useState<string | null>(null);
+  const [countsReloadKey, setCountsReloadKey] = React.useState(0);
+  const [chromaResetAttempted, setChromaResetAttempted] = React.useState(false);
+  const [chromaResetStatus, setChromaResetStatus] = React.useState<'idle' | 'processing' | 'success' | 'error'>('idle');
+  const [chromaResetMessage, setChromaResetMessage] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    let alive = true;
+    setCountsLoading(true);
+    setCountsError(null);
+    (async () => {
+      try {
+        const rowsRaw = await callTauriCommand('query_get', {
+          collectionName: 'incident_ai_summaries',
+          conditions: {},
+        });
+        const rows = (Array.isArray(rowsRaw) ? rowsRaw : []).map(normalizeRow) as IncidentAiSummaryRow[];
+        const totals = rows.reduce(
+          (acc, row) => {
+            if (row.sectionType === 'incident-summary') acc.incident.total += 1;
+            if (row.sectionType === 'response-summary') acc.response.total += 1;
+            if (row.sectionType === 'recovery-procedure') acc.recovery.total += 1;
+            acc.total.total += 1;
+            return acc;
+          },
+          {
+            incident: { total: 0, embedded: 0 },
+            response: { total: 0, embedded: 0 },
+            recovery: { total: 0, embedded: 0 },
+            total: { total: 0, embedded: 0 },
+          }
+        );
+
+        const orgIds = Array.from(new Set(rows.map(row => row.organizationId).filter(Boolean))) as string[];
+        const countForOrg = async (organizationId: string, topicId: string) => {
+          try {
+            const count = await callTauriCommand('chromadb_count_topics', {
+              organizationId,
+              topicId,
+              incidentLogId: undefined,
+            });
+            return typeof count === 'number' ? count : 0;
+          } catch {
+            return null;
+          }
+        };
+
+        const countRequests = orgIds.flatMap(orgId => ([
+          { orgId, topicId: 'incident-summary' },
+          { orgId, topicId: 'response-summary' },
+          { orgId, topicId: 'recovery-procedure' },
+        ]));
+
+        let countResults = await Promise.all(
+          countRequests.map(async ({ orgId, topicId }) => ({
+            orgId,
+            topicId,
+            count: await countForOrg(orgId, topicId),
+          }))
+        );
+
+        if (!chromaResetAttempted && countResults.some(item => item.count === null)) {
+          try {
+            await callTauriCommand('chromadb_reset_storage', {});
+            setChromaResetAttempted(true);
+            countResults = await Promise.all(
+              countRequests.map(async ({ orgId, topicId }) => ({
+                orgId,
+                topicId,
+                count: await countForOrg(orgId, topicId),
+              }))
+            );
+          } catch (error) {
+            setChromaResetAttempted(true);
+          }
+        }
+
+        for (const item of countResults) {
+          const count = item.count ?? 0;
+          if (item.topicId === 'incident-summary') totals.incident.embedded += count;
+          if (item.topicId === 'response-summary') totals.response.embedded += count;
+          if (item.topicId === 'recovery-procedure') totals.recovery.embedded += count;
+          totals.total.embedded += count;
+        }
+        if (alive) {
+          setSummaryCounts(totals);
+        }
+      } catch (error) {
+        if (alive) {
+          setCountsError('件数の取得に失敗しました。');
+        }
+      } finally {
+        if (alive) {
+          setCountsLoading(false);
+        }
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [isOpen, countsReloadKey]);
+
+  const handleResetChroma = async () => {
+    if (!window.confirm('ChromaDBのデータを初期化します。よろしいですか？')) {
+      return;
+    }
+    try {
+      setCountsLoading(true);
+      setCountsError(null);
+      setChromaResetStatus('processing');
+      setChromaResetMessage('初期化中です...');
+      try {
+        await callTauriCommand('chromadb_reset_storage', {});
+      } catch (error: any) {
+        await callTauriCommand('chromadb_clear_data_dir', {});
+      }
+      setSummaryCounts({
+        incident: { total: 0, embedded: 0 },
+        response: { total: 0, embedded: 0 },
+        recovery: { total: 0, embedded: 0 },
+        total: { total: 0, embedded: 0 },
+      });
+      setCountsReloadKey(prev => prev + 1);
+      setChromaResetStatus('success');
+      setChromaResetMessage('初期化が完了しました。必要に応じてアプリを再起動してください。');
+    } catch (error: any) {
+      setCountsError(error?.message || 'ChromaDBの初期化に失敗しました。');
+      setChromaResetStatus('error');
+      setChromaResetMessage('初期化に失敗しました。アプリを再起動して再度お試しください。');
+    } finally {
+      setCountsLoading(false);
+    }
+  };
   if (!isOpen) return null;
 
   return (
@@ -179,46 +368,100 @@ export default function EmbeddingRegenerationModal({
         {regenerationProgress.status === 'idle' && (
           <div>
             <RegenerationSettings
-              regenerationType={regenerationType}
-              setRegenerationType={(newType) => {
-                setRegenerationType(newType);
-                if (newType === 'all') {
-                  setMissingCounts({ 
-                    entities: 0, 
-                    relations: 0, 
-                    topics: 0, 
-                    total: 0,
-                    totalEntities: 0,
-                    totalRelations: 0,
-                    totalTopics: 0,
-                  });
-                }
-              }}
-              organizations={organizations}
-              missingCounts={missingCounts}
-              isCountingMissing={isCountingMissing}
-              updateMissingCountsOrganization={updateMissingCountsOrganization}
+              embeddingProvider={embeddingProvider}
+              embeddingModel={embeddingModel}
+              onChangeProvider={setEmbeddingProvider}
+              onChangeModel={setEmbeddingModel}
             />
-            
-            <DataIntegritySection
-              setShowCleanupConfirm={setShowCleanupConfirm}
-              setShowRepairEntityConfirm={setShowRepairEntityConfirm}
-              setShowRepairRelationConfirm={setShowRepairRelationConfirm}
-              setShowRepairTopicConfirm={setShowRepairTopicConfirm}
-            />
-            
-            <ConfirmDialogs
-              showCleanupConfirm={showCleanupConfirm}
-              setShowCleanupConfirm={setShowCleanupConfirm}
-              showRepairEntityConfirm={showRepairEntityConfirm}
-              setShowRepairEntityConfirm={setShowRepairEntityConfirm}
-              showRepairRelationConfirm={showRepairRelationConfirm}
-              setShowRepairRelationConfirm={setShowRepairRelationConfirm}
-              showRepairTopicConfirm={showRepairTopicConfirm}
-              setShowRepairTopicConfirm={setShowRepairTopicConfirm}
-              regenerationType={regenerationType}
-              updateMissingCountsOrganization={updateMissingCountsOrganization}
-            />
+
+            <div style={{ marginBottom: '16px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: '#374151', marginBottom: '8px' }}>
+                対象件数
+              </div>
+              {countsLoading && (
+                <div style={{ fontSize: '12px', color: '#6B7280' }}>件数を取得中...</div>
+              )}
+              {countsError && (
+                <div style={{ fontSize: '12px', color: '#EF4444' }}>{countsError}</div>
+              )}
+              {chromaResetMessage && (
+                <div style={{ fontSize: '12px', color: chromaResetStatus === 'error' ? '#EF4444' : '#6B7280', marginTop: '4px' }}>
+                  {chromaResetMessage}
+                </div>
+              )}
+              {!countsLoading && !countsError && (
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+                  <thead>
+                    <tr>
+                      <th style={{ textAlign: 'left', padding: '8px', borderBottom: '1px solid #E5E7EB', color: '#6B7280' }}>
+                        種類
+                      </th>
+                      <th style={{ textAlign: 'right', padding: '8px', borderBottom: '1px solid #E5E7EB', color: '#6B7280' }}>
+                        対象件数
+                      </th>
+                      <th style={{ textAlign: 'right', padding: '8px', borderBottom: '1px solid #E5E7EB', color: '#6B7280' }}>
+                        埋め込み済み
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style={{ padding: '8px', borderBottom: '1px solid #F3F4F6' }}>障害サマリ</td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.incident.total}件
+                      </td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.incident.embedded}件
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '8px', borderBottom: '1px solid #F3F4F6' }}>対応サマリ</td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.response.total}件
+                      </td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.response.embedded}件
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '8px', borderBottom: '1px solid #F3F4F6' }}>復旧手順</td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.recovery.total}件
+                      </td>
+                      <td style={{ padding: '8px', textAlign: 'right', borderBottom: '1px solid #F3F4F6' }}>
+                        {summaryCounts.recovery.embedded}件
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '8px', fontWeight: 600 }}>合計</td>
+                      <td style={{ padding: '8px', textAlign: 'right', fontWeight: 600 }}>
+                        {summaryCounts.total.total}件
+                      </td>
+                      <td style={{ padding: '8px', textAlign: 'right', fontWeight: 600 }}>
+                        {summaryCounts.total.embedded}件
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              )}
+              <div style={{ marginTop: '8px', display: 'flex', justifyContent: 'flex-end' }}>
+                <button
+                  onClick={handleResetChroma}
+                  style={{
+                    padding: '6px 10px',
+                    borderRadius: '6px',
+                    border: '1px solid #D1D5DB',
+                    backgroundColor: '#F9FAFB',
+                    fontSize: '12px',
+                    cursor: countsLoading ? 'not-allowed' : 'pointer',
+                    opacity: countsLoading ? 0.6 : 1,
+                  }}
+                  disabled={countsLoading}
+                >
+                  {countsLoading ? '初期化中...' : 'ChromaDBを初期化'}
+                </button>
+              </div>
+            </div>
             
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
               <button
@@ -237,21 +480,12 @@ export default function EmbeddingRegenerationModal({
               </button>
               <button
                 onClick={async () => {
-                  const typeSelect = document.getElementById('regeneration-type-select') as HTMLSelectElement;
-                  const selectedType = typeSelect?.value || 'all';
-                  const forceRegenerate = regenerationType === 'all'; // 'all'の場合は強制再生成
-                  
-                  const orgSelect = document.getElementById('regeneration-org-select') as HTMLSelectElement;
-                  const selectedId = orgSelect?.value || 'all';
-                  
-                  devLog(`🚀 [埋め込み再生成] 開始: regenerationType=${regenerationType}, forceRegenerate=${forceRegenerate}, selectedId=${selectedId}, selectedType=${selectedType}`);
-                  devLog(`📊 [埋め込み再生成] 現在のentities.length=${entities.length}, relations.length=${relations.length}, topics.length=${topics.length}`);
+                  devLog('🚀 [埋め込み再生成] 開始: 障害サマリ/対応サマリ/復旧手順');
 
-                  // 停止フラグをリセット
                   isCancelledRef.current = false;
                   setIsRegeneratingEmbeddings(true);
-                  // モーダルを閉じる（処理はバックグラウンドで続行）
                   onClose();
+
                   const initialProgress = {
                     current: 0,
                     total: 0,
@@ -260,294 +494,81 @@ export default function EmbeddingRegenerationModal({
                     stats: { success: 0, skipped: 0, errors: 0 },
                   };
                   setRegenerationProgress(initialProgress);
-                  // グローバル状態を開始
                   startRegeneration();
 
                   try {
-                    let totalEntities = 0;
-                    let totalRelations = 0;
-                    let totalTopics = 0;
+                    const [summaryRowsRaw, entityRowsRaw, relationRowsRaw] = await Promise.all([
+                      callTauriCommand('query_get', {
+                        collectionName: 'incident_ai_summaries',
+                        conditions: {},
+                      }),
+                      callTauriCommand('query_get', {
+                        collectionName: 'incident_ai_entities',
+                        conditions: {},
+                      }),
+                      callTauriCommand('query_get', {
+                        collectionName: 'incident_ai_relations',
+                        conditions: {},
+                      }),
+                    ]);
 
-                    // 対象を決定（organizationIdでフィルタリング、typeで組織と事業会社を区別）
-                    let targetEntities = selectedId === 'all'
-                      ? entities.filter(e => e.organizationId)
-                      : entities.filter(e => e.organizationId === selectedId);
-                    // Graphvizのリレーション（yamlFileIdが設定されている）の場合はtopicIdがnullでもOK
-                    let targetRelations = selectedId === 'all'
-                      ? relations.filter(r => {
-                          const orgId = r.organizationId || entities.find(e => e.id === r.sourceEntityId || e.id === r.targetEntityId)?.organizationId;
-                          // topicIdまたはyamlFileIdがあるもののみ（Graphvizのリレーションも含む）
-                          return orgId && (r.topicId || r.yamlFileId);
-                        })
-                      : relations.filter(r => {
-                          const orgId = r.organizationId || entities.find(e => e.id === r.sourceEntityId || e.id === r.targetEntityId)?.organizationId;
-                          // topicIdまたはyamlFileIdがあるもののみ（Graphvizのリレーションも含む）
-                          return orgId === selectedId && (r.topicId || r.yamlFileId);
-                        });
-                    
-                    devLog(`📊 [埋め込み再生成] targetRelationsフィルタリング後: ${targetRelations.length}件 (全リレーション: ${relations.length}件)`);
-                    if (targetRelations.length > 0) {
-                      const graphvizCount = targetRelations.filter(r => r.yamlFileId).length;
-                      const normalCount = targetRelations.filter(r => r.topicId && !r.yamlFileId).length;
-                      devLog(`📊 [埋め込み再生成] リレーション内訳: Graphviz=${graphvizCount}件, 通常=${normalCount}件`);
-                    }
-                    // topicsプロップが空の場合、query_getで直接取得
-                    let targetTopics: TopicInfo[] = [];
-                    if (topics.length === 0) {
-                      try {
-                        devLog(`📊 [埋め込み再生成] topicsプロップが空のため、query_getで直接取得します`);
-                        const allTopicDocs = await callTauriCommand('query_get', {
-                          collectionName: 'topics',
-                          conditions: selectedId !== 'all' ? { organizationId: selectedId } : {},
-                        }) as Array<{ id: string; data: any }>;
-                        
-                        // TopicInfo形式に変換
-                        for (const doc of allTopicDocs) {
-                          const topicData = doc.data || doc;
-                          const topicId = doc.id || topicData.id;
-                          
-                          // ID形式が`${meetingNoteId}-topic-${topicId}`の場合、topicIdを抽出
-                          const idMatch = topicId.match(/^(.+)-topic-(.+)$/);
-                          const extractedTopicId = idMatch ? idMatch[2] : topicId;
-                          const meetingNoteId = idMatch ? idMatch[1] : topicData.meetingNoteId;
-                          
-                          targetTopics.push({
-                            id: extractedTopicId,
-                            itemId: topicId, // 完全なIDをitemIdとして保存
-                            title: topicData.title || '',
-                            content: topicData.content || '',
-                            meetingNoteId: meetingNoteId || topicData.meetingNoteId || '',
-                            meetingNoteTitle: topicData.meetingNoteTitle || '',
-                            organizationId: topicData.organizationId || '',
-                            semanticCategory: topicData.semanticCategory,
-                            importance: topicData.importance,
-                            keywords: topicData.keywords ? (Array.isArray(topicData.keywords) ? topicData.keywords : JSON.parse(topicData.keywords)) : undefined,
-                            summary: topicData.summary,
-                          });
-                        }
-                        devLog(`📊 [埋め込み再生成] query_getで取得したトピック数: ${targetTopics.length}件`);
-                      } catch (error) {
-                        devWarn(`⚠️ [埋め込み再生成] query_getでのトピック取得エラー:`, error);
-                        // フォールバック: topicsプロップを使用
-                        targetTopics = selectedId === 'all'
-                          ? topics.filter(t => t.organizationId)
-                          : topics.filter(t => t.organizationId === selectedId);
-                      }
-                    } else {
-                      targetTopics = selectedId === 'all'
-                        ? topics.filter(t => t.organizationId)
-                        : topics.filter(t => t.organizationId === selectedId);
-                    }
-                    
-                    devLog(`📊 [埋め込み再生成] targetTopicsフィルタリング後: ${targetTopics.length}件 (全トピック: ${topics.length}件)`);
-                    if (targetTopics.length > 0) {
-                      const graphvizCount = targetTopics.filter(t => t.meetingNoteId?.startsWith('graphviz_')).length;
-                      const normalCount = targetTopics.filter(t => !t.meetingNoteId?.startsWith('graphviz_')).length;
-                      devLog(`📊 [埋め込み再生成] トピック内訳: Graphviz=${graphvizCount}件, 通常=${normalCount}件`);
-                    }
+                    const summaries = (Array.isArray(summaryRowsRaw) ? summaryRowsRaw : [])
+                      .map(normalizeRow)
+                      .filter((row: IncidentAiSummaryRow) => row?.incidentLogId && row?.sectionType && row?.organizationId) as IncidentAiSummaryRow[];
 
-                    // 未生成のみの場合は、SQLiteのchromaSyncedフラグでフィルタリング
-                    if (!forceRegenerate && regenerationType === 'missing') {
-                      devLog(`🔍 [埋め込み再生成] 未生成のみモード: フィルタリング開始`);
-                      devLog(`📊 [埋め込み再生成] フィルタリング前: エンティティ=${targetEntities.length}, リレーション=${targetRelations.length}, トピック=${targetTopics.length}`);
-                      const { callTauriCommand } = await import('@/lib/localFirebase');
-                      
-                      // エンティティのフィルタリング（query_getで一括取得）
-                      if (selectedType === 'all' || selectedType === 'entities') {
-                        try {
-                          // すべてのエンティティを取得してから、chromaSyncedが0またはnullのものをフィルタリング
-                          const allEntityDocs = await callTauriCommand('query_get', {
-                            collectionName: 'entities',
-                            conditions: {},
-                          }) as Array<{ id: string; data: any }>;
-                          
-                          // chromaSyncedが0またはnullのエンティティをフィルタリング
-                          const missingEntityDocs = allEntityDocs.filter(doc => {
-                            const entityData = doc.data || doc;
-                            const chromaSyncedValue = entityData.chromaSynced;
-                            return chromaSyncedValue === 0 || chromaSyncedValue === null || chromaSyncedValue === undefined;
-                          });
-                          
-                          // query_getの結果は[{id: string, data: any}]の形式
-                          const missingEntityIds = new Set(missingEntityDocs.map(doc => doc.id || doc.data?.id));
-                          // targetEntitiesは既にcompanyIdを持つものを含むため、そのままフィルタリング
-                          const missingEntities = targetEntities.filter(entity => missingEntityIds.has(entity.id));
-                          
-                          // ループ内のログを簡略化（パフォーマンス最適化）
-                          devLog(`📊 [埋め込み再生成] エンティティフィルタリング後: ${missingEntities.length}件`);
-                          targetEntities = missingEntities;
-                        } catch (error) {
-                          devWarn(`⚠️ [埋め込み再生成] エンティティの一括取得エラー（個別チェックにフォールバック）:`, error);
-                          // フォールバック: 個別チェック
-                          const missingEntities: Entity[] = [];
-                          for (const entity of targetEntities) {
-                            try {
-                              const entityDoc = await callTauriCommand('doc_get', {
-                                collectionName: 'entities',
-                                docId: entity.id,
-                              }) as any;
-                              
-                              let chromaSynced = false;
-                              if (entityDoc?.exists && entityDoc?.data) {
-                                chromaSynced = entityDoc.data.chromaSynced === 1 || entityDoc.data.chromaSynced === true;
-                              }
-                              
-                              if (!chromaSynced) {
-                                missingEntities.push(entity);
-                              }
-                            } catch (err) {
-                              devDebug(`エンティティ ${entity.id} のフラグ確認エラー:`, err);
-                              missingEntities.push(entity);
-                            }
-                          }
-                          targetEntities = missingEntities;
-                        }
-                      }
-                      
-                      // リレーションのフィルタリング（query_getで一括取得）
-                      if (selectedType === 'all' || selectedType === 'relations') {
-                        try {
-                          // すべてのリレーションを取得してから、chromaSyncedが0またはnullのものをフィルタリング
-                          const allRelationDocs = await callTauriCommand('query_get', {
-                            collectionName: 'relations',
-                            conditions: {},
-                          }) as Array<{ id: string; data: any }>;
-                          
-                          // chromaSyncedが0またはnullのリレーションをフィルタリング
-                          const missingRelationDocs = allRelationDocs.filter(doc => {
-                            const relationData = doc.data || doc;
-                            const chromaSyncedValue = relationData.chromaSynced;
-                            return chromaSyncedValue === 0 || chromaSyncedValue === null || chromaSyncedValue === undefined;
-                          });
-                          
-                          // query_getの結果は[{id: string, data: any}]の形式
-                          const missingRelationIds = new Set(missingRelationDocs.map(doc => doc.id || doc.data?.id));
-                          // targetRelationsは既にcompanyIdを持つものを含むため、そのままフィルタリング
-                          const missingRelations = targetRelations.filter(relation => missingRelationIds.has(relation.id));
-                          
-                          // ループ内のログを簡略化（パフォーマンス最適化）
-                          devLog(`📊 [埋め込み再生成] リレーションフィルタリング後: ${missingRelations.length}件`);
-                          targetRelations = missingRelations;
-                        } catch (error) {
-                          devWarn(`⚠️ [埋め込み再生成] リレーションの一括取得エラー（個別チェックにフォールバック）:`, error);
-                          // フォールバック: 個別チェック
-                          const missingRelations: Relation[] = [];
-                          for (const relation of targetRelations) {
-                            try {
-                              const relationDoc = await callTauriCommand('doc_get', {
-                                collectionName: 'relations',
-                                docId: relation.id,
-                              }) as any;
-                              
-                              let chromaSynced = false;
-                              if (relationDoc?.exists && relationDoc?.data) {
-                                chromaSynced = relationDoc.data.chromaSynced === 1 || relationDoc.data.chromaSynced === true;
-                              }
-                              
-                              if (!chromaSynced) {
-                                missingRelations.push(relation);
-                              }
-                            } catch (err) {
-                              devDebug(`リレーション ${relation.id} のフラグ確認エラー:`, err);
-                              missingRelations.push(relation);
-                            }
-                          }
-                          targetRelations = missingRelations;
-                        }
-                      }
-                      
-                      // トピックのフィルタリング（query_getで一括取得）
-                      if (selectedType === 'all' || selectedType === 'topics') {
-                        try {
-                          // すべてのトピックを取得してから、chromaSyncedが0またはnullのものをフィルタリング
-                          const allTopicDocs = await callTauriCommand('query_get', {
-                            collectionName: 'topics',
-                            conditions: selectedId !== 'all' ? { organizationId: selectedId } : {},
-                          }) as Array<{ id: string; data: any }>;
-                          
-                          // chromaSyncedが0またはnullのトピックをフィルタリング
-                          const missingTopicDocs = allTopicDocs.filter(doc => {
-                            const topicData = doc.data || doc;
-                            const chromaSyncedValue = topicData.chromaSynced;
-                            return chromaSyncedValue === 0 || chromaSyncedValue === null || chromaSyncedValue === undefined;
-                          });
-                          
-                          // SQLiteのtopicsテーブルのIDは`${meetingNoteId}-topic-${topicId}`形式
-                          // TopicInfoのIDは`topicId`のみなので、missingTopicDocsのIDからtopicIdを抽出して比較
-                          const missingTopicIdSet = new Set<string>();
-                          for (const doc of missingTopicDocs) {
-                            const topicId = doc.id || doc.data?.id;
-                            if (topicId) {
-                              // ID形式が`${meetingNoteId}-topic-${topicId}`の場合、topicIdを抽出
-                              const idMatch = topicId.match(/^(.+)-topic-(.+)$/);
-                              if (idMatch) {
-                                const extractedTopicId = idMatch[2];
-                                missingTopicIdSet.add(extractedTopicId);
-                                missingTopicIdSet.add(topicId); // 完全なIDも追加（念のため）
-                              } else {
-                                // 既にtopicIdのみの形式の場合
-                                missingTopicIdSet.add(topicId);
-                              }
-                            }
-                          }
-                          
-                          // targetTopicsのIDと比較
-                          const missingTopics = targetTopics.filter(topic => missingTopicIdSet.has(topic.id));
-                          
-                          // ループ内のログを簡略化（パフォーマンス最適化）
-                          devLog(`📊 [埋め込み再生成] トピックフィルタリング後: ${missingTopics.length}件`);
-                          targetTopics = missingTopics;
-                        } catch (error) {
-                          devWarn(`⚠️ [埋め込み再生成] トピックの一括取得エラー（個別チェックにフォールバック）:`, error);
-                          // フォールバック: 個別チェック
-                          const missingTopics: TopicInfo[] = [];
-                          for (const topic of targetTopics) {
-                            if (!topic.meetingNoteId || !topic.organizationId) continue;
-                            try {
-                              // SQLiteのtopicsテーブルのIDは`${meetingNoteId}-topic-${topicId}`形式
-                              const topicEmbeddingId = `${topic.meetingNoteId}-topic-${topic.id}`;
-                              const topicDoc = await callTauriCommand('doc_get', {
-                                collectionName: 'topics',
-                                docId: topicEmbeddingId,
-                              }) as any;
-                              
-                              let chromaSynced = false;
-                              if (topicDoc?.exists && topicDoc?.data) {
-                                const chromaSyncedValue = topicDoc.data.chromaSynced;
-                                chromaSynced = chromaSyncedValue === 1 || chromaSyncedValue === true || chromaSyncedValue === '1';
-                              }
-                              
-                              if (!chromaSynced) {
-                                missingTopics.push(topic);
-                              }
-                            } catch (err) {
-                              devDebug(`トピック ${topic.id} のフラグ確認エラー:`, err);
-                              missingTopics.push(topic);
-                            }
-                          }
-                          targetTopics = missingTopics;
-                        }
-                      }
-                      
-                      devLog(`✅ [埋め込み再生成] フィルタリング完了: エンティティ=${targetEntities.length}, リレーション=${targetRelations.length}, トピック=${targetTopics.length}`);
-                    }
+                    const entityMap = new Map<string, Array<{ name: string; type?: string; aliases?: string[]; metadata?: Record<string, any> }>>();
+                    (Array.isArray(entityRowsRaw) ? entityRowsRaw : []).map(normalizeRow).forEach((row: IncidentAiEntityRow) => {
+                      if (!row?.incidentLogId || !row?.sectionType || !row?.name) return;
+                      const key = `${row.incidentLogId}::${row.sectionType}`;
+                      const aliases = parseJsonValue<string[]>(row.aliasesJson, []);
+                      const metadata = parseJsonValue<Record<string, any>>(row.metadataJson, {});
+                      const existing = entityMap.get(key) || [];
+                      existing.push({
+                        name: row.name,
+                        type: row.type,
+                        aliases,
+                        metadata,
+                      });
+                      entityMap.set(key, existing);
+                    });
 
-                    if (selectedType === 'all' || selectedType === 'entities') {
-                      totalEntities = targetEntities.length;
-                    }
-                    if (selectedType === 'all' || selectedType === 'relations') {
-                      totalRelations = targetRelations.length;
-                    }
-                    if (selectedType === 'all' || selectedType === 'topics') {
-                      totalTopics = targetTopics.length;
-                    }
+                    const relationMap = new Map<string, Array<{ from: string; to: string; type?: string; metadata?: Record<string, any> }>>();
+                    (Array.isArray(relationRowsRaw) ? relationRowsRaw : []).map(normalizeRow).forEach((row: IncidentAiRelationRow) => {
+                      if (!row?.incidentLogId || !row?.sectionType || !row?.sourceName || !row?.targetName) return;
+                      const key = `${row.incidentLogId}::${row.sectionType}`;
+                      const metadataFromJson = parseJsonValue<Record<string, any>>(row.metadataJson, {});
+                      const metadata = {
+                        ...metadataFromJson,
+                        description: row.description || metadataFromJson.description,
+                        confidence: row.confidence ?? metadataFromJson.confidence ?? null,
+                      };
+                      const existing = relationMap.get(key) || [];
+                      existing.push({
+                        from: row.sourceName,
+                        to: row.targetName,
+                        type: row.relationType,
+                        metadata,
+                      });
+                      relationMap.set(key, existing);
+                    });
 
-                    const total = totalEntities + totalRelations + totalTopics;
-                    devLog(`📊 [埋め込み再生成] 最終的な件数: エンティティ=${totalEntities}, リレーション=${totalRelations}, トピック=${totalTopics}, 合計=${total}`);
-                    setRegenerationProgress(prev => ({ ...prev, total }));
-                    
-                    if (total === 0) {
-                      devWarn(`⚠️ [埋め込み再生成] 処理対象が0件です。フィルタリング処理を確認してください。`);
+                    const totalCount = summaries.length;
+                    setRegenerationProgress(prev => ({
+                      ...prev,
+                      total: totalCount,
+                      current: 0,
+                      status: 'processing',
+                      logs: [
+                        ...prev.logs,
+                        {
+                          type: 'info',
+                          message: `開始: 対象サマリ ${totalCount}件`,
+                          timestamp: new Date(),
+                        },
+                      ],
+                    }));
+
+                    if (totalCount === 0) {
                       setRegenerationProgress(prev => ({
                         ...prev,
                         status: 'completed',
@@ -555,7 +576,7 @@ export default function EmbeddingRegenerationModal({
                           ...prev.logs,
                           {
                             type: 'info',
-                            message: '処理対象が0件でした。すべてのアイテムが既に埋め込み済みの可能性があります。',
+                            message: '対象データがありませんでした',
                             timestamp: new Date(),
                           },
                         ],
@@ -565,263 +586,133 @@ export default function EmbeddingRegenerationModal({
                       return;
                     }
 
-                    // エンティティの再生成
-                    if (selectedType === 'all' || selectedType === 'entities') {
-                      for (const entity of targetEntities) {
-                        // 停止チェック
-                        if (isCancelledRef.current) {
-                          setRegenerationProgress(prev => ({
-                            ...prev,
-                            status: 'cancelled',
-                            logs: [
-                              ...prev.logs,
-                              {
-                                type: 'info',
-                                message: '処理が中止されました',
-                                timestamp: new Date(),
-                              },
-                            ],
-                          }));
-                          break;
-                        }
-                        
-                        // organizationIdが必要
-                        if (!entity.organizationId) {
-                          devWarn(`⚠️ エンティティ ${entity.id} (${entity.name}) にorganizationIdがありません。スキップします。`);
-                          continue;
-                        }
-                        
-                        // 未生成のみの場合は、既にフィルタリング済みなのでチェック不要
-                        // batchUpdateEntityEmbeddings内でもSQLiteのchromaSyncedフラグをチェックするため、ここではスキップ
-                        
-                        const entityIds = [entity.id];
-                        // organizationIdを使用（typeで組織と事業会社を区別）
-                        const orgOrCompanyId = entity.organizationId || '';
-                        await batchUpdateEntityEmbeddings(
-                          entityIds,
-                          orgOrCompanyId,
-                          forceRegenerate, // 選択されたモードに応じて設定
-                          (current, total, entityId, status) => {
-                            setRegenerationProgress(prev => ({
-                              ...prev,
-                              // success, skipped, errorのすべての場合にcurrentを増やす（処理が完了したことを示す）
-                              current: prev.current + (status === 'success' || status === 'skipped' || status === 'error' ? 1 : 0),
-                              logs: [
-                                ...prev.logs,
-                                {
-                                  type: status === 'success' ? 'success' : status === 'error' ? 'error' : 'skip',
-                                  message: `エンティティ: ${entity.name} (${status === 'success' ? '成功' : status === 'error' ? 'エラー' : 'スキップ'})`,
-                                  timestamp: new Date(),
-                                },
-                              ],
-                              stats: {
-                                ...prev.stats,
-                                success: prev.stats.success + (status === 'success' ? 1 : 0),
-                                skipped: prev.stats.skipped + (status === 'skipped' ? 1 : 0),
-                                errors: prev.stats.errors + (status === 'error' ? 1 : 0),
-                              },
-                            }));
+                    for (const summary of summaries) {
+                      if (isCancelledRef.current) {
+                        setRegenerationProgress(prev => ({
+                          ...prev,
+                          status: 'cancelled',
+                          logs: [
+                            ...prev.logs,
+                            {
+                              type: 'info',
+                              message: '処理が中止されました',
+                              timestamp: new Date(),
+                            },
+                          ],
+                        }));
+                        break;
+                      }
+
+                      if (!summary.organizationId || !summary.incidentLogId || !summary.sectionType) {
+                        setRegenerationProgress(prev => ({
+                          ...prev,
+                          current: prev.current + 1,
+                          logs: [
+                            ...prev.logs,
+                            {
+                              type: 'skip',
+                              message: 'サマリ: 必須情報が不足しているためスキップしました',
+                              timestamp: new Date(),
+                            },
+                          ],
+                          stats: {
+                            ...prev.stats,
+                            skipped: prev.stats.skipped + 1,
                           },
-                          () => isCancelledRef.current // shouldCancelコールバック
+                        }));
+                        continue;
+                      }
+
+                      const content = summary.summaryText || summary.summary || '';
+                      if (!content.trim()) {
+                        setRegenerationProgress(prev => ({
+                          ...prev,
+                          current: prev.current + 1,
+                          logs: [
+                            ...prev.logs,
+                            {
+                              type: 'skip',
+                              message: `サマリ: ${summary.sectionType}（内容なし）`,
+                              timestamp: new Date(),
+                            },
+                          ],
+                          stats: {
+                            ...prev.stats,
+                            skipped: prev.stats.skipped + 1,
+                          },
+                        }));
+                        continue;
+                      }
+
+                      const key = `${summary.incidentLogId}::${summary.sectionType}`;
+                      const normalizedImportance: 'high' | 'medium' | 'low' | undefined =
+                        summary.importance === 'high' || summary.importance === 'medium' || summary.importance === 'low'
+                          ? summary.importance
+                          : undefined;
+                      const metadata = {
+                        summary: summary.summary || summary.summaryText || '',
+                        keywords: parseKeywordsValue(summary.keywordsJson),
+                        semanticCategory: summary.semanticCategory,
+                        importance: normalizedImportance,
+                        entities: (entityMap.get(key) || []) as any,
+                        relations: (relationMap.get(key) || []) as any,
+                      };
+
+                      try {
+                        const sectionTitle = summarySectionLabel[summary.sectionType] || summary.sectionType;
+                        await saveTopicEmbedding(
+                          summary.sectionType,
+                          undefined,
+                          summary.organizationId,
+                          sectionTitle,
+                          content,
+                          metadata,
+                          undefined,
+                          null,
+                          summary.incidentLogId,
+                          {
+                            provider: embeddingProvider,
+                            model: embeddingModel,
+                          }
                         );
-                        
-                        // 停止チェック（バッチ処理後）
-                        if (isCancelledRef.current) {
-                          break;
-                        }
+                        setRegenerationProgress(prev => ({
+                          ...prev,
+                          current: prev.current + 1,
+                          logs: [
+                            ...prev.logs,
+                            {
+                              type: 'success',
+                              message: `サマリ: ${sectionTitle}（成功）`,
+                              timestamp: new Date(),
+                            },
+                          ],
+                          stats: {
+                            ...prev.stats,
+                            success: prev.stats.success + 1,
+                          },
+                        }));
+                      } catch (error) {
+                        setRegenerationProgress(prev => ({
+                          ...prev,
+                          current: prev.current + 1,
+                          logs: [
+                            ...prev.logs,
+                            {
+                              type: 'error',
+                              message: `サマリ: ${summary.sectionType}（エラー）`,
+                              timestamp: new Date(),
+                            },
+                          ],
+                          stats: {
+                            ...prev.stats,
+                            errors: prev.stats.errors + 1,
+                          },
+                        }));
                       }
                     }
 
-                    // リレーションの再生成
-                    if (selectedType === 'all' || selectedType === 'relations') {
-                      for (const relation of targetRelations) {
-                        // 停止チェック
-                        if (isCancelledRef.current) {
-                          setRegenerationProgress(prev => ({
-                            ...prev,
-                            status: 'cancelled',
-                            logs: [
-                              ...prev.logs,
-                              {
-                                type: 'info',
-                                message: '処理が中止されました',
-                                timestamp: new Date(),
-                              },
-                            ],
-                          }));
-                          break;
-                        }
-                        
-                        // organizationIdを取得（リレーション自体のorganizationIdを優先、なければ関連エンティティから取得）
-                        let organizationId = relation.organizationId;
-                        if (!organizationId) {
-                          const relatedEntity = entities.find(e => e.id === relation.sourceEntityId || e.id === relation.targetEntityId);
-                          organizationId = relatedEntity?.organizationId;
-                        }
-                        
-                        // organizationIdが必要
-                        if (!organizationId) {
-                          devWarn(`⚠️ リレーション ${relation.id} (${relation.relationType}) にorganizationIdがありません。スキップします。`);
-                          continue;
-                        }
-                        
-                        // organizationIdを使用（typeで組織と事業会社を区別）
-                        const orgOrCompanyId = organizationId || '';
-
-                        // Graphvizのリレーション（yamlFileIdが設定されている）の場合はtopicIdがnullでもOK
-                        // topicIdもyamlFileIdもない場合はスキップ
-                        if (!relation.topicId && !relation.yamlFileId) {
-                          devWarn(`⚠️ リレーション ${relation.id} (${relation.relationType}) にtopicIdもyamlFileIdもありません。スキップします。`);
-                          continue;
-                        }
-                        
-                        // Graphvizのリレーションの場合、ログに出力
-                        if (relation.yamlFileId) {
-                          devLog(`📊 Graphvizリレーションの埋め込み生成: ${relation.id} (yamlFileId: ${relation.yamlFileId}, topicId: ${relation.topicId || 'null'})`);
-                        }
-
-                        // 未生成のみの場合は、既にフィルタリング済みなのでチェック不要
-                        // batchUpdateRelationEmbeddings内でもチェックが行われるため、ここではスキップ
-
-                        const relationIds = [relation.id];
-                        await batchUpdateRelationEmbeddings(
-                          relationIds,
-                          orgOrCompanyId,
-                          forceRegenerate, // 選択されたモードに応じて設定
-                          (current, total, relationId, status) => {
-                            setRegenerationProgress(prev => ({
-                              ...prev,
-                              // success, skipped, errorのすべての場合にcurrentを増やす（処理が完了したことを示す）
-                              current: prev.current + (status === 'success' || status === 'skipped' || status === 'error' ? 1 : 0),
-                              logs: [
-                                ...prev.logs,
-                                {
-                                  type: status === 'success' ? 'success' : status === 'error' ? 'error' : 'skip',
-                                  message: `リレーション: ${relation.relationType} (${status === 'success' ? '成功' : status === 'error' ? 'エラー' : 'スキップ'})`,
-                                  timestamp: new Date(),
-                                },
-                              ],
-                              stats: {
-                                ...prev.stats,
-                                success: prev.stats.success + (status === 'success' ? 1 : 0),
-                                skipped: prev.stats.skipped + (status === 'skipped' ? 1 : 0),
-                                errors: prev.stats.errors + (status === 'error' ? 1 : 0),
-                              },
-                            }));
-                          },
-                          () => isCancelledRef.current // shouldCancelコールバック
-                        );
-                        
-                        // 停止チェック（バッチ処理後）
-                        if (isCancelledRef.current) {
-                          break;
-                        }
-                      }
-                    }
-
-                    // トピックの再生成
-                    if (selectedType === 'all' || selectedType === 'topics') {
-                      // トピックをmeetingNoteIdごとにグループ化
-                      const topicsByMeetingNote = new Map<string, Array<{ id: string; title: string; content: string; metadata?: any }>>();
-                      
-                      for (const topic of targetTopics) {
-                        if (!topic.organizationId || !topic.meetingNoteId) {
-                          devWarn(`⚠️ トピック ${topic.id} (${topic.title}) にorganizationIdまたはmeetingNoteIdがありません。スキップします。`);
-                          continue;
-                        }
-
-                        // 未生成のみの場合は、既にフィルタリング済みなのでチェック不要
-                        // batchUpdateTopicEmbeddings内でもチェックが行われるため、ここではスキップ
-
-                        if (!topicsByMeetingNote.has(topic.meetingNoteId)) {
-                          topicsByMeetingNote.set(topic.meetingNoteId, []);
-                        }
-
-                        const topicData = {
-                          id: topic.id,
-                          title: topic.title,
-                          content: topic.content || '',
-                          metadata: {
-                            keywords: topic.keywords,
-                            semanticCategory: topic.semanticCategory,
-                            summary: topic.summary,
-                            importance: topic.importance,
-                          },
-                        };
-
-                        topicsByMeetingNote.get(topic.meetingNoteId)!.push(topicData);
-                      }
-
-                      // 各議事録ごとにトピック埋め込みを再生成
-                      for (const [meetingNoteId, topicList] of topicsByMeetingNote.entries()) {
-                        // 停止チェック
-                        if (isCancelledRef.current) {
-                          setRegenerationProgress(prev => ({
-                            ...prev,
-                            status: 'cancelled',
-                            logs: [
-                              ...prev.logs,
-                              {
-                                type: 'info',
-                                message: '処理が中止されました',
-                                timestamp: new Date(),
-                              },
-                            ],
-                          }));
-                          break;
-                        }
-                        
-                        const firstTopic = topicList[0];
-                        if (!firstTopic) continue;
-
-                        // 組織IDを取得（最初のトピックから）
-                        const orgTopic = targetTopics.find(t => t.meetingNoteId === meetingNoteId);
-                        if (!orgTopic?.organizationId) {
-                          devWarn(`⚠️ 議事録 ${meetingNoteId} のトピックにorganizationIdがありません。スキップします。`);
-                          continue;
-                        }
-
-                        await batchUpdateTopicEmbeddings(
-                          topicList,
-                          meetingNoteId,
-                          orgTopic.organizationId,
-                          forceRegenerate, // 選択されたモードに応じて設定
-                          (current, total, topicId, status) => {
-                            const topic = topicList.find(t => t.id === topicId);
-                            setRegenerationProgress(prev => ({
-                              ...prev,
-                              // success, skipped, errorのすべての場合にcurrentを増やす（処理が完了したことを示す）
-                              current: prev.current + (status === 'success' || status === 'skipped' || status === 'error' ? 1 : 0),
-                              logs: [
-                                ...prev.logs,
-                                {
-                                  type: status === 'success' ? 'success' : status === 'error' ? 'error' : 'skip',
-                                  message: `トピック: ${topic?.title || topicId} (${status === 'success' ? '成功' : status === 'error' ? 'エラー' : 'スキップ'})`,
-                                  timestamp: new Date(),
-                                },
-                              ],
-                              stats: {
-                                ...prev.stats,
-                                success: prev.stats.success + (status === 'success' ? 1 : 0),
-                                skipped: prev.stats.skipped + (status === 'skipped' ? 1 : 0),
-                                errors: prev.stats.errors + (status === 'error' ? 1 : 0),
-                              },
-                            }));
-                          },
-                          () => isCancelledRef.current // shouldCancelコールバック
-                        );
-                        
-                        // 停止チェック（バッチ処理後）
-                        if (isCancelledRef.current) {
-                          break;
-                        }
-                      }
-                    }
-
-                    // 停止されていない場合のみ完了ステータスを設定
                     if (!isCancelledRef.current) {
                       setRegenerationProgress(prev => ({ ...prev, status: 'completed' }));
-                      // 完了ステータスを設定した後、グローバル状態も更新
                       completeRegeneration();
                     }
                   } catch (error: any) {
@@ -838,7 +729,6 @@ export default function EmbeddingRegenerationModal({
                         },
                       ],
                     }));
-                    // エラー時も完了ステータスを設定した場合はグローバル状態を更新
                     if (!isCancelledRef.current) {
                       completeRegeneration();
                     } else {

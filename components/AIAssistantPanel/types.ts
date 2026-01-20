@@ -9,6 +9,7 @@ export interface AIAssistantPanelProps {
   isOpen: boolean;
   onClose: () => void;
   initialQuery?: string;
+  inline?: boolean;
 }
 
 export interface ModelInfo {

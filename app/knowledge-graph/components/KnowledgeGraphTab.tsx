@@ -11,6 +11,7 @@ import { useEmbeddingRegeneration } from '@/components/EmbeddingRegenerationCont
 import VersionCheckModal from '@/components/knowledge-graph/modals/VersionCheckModal';
 import EntityDetailModal from '@/components/knowledge-graph/modals/EntityDetailModal';
 import RelationDetailModal from '@/components/knowledge-graph/modals/RelationDetailModal';
+import IncidentSummaryModal from '@/components/knowledge-graph/modals/IncidentSummaryModal';
 import DeleteEntityModal from '@/components/knowledge-graph/modals/DeleteEntityModal';
 import BulkDeleteModal from '@/components/knowledge-graph/modals/BulkDeleteModal';
 import EmbeddingRegenerationModal from '@/components/knowledge-graph/modals/EmbeddingRegenerationModal';
@@ -24,6 +25,9 @@ import { useEmbeddingRegenerationState } from '@/components/knowledge-graph/hook
 import { useVersionCheck } from '@/components/knowledge-graph/hooks/useVersionCheck';
 import { useDevConsoleCommands } from '@/components/knowledge-graph/hooks/useDevConsoleCommands';
 import { entityTypeLabels, relationTypeLabels } from '@/components/knowledge-graph/constants/typeLabels';
+import { getIncidentAiSummaries, getIncidentAiSummaryDetail, type IncidentAiSummaryRow, type IncidentAiSummaryDetail } from '@/lib/incidentAiGraph';
+import type { IncidentAISummarySectionType } from '@/lib/incidentLogTopicEmbeddings';
+import type { Entity } from '@/types/entity';
 
 export function KnowledgeGraphTab() {
   // データ読み込みロジックをカスタムフックに抽出
@@ -61,6 +65,10 @@ export function KnowledgeGraphTab() {
   const [relationSearchQuery, setRelationSearchQuery] = useState('');
   const [relationTypeFilter, setRelationTypeFilter] = useState<string>('all');
   const [topicSearchQuery, setTopicSearchQuery] = useState('');
+  const [incidentAiSummaries, setIncidentAiSummaries] = useState<IncidentAiSummaryRow[]>([]);
+  const [summaryModalState, setSummaryModalState] = useState<{ incidentLogId: string; sectionType: IncidentAISummarySectionType } | null>(null);
+  const [summaryModalData, setSummaryModalData] = useState<IncidentAiSummaryDetail | null>(null);
+  const [summaryModalLoading, setSummaryModalLoading] = useState(false);
   
   // ページネーション状態
   const [entityPage, setEntityPage] = useState(1);
@@ -78,41 +86,64 @@ export function KnowledgeGraphTab() {
   const [showOrganizationFilter, setShowOrganizationFilter] = useState(false);
   const [showMemberFilter, setShowMemberFilter] = useState(false);
   const [showImportanceFilter, setShowImportanceFilter] = useState(false);
-  
+
   // 埋め込み再生成のグローバル状態管理
   const { startRegeneration, completeRegeneration, cancelRegeneration } = useEmbeddingRegeneration();
+  useEffect(() => {
+    let cancelled = false;
+    const loadIncidentSummaries = async () => {
+      try {
+        const rows = await getIncidentAiSummaries();
+        if (!cancelled) {
+          setIncidentAiSummaries(rows);
+        }
+      } catch (error) {
+        console.error('❌ 障害ログAIサマリの読み込みエラー:', error);
+        if (!cancelled) {
+          setIncidentAiSummaries([]);
+        }
+      }
+    };
+    loadIncidentSummaries();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadSummary = async () => {
+      if (!summaryModalState) {
+        setSummaryModalData(null);
+        return;
+      }
+      setSummaryModalLoading(true);
+      try {
+        const data = await getIncidentAiSummaryDetail({
+          incidentLogId: summaryModalState.incidentLogId,
+          sectionType: summaryModalState.sectionType,
+        });
+        if (!cancelled) {
+          setSummaryModalData(data);
+        }
+      } catch (error) {
+        console.error('❌ 障害サマリの取得エラー:', error);
+        if (!cancelled) {
+          setSummaryModalData(null);
+        }
+      } finally {
+        if (!cancelled) {
+          setSummaryModalLoading(false);
+        }
+      }
+    };
+    loadSummary();
+    return () => {
+      cancelled = true;
+    };
+  }, [summaryModalState]);
   
   // 埋め込み再生成関連の状態をカスタムフックに抽出
-  const {
-    showRegenerationModal,
-    setShowRegenerationModal,
-    selectedTypeFilter,
-    setSelectedTypeFilter,
-    regenerationType,
-    setRegenerationType,
-    missingCounts,
-    setMissingCounts,
-    isCountingMissing,
-    setIsCountingMissing,
-    showCleanupConfirm,
-    setShowCleanupConfirm,
-    showRepairEntityConfirm,
-    setShowRepairEntityConfirm,
-    showRepairRelationConfirm,
-    setShowRepairRelationConfirm,
-    showRepairTopicConfirm,
-    setShowRepairTopicConfirm,
-    isRegeneratingEmbeddings,
-    setIsRegeneratingEmbeddings,
-    regenerationProgress,
-    setRegenerationProgress,
-    isCancelledRef,
-    updateMissingCountsOrganization,
-  } = useEmbeddingRegenerationState({
-    entities,
-    relations,
-    topics,
-  });
   // バージョンチェック関連のロジックをカスタムフックに抽出
   const {
     showVersionCheck,
@@ -156,10 +187,8 @@ export function KnowledgeGraphTab() {
     filteredTopics,
     paginatedEntities,
     paginatedRelations,
-    paginatedTopics,
     totalEntityPages,
     totalRelationPages,
-    totalTopicPages,
     filteredRelationIds,
   } = useKnowledgeGraphFilters({
     entities,
@@ -189,6 +218,49 @@ export function KnowledgeGraphTab() {
     setTopicPage,
   });
 
+  const {
+    showRegenerationModal,
+    setShowRegenerationModal,
+    selectedTypeFilter,
+    setSelectedTypeFilter,
+    regenerationType,
+    setRegenerationType,
+    missingCounts,
+    setMissingCounts,
+    isCountingMissing,
+    setIsCountingMissing,
+    showCleanupConfirm,
+    setShowCleanupConfirm,
+    showRepairEntityConfirm,
+    setShowRepairEntityConfirm,
+    showRepairRelationConfirm,
+    setShowRepairRelationConfirm,
+    showRepairTopicConfirm,
+    setShowRepairTopicConfirm,
+    isRegeneratingEmbeddings,
+    setIsRegeneratingEmbeddings,
+    regenerationProgress,
+    setRegenerationProgress,
+    isCancelledRef,
+    updateMissingCountsOrganization,
+  } = useEmbeddingRegenerationState({
+    entities: filteredEntities,
+    relations: filteredRelations,
+    topics: filteredTopics,
+  });
+
+  const handleEntityClick = (entity: Entity) => {
+    const metadata = entity.metadata as any;
+    if (metadata?.source === 'incident-ai' && metadata?.incidentLogId && metadata?.sectionType) {
+      setSummaryModalState({
+        incidentLogId: metadata.incidentLogId,
+        sectionType: metadata.sectionType as IncidentAISummarySectionType,
+      });
+      return;
+    }
+    setSelectedEntity(entity);
+  };
+
   return (
     <>
       <div style={{ padding: '24px' }}>
@@ -206,10 +278,10 @@ export function KnowledgeGraphTab() {
         </div>
 
         {/* フィルターセクション */}
-        <KnowledgeGraphFilters
-          organizations={organizations}
+          <KnowledgeGraphFilters
+            organizations={organizations}
           members={members}
-          selectedOrganizationIds={selectedOrganizationIds}
+            selectedOrganizationIds={selectedOrganizationIds}
           setSelectedOrganizationIds={setSelectedOrganizationIds}
           selectedMemberIds={selectedMemberIds}
           setSelectedMemberIds={setSelectedMemberIds}
@@ -255,28 +327,21 @@ export function KnowledgeGraphTab() {
               <EntityRelationList
                 entities={entities}
                 relations={relations}
-                topics={topics}
+                incidentSummaries={incidentAiSummaries}
                 filteredEntities={filteredEntities}
                 filteredRelations={filteredRelations}
-                filteredTopics={filteredTopics}
                 paginatedEntities={paginatedEntities}
                 paginatedRelations={paginatedRelations}
-                paginatedTopics={paginatedTopics}
                 entityPage={entityPage}
                 setEntityPage={setEntityPage}
                 totalEntityPages={totalEntityPages}
                 relationPage={relationPage}
                 setRelationPage={setRelationPage}
                 totalRelationPages={totalRelationPages}
-                topicPage={topicPage}
-                setTopicPage={setTopicPage}
-                totalTopicPages={totalTopicPages}
                 entitySearchQuery={entitySearchQuery}
                 setEntitySearchQuery={setEntitySearchQuery}
                 relationSearchQuery={relationSearchQuery}
                 setRelationSearchQuery={setRelationSearchQuery}
-                topicSearchQuery={topicSearchQuery}
-                setTopicSearchQuery={setTopicSearchQuery}
                 entityTypeFilter={entityTypeFilter}
                 setEntityTypeFilter={setEntityTypeFilter}
                 relationTypeFilter={relationTypeFilter}
@@ -301,9 +366,7 @@ export function KnowledgeGraphTab() {
                   relations={filteredRelations}
                   isLoading={false}
                   maxNodes={1000}
-                  onEntityClick={() => {
-                    setViewMode('list');
-                  }}
+                  onEntityClick={handleEntityClick}
                   highlightedEntityId={highlightedEntityId}
                   highlightedRelationId={highlightedRelationId}
                 />
@@ -365,6 +428,13 @@ export function KnowledgeGraphTab() {
         relation={selectedRelation}
         relationTypeLabels={relationTypeLabels}
         onClose={() => setSelectedRelation(null)}
+      />
+
+      <IncidentSummaryModal
+        isOpen={!!summaryModalState}
+        isLoading={summaryModalLoading}
+        summary={summaryModalData}
+        onClose={() => setSummaryModalState(null)}
       />
 
       {/* エンティティ削除確認モーダル */}

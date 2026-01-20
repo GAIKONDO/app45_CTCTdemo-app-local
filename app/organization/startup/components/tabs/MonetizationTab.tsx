@@ -7,7 +7,7 @@ import { generateUniqueId } from '@/lib/orgApi';
 
 // MermaidDiagramを動的にインポート（SSRを無効化）
 const MermaidDiagram = dynamic(
-  () => import('@/components/pages/component-test/test-concept/MermaidDiagram'),
+  () => import('@/components/MermaidDiagram'),
   { ssr: false }
 );
 

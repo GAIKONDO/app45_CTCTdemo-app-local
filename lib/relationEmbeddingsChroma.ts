@@ -5,6 +5,7 @@
 
 import { callTauriCommand } from './localFirebase';
 import { generateEmbedding } from './embeddings';
+import type { EmbeddingProvider } from './embeddings';
 import type { RelationEmbedding } from '@/types/relationEmbedding';
 import type { Relation } from '@/types/relation';
 import { getEntityById } from './entityApi';
@@ -89,8 +90,19 @@ export async function saveRelationEmbeddingToChroma(
     const combinedText = combinedParts.join('\n\n');
     const combinedEmbedding = await generateEmbedding(combinedText);
 
-    // 埋め込みベクトルの次元数をチェック
-    if (combinedEmbedding.length !== 1536) {
+    // 埋め込みベクトルの次元数をチェック（OpenAIのみ厳密にチェック）
+    let provider: EmbeddingProvider = 'openai';
+    if (typeof window !== 'undefined') {
+      const savedProvider = localStorage.getItem('embeddingProvider') as EmbeddingProvider | null;
+      if (savedProvider === 'openai' || savedProvider === 'ollama') {
+        provider = savedProvider;
+      }
+    }
+    const envProvider = process.env.NEXT_PUBLIC_EMBEDDING_PROVIDER as EmbeddingProvider | undefined;
+    if (envProvider === 'openai' || envProvider === 'ollama') {
+      provider = envProvider;
+    }
+    if (provider === 'openai' && combinedEmbedding.length !== 1536) {
       throw new Error(`埋め込みベクトルの次元数が一致しません。期待値: 1536, 実際: ${combinedEmbedding.length}`);
     }
 
@@ -226,8 +238,19 @@ export async function findSimilarRelationsChroma(
     // クエリの埋め込みを生成
     const queryEmbedding = await generateEmbedding(queryText);
 
-    // 埋め込みベクトルの次元数をチェック
-    if (queryEmbedding.length !== 1536) {
+    // 埋め込みベクトルの次元数はOpenAIのみ厳密にチェック
+    let provider: EmbeddingProvider = 'openai';
+    if (typeof window !== 'undefined') {
+      const savedProvider = localStorage.getItem('embeddingProvider') as EmbeddingProvider | null;
+      if (savedProvider === 'openai' || savedProvider === 'ollama') {
+        provider = savedProvider;
+      }
+    }
+    const envProvider = process.env.NEXT_PUBLIC_EMBEDDING_PROVIDER as EmbeddingProvider | undefined;
+    if (envProvider === 'openai' || envProvider === 'ollama') {
+      provider = envProvider;
+    }
+    if (provider === 'openai' && queryEmbedding.length !== 1536) {
       throw new Error(`埋め込みベクトルの次元数が一致しません。期待値: 1536, 実際: ${queryEmbedding.length}`);
     }
 

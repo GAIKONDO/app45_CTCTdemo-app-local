@@ -32,6 +32,16 @@ cd /Users/gaikondo/Desktop/test-app/app50_LFM2
 ./ai/bin/run_lfm2_server.sh ./ai/models/LFM2-8B-A1B-Q4_K_M.gguf
 ```
 
+### 複数インスタンス（並列化）で使う場合
+
+環境変数 `NEXT_PUBLIC_LLAMA_CPP_API_URLS` に複数URLをカンマ区切りで設定します。
+
+```bash
+export NEXT_PUBLIC_LLAMA_CPP_API_URLS="http://localhost:8080,http://localhost:8081,http://localhost:8082"
+```
+
+アプリ内でローカルストレージに設定する場合は、キー `NEXT_PUBLIC_LLAMA_CPP_API_URLS` を使ってください。
+
 **確認**:
 - サーバーが `http://localhost:8080` で起動していること
 - エラーメッセージがないこと

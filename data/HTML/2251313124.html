@@ -1,0 +1,1265 @@
+<html xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"><head>
+<script src="../../ecl.js"></script>
+<script src="../../iine.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>2251313124_TableauServerのセキュリティ対策</title>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:Order msdt:dt="string">648500.000000000</mso:Order>
+<mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
+<mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
+<mso:TemplateUrl msdt:dt="string"></mso:TemplateUrl>
+<mso:ContentTypeId msdt:dt="string">0x010100EA36518E1E21534EBFC135EB6658DFBB</mso:ContentTypeId>
+<mso:TriggerFlowInfo msdt:dt="string"></mso:TriggerFlowInfo>
+<mso:_SourceUrl msdt:dt="string"></mso:_SourceUrl>
+<mso:_SharedFileIndex msdt:dt="string"></mso:_SharedFileIndex>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head><body onLoad="init()">
+
+<DIV onclick="return _pprConsumeClick(event);" onkeypress="return false;" onkeyup="return false;" id=_pprBlockingDiv onkeydown="return false;" style="CURSOR: wait; HEIGHT: 0px; WIDTH: 0px; POSITION: absolute; LEFT: 0px; TOP: 0px"></DIV>
+<DIV id=_uixDownload class=x38 style="BEHAVIOR: url(#default#download)"></DIV>
+
+<SPAN id=_pprPageContent>
+<FORM id=DefaultFormName style="MARGIN: 0px" method=post name=DefaultFormName action=/OA_HTML/OA.jsp?page=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG&amp;language_code=JA&amp;searchType=customize&amp;fwkQBSearchTypeSource=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG__QueryRN__20009&amp;_ti=538524077&amp;retainAM=N&amp;addBreadCrumb=N&amp;oapc=6&amp;oas=6kxCShS2RaxOHl4eMCzmrQ..><INPUT id=_AM_TX_ID_FIELD type=hidden value=1 name=_AM_TX_ID_FIELD><INPUT id=_FORM type=hidden value=DefaultFormName name=_FORM><SPAN id=lovHFCId><INPUT id=lovAutoClearHFInputIncidentNum type=hidden value=N name=lovAutoClearHFInputIncidentNum>
+
+<INPUT id=lovCriteriaHiddenFieldInputIncidentNum type=hidden value=InputIncidentNum name=lovCriteriaHiddenFieldInputIncidentNum><INPUT id=lovPassiveCriteriaHFInputIncidentNum type=hidden name=lovPassiveCriteriaHFInputIncidentNum><INPUT id=BASE_FORM_NAME type=hidden value=DefaultFormName name=BASE_FORM_NAME><INPUT id=lovOnClickJSHiddenFieldInputIncidentNum type=hidden name=lovOnClickJSHiddenFieldInputIncidentNum><INPUT id=lovOnClickJSExecutedHiddenFieldInputIncidentNum type=hidden value=N name=lovOnClickJSExecutedHiddenFieldInputIncidentNum><INPUT id=lovJSHiddenFieldInputIncidentNum type=hidden name=lovJSHiddenFieldInputIncidentNum></SPAN><SPAN id=PageLayoutRN>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap>
+<TABLE cellSpacing=2 cellPadding=0 width="1%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD></TR>
+<TR>
+<TD vAlign=top noWrap></TD></TR></TBODY></TABLE></TD>
+<TD style="POSITION: relative; PADDING-BOTTOM: 8px; Z-INDEX: 10" vAlign=bottom align=right>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="OA.jsp?_rc=FNDPORTALRELEASEAM&amp;_ri=0&amp;retainAM=N&amp;_ti=538524077&amp;oapc=6&amp;menu=Y&amp;oas=4eQTGkAkKPrr7C1Z_Am-9Q.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OALogout.jsp?menu=Y"></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OA.jsp?page=/oracle/apps/fnd/preferences/webui/PreferencesPG&amp;retainAM=Y&amp;_ti=538524077&amp;oapc=6&amp;menu=Y&amp;addBreadCrumb=S&amp;OAPF=Y&amp;oas=VmOqMKgrBbMAkbppZ56MJw.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD width="100%" colSpan=2>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD width="100%">
+
+</TD>
+<TD></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<DIV>
+
+
+<DIV>
+<DIV class=x63>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H1 class=x18>サービス要求Q&amp;A時系列表示</H1></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR vAlign=top>
+<TD width="100%"></TD>
+<TD noWrap>
+<TABLE id=ButtonBarRN2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2 href="#"></A></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD>
+
+</TD></TR></TBODY></TABLE>
+
+<SPAN id=QATimeListHeaderRN>
+
+
+
+<TABLE id=SearchQAListHeader cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=7 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>検索条件入力</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=SearchQAContents cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=InputIncidentNum__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top noWrap>
+
+
+
+
+
+<SPAN id=InputIncidentNum__xc_0><INPUT onchange="return _LovInputVTF('InputIncidentNum',0,_getInputField(event),1,1);" onkeypress="return _submitOnEnter(event, 'DefaultFormName');" id=InputIncidentNum class=x4 value=2251313124 name=InputIncidentNum>
+
+</A></SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'SEARCHQA\',source:\'SearchButton\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'SearchButton\'});return false',this,event,true)" id=SearchButton href="#"></A></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+
+
+<SPAN id=RowSeparator>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=11></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+
+<TABLE id=QATimeListHeader1 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>サービス要求情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD><SPAN id=QATimeListContents1>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=IncidentNumber__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentNumber>2251313124</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=GroupName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当グループ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=GroupName>Tableauグループ</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=IncidentStatus__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentStatus>クローズ連絡待</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=Summary__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>問題要約</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Summary>TableauServerのセキュリティ対策</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=ResourceName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=ResourceName>藤原 達也　高弘 (3131339)</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=QATimeListHeader2 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>製品情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=QATimeListContents2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category1Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ１</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category1Name>Tableau</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category2Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ２</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category2Name>Server</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category3Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ３</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category3Name></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+<SPAN id=QueryRN><SPAN id=ResultsTableRN>
+<TABLE cellSpacing=0 cellPadding=0 width="95%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE class=x1h border=3 cellSpacing=0 cellPadding=1 width="100%">
+<TBODY>
+<TR>
+<TH id=ResultsColumn2 class=x1r width="30%" scope=col><SPAN id=sortableHeader2 class=x24>QA情報
+
+</SPAN></TH>
+<TH id=ResultsColumn3 class="x1r x4m" scope=col><SPAN id=sortableHeader3 class=x24>内容</SPAN></TH></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:0>
+<TD id=ResultsTableRN:SpacerCell1:0>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:0 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:0 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:0 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:0 title=作成日>2014/02/10 21:49:43</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:0 title=作成完了日>2014/02/12 10:14:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:0 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:0 title=最終更新日>2014/02/12 10:14:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:0 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:0 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:0>
+<TD id=ResultsTableRN:SpacerCell2:0>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:0 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:0 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:0 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:0><BR><PRE>※返信は、小職以外にも、以下の3アドレスを加えて下さい。
+&lt;tableau@ddt-g.co.jp&gt;
+&lt;kenji.ooshima@ddt-g.co.jp&gt;
+&lt;akio.yamada@ddt-g.co.jp&gt;
+
+【お問い合わせ内容】
+ソフトバンクモバイル様が購入されたTableau Serverを社内で使用するにあたり、
+セキュリティホール（脆弱性）への対応がどの程度なされているかを、
+確認する必要が生じております。
+
+TableauServerが、以下の各脆弱性が、
+存在しない（対応している）製品仕様であるかをご教示下さい。
+参考：http://www.ipa.go.jp/security/vuln/documents/website_security.pdf
+※具体的な「対応方法」の回答が難しい場合、
+　対応の有無だけでもご教示下さい。
+
+
+1）OSコマンド・インジェクション
+⇒URLパラメータ指定して、TableauServer上のOSコマンドを不正に実行
+＜対応方法例＞
+　・OSコマンドを実行する関数を使用していない。
+　・OSコマンドを実行する関数は、製品上決められた(製品が許可している)処理のみ実行する。
+
+2) パス名パラメータの未チェック/ディレクトリ・トラバーサル
+⇒URLパラメータ指定して、TableauServer上のファイルを直接表示
+＜対応方法例＞
+　・URLパラメータで、TableauServer上のファイル名を直接指定していない。
+　　（指定したURLは、必ずTableauServer内のプログラムで解釈され、
+　　　表示する仕様にないTableauServer上のファイルは表示されない。）
+
+3) セッション管理の不備
+⇒セッションIDの生成規則を割り出し、有効なセッションIDを推測してなりすましのアクセスを行う
+＜対応方法例＞
+　・セッションIDが乱数的にで生成される。
+　・HTTPS通信で利用するCookieにはsecureを加える
+　・ログイン成功時に新規にセッションIDが割り振られて、そのセッションIDを使用する。
+
+4) クロスサイト・スクリプティング
+⇒スクリプトを埋め込み、他の利用者のブラウザ上で不正なスクリプトを実行する
+＜対応方法例＞
+　・入力可能なフィールド（コメントなど）に入力された文字は、
+　　文字列として扱われ、HTMLやスクリプトが記述されていても、
+　　表示時に動作せずに文字として表示される。
+
+5) CSRF(クロスサイト・リクエスト・フォージェリ)
+⇒外部サイトを経由した悪意のあるリクエストにより、他の利用者が予期しない処理を実行させられる
+＜対応方法例＞
+　・処理を実行するページを POST メソッドでアクセスするようにし、その「hidden パラメータ」に秘密情報が挿入されるよう、
+　　前のページを自動生成して、実行ページではその値が正しい場合のみ処理を実行する
+　・Referer が正しいリンク元かを確認し、正しい場合のみ処理を実行する。
+
+6) HTTPヘッダ・インジェクション
+⇒任意のレスポンスヘッダフィールドやレスポンスボディを作成し、
+　他の利用者に偽のページを表示したりスクリプトを実行したりする。
+＜対応方法例＞
+　・ヘッダの出力を直接行わず、ウェブアプリケーションの実行環境や言語に用意されているヘッダ出力用API を使用する。
+
+以上、よろしくお願いします。
+
+--------------------------------------------------------------------
+【契約番号】:21524
+
+【製品名】:Tableau
+【製品バージョン】:8.1
+【Build Number】:（最新）
+【製品の言語】：日本語
+【データソース製品およびバージョン】:Any
+【OSおよびバージョン】:Any
+
+--------------------------------------------------------------------</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:1>
+<TD id=ResultsTableRN:SpacerCell1:1>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:1 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:1 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:1 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:1 title=作成日>2014/02/12 10:14:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:1 title=作成完了日>2014/02/12 10:14:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:1 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:1 title=最終更新日>2014/02/12 10:19:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:1 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:1 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:1>
+<TD id=ResultsTableRN:SpacerCell2:1>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:1 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:1 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:1 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:1><BR><PRE>いつも大変お世話になっております。
+本件対応させていただきます。
+
+お問い合わせいただきました内容につきまして
+確認の上、調査および回答をさせていただきますので、
+少々お時間をいただけますよう、よろしくお願いいたします。
+
+以上、何卒よろしくお願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:2>
+<TD id=ResultsTableRN:SpacerCell1:2>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:2 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:2 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:2 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:2 title=作成日>2014/02/12 13:34:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:2 title=作成完了日>2014/02/12 13:40:07</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:2 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:2 title=最終更新日>2014/02/12 13:41:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:2 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:2 title=添付>有</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:2>
+<TD id=ResultsTableRN:SpacerCell2:2>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:2 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:2 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:2 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:2><BR><PRE>[SR:2251313124] TableauServerのセキュリティ対策
+
+お疲れ様です。
+Tableau 製品の開発におけるセキュリティ脆弱性対応方針のホワイトペーパーが
+ございますのでまずはこちらをご確認くださいますでしょうか。
+
+また、ご質問いただいた脆弱性はWebサーバー部分に関するもののように
+見受けられます。
+Tableau Server のWebサーバー部分はThird-Party 製品である Apache を
+使用しています。
+Apacheのバージョンは下記コマンドで確認できますので、Webサーバー部分の
+脆弱性についてはApache側から調査いただけますでしょうか。
+
+&gt;cd c:\Program Files\Tableau\Tableau Server\8.1\apache\bin\
+&gt;httpd -v
+
+なお、8.1系での既知の脆弱性としてSQLインジェクションがあり、8.1.2 にて
+修正されております。
+
+http://jvndb.jvn.jp/ja/contents/2014/JVNDB-2014-001300.html
+http://www.tableausoftware.com/support/releases/812?signin=96c052c4253b780999b7ca0255dde21f
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:3>
+<TD id=ResultsTableRN:SpacerCell1:3>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:3 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:3 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:3 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:3 title=作成日>2014/02/12 21:05:09</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:3 title=作成完了日>2014/02/19 13:53:54</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:3 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:3 title=最終更新日>2014/02/19 13:53:54</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:3 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:3 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:3>
+<TD id=ResultsTableRN:SpacerCell2:3>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:3 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:3 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:3 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:3><BR><PRE>お疲れ様です。
+
+セキュリティの、テストを行い、リリース後でも判明したモノについては、速やかに対策をとっている。という方針は分かりました。
+
+具体的に、各項目でどのような対応策をとっているかは分かりますでしょうか。
+
+また、「脆弱性についてはApache側から調査」とのご回答ですが、
+Apacheとしての製品脆弱性ではなく、Apacheで動作するTableauが作成したプログラムにおいて、脆弱性を持たない形でのプログラミングをしているか？が、質問意図となります。
+
+よろしくお願いします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:4>
+<TD id=ResultsTableRN:SpacerCell1:4>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:4 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:4 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:4 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:4 title=作成日>2014/02/19 13:52:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:4 title=作成完了日>2014/02/19 14:01:06</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:4 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:4 title=最終更新日>2014/02/19 14:01:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:4 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:4 title=添付>有</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:4>
+<TD id=ResultsTableRN:SpacerCell2:4>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:4 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:4 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:4 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:4><BR><PRE>[SR:2251313124] TableauServerのセキュリティ対策
+
+お疲れ様です。
+現在の調査状況についてご報告いたします。
+
+Tableau Server の潜在的なセキュリティ上の脆弱性に関しては、サードパティ企業が
+実施したセキュリティ脆弱性評価の結果を纏めた添付のPDF文書(PW:SR番号10桁)
+と、ヘルプとサポート技術情報へのリンクがいくつか提供されているだけとなります。
+
+http://kb.tableausoftware.com/articles/knowledgebase/tableau-server-encryption-technologies
+http://onlinehelp.tableausoftware.com/current/server/ja-jp/help.htm#security.htm
+
+これ以上のご連絡いただいた各脆弱性に対する具体的な対応内容については
+再度、Tableau社へ確認しておりますが現在までに回答を得られておりません。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:5>
+<TD id=ResultsTableRN:SpacerCell1:5>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:5 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:5 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:5 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:5 title=作成日>2014/02/27 18:11:48</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:5 title=作成完了日>2014/02/27 18:11:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:5 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:5 title=最終更新日>2014/02/27 18:11:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:5 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:5 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:5>
+<TD id=ResultsTableRN:SpacerCell2:5>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:5 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:5 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:5 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:5><BR><PRE>I have contacted our product security team for assistance in answering your query and they have provided the following responses:
+
+1. OS Command Injection 
+？ We don’t generally issue OS commands based on user input
+
+2. Unchecked Path Parameter / Directory Traversal 
+？ This is one of the items we regularly scan for
+
+3. Improper Session Management 
+？ We pay careful attention to our session management in our various server components
+
+4. Cross-Site Scripting 
+？ We are constantly scanning for any XSS vulnerabilities and address any found immediately. We also have framework support for user input handling that helps us avoid these problems in the first place
+
+5. CSRF (Cross-Site Request Forgery) 
+？ We use CSRF prevention tokens consistently
+
+6. HTTP Header Injection 
+？ Our frameworks help to prevent this
+
+
+If further information is required, then please provide a security scan report that highlights potential security vulnerabilities, so that our product security team may conduct additional analysis and provide a more detailed response.</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:6>
+<TD id=ResultsTableRN:SpacerCell1:6>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:6 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:6 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:6 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:6 title=作成日>2014/02/27 18:46:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:6 title=作成完了日>2014/02/27 18:46:13</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:6 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:6 title=最終更新日>2014/02/27 18:53:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:6 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:6 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:6>
+<TD id=ResultsTableRN:SpacerCell2:6>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:6 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:6 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:6 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:6><BR><PRE>[SR:2251313124] TableauServerのセキュリティ対策
+
+いつもお世話になっております。
+ご連絡が遅くなり申し訳ございません。
+Tableau社より追加の回答がありましたのでご連絡いたします。
+
+1）OSコマンド・インジェクション
+   →ユーザー入力を元にしたOSコマンドの発行は行っていません。
+
+2) パス名パラメータの未チェック/ディレクトリ・トラバーサル
+   →この問題はTableau社のセキュリティチェックとして定期的にスキャン
+     が行われています。
+
+3) セッション管理の不備
+   →Tableauでは様々なサーバーコンポーネントにおいてセッション管理に
+     細心の注意を払っています。
+
+4) クロスサイト・スクリプティング
+   →Tableauでは常にあらゆるXSS脆弱性をスキャンし、直ちに発見し対処
+     しています。
+     また、Tableauでは最初の場所でこれらの問題を回避するようユーザー入力を
+     対処するためのフレームワークをサポートしています。
+
+5) CSRF(クロスサイト・リクエスト・フォージェリ)
+   →Tableauでは一貫してCSRF防止トークンを使用しています。
+
+6) HTTPヘッダ・インジェクション
+   →Tableauのフレームワークではこの問題を防ぐのに役立ちます。
+
+より詳細な情報が必要な場合には、Tableauのセキュリティチームが追加の
+分析、調査ができるよう、セキュリティ調査を行い問題となった具体的な
+セキュリティ脆弱性のレポート提供をお願いします。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:7>
+<TD id=ResultsTableRN:SpacerCell1:7>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:7 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:7 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:7 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:7 title=作成日>2014/03/06 14:07:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:7 title=作成完了日>2014/03/06 14:07:41</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:7 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:7 title=最終更新日>2014/03/06 14:09:25</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:7 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:7 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:7>
+<TD id=ResultsTableRN:SpacerCell2:7>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:7 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:7 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:7 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:7><BR><PRE>お世話になっております。
+
+SR：2251313124 の件でご連絡致します。
+
+前回以下のように回答させていただきましたが、その後いかがでしょうか。
+
+他に質問等ないようでしたら、本件クローズとさせていただきますが
+よろしいでしょうか。
+
+------
+いつもお世話になっております。
+ご連絡が遅くなり申し訳ございません。
+Tableau社より追加の回答がありましたのでご連絡いたします。
+
+1）OSコマンド・インジェクション
+   →ユーザー入力を元にしたOSコマンドの発行は行っていません。
+
+2) パス名パラメータの未チェック/ディレクトリ・トラバーサル
+   →この問題はTableau社のセキュリティチェックとして定期的にスキャン
+     が行われています。
+
+3) セッション管理の不備
+   →Tableauでは様々なサーバーコンポーネントにおいてセッション管理に
+     細心の注意を払っています。
+
+4) クロスサイト・スクリプティング
+   →Tableauでは常にあらゆるXSS脆弱性をスキャンし、直ちに発見し対処
+     しています。
+     また、Tableauでは最初の場所でこれらの問題を回避するようユーザー入力を
+     対処するためのフレームワークをサポートしています。
+
+5) CSRF(クロスサイト・リクエスト・フォージェリ)
+   →Tableauでは一貫してCSRF防止トークンを使用しています。
+
+6) HTTPヘッダ・インジェクション
+   →Tableauのフレームワークではこの問題を防ぐのに役立ちます。
+
+より詳細な情報が必要な場合には、Tableauのセキュリティチームが追加の
+分析、調査ができるよう、セキュリティ調査を行い問題となった具体的な
+セキュリティ脆弱性のレポート提供をお願いします。
+
+以上、よろしくお願いいたします。
+------
+
+お忙しいところ誠に恐縮ですが、ご連絡お待ちしております。
+
+なお、本日より10営業日以内にご連絡頂けなかった場合は、
+誠に勝手ながら本件は一旦クローズとさせていただきますので
+ご了承頂ければと存じます。
+
+以上、よろしくお願い申し上げます。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN><SPAN id=ResultsTableRN-hv></SPAN></SPAN></DIV>
+
+<DIV>
+<DIV>
+
+</DIV>
+<DIV class=x2i>
+
+</DIV>
+<DIV>
+
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD>
+<TD width="100%" align=right>
+<TABLE id=ButtonBarRN2_uixr cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2_uixr href="#"></A></TD></TR></TBODY></TABLE></TD>
+<TD></TD></TR>
+<TR>
+<TD colSpan=3>
+
+</TD></TR></TBODY></TABLE></DIV>
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 align=center border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<DIV class=xv><SPAN id=N51>Copyright 2006 ITOCHU Techno-Solutions Corporation.</SPAN></DIV>
+<DIV class=xx></DIV></TD>
+<TD class=xw></TD></TR></TBODY></TABLE></SPAN><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled><INPUT id=SearchButton$$unvalidated type=hidden value=false name=SearchButton$$unvalidated><INPUT id=SearchButton$$serverUnvalidated type=hidden value=false name=SearchButton$$serverUnvalidated><INPUT id=SearchButton$$processFormDataCalled type=hidden value=true name=SearchButton$$processFormDataCalled><INPUT id=ResultsTableRN$$unvalidated type=hidden value=false name=ResultsTableRN$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled><INPUT id=CsvOutput2$$unvalidated type=hidden value=false name=CsvOutput2$$unvalidated><INPUT id=CsvOutput2$$serverUnvalidated type=hidden value=false name=CsvOutput2$$serverUnvalidated><INPUT id=CsvOutput2$$processFormDataCalled type=hidden value=true name=CsvOutput2$$processFormDataCalled><SPAN id=_DefaultFormName_Postscript><INPUT type=hidden name=_FORMEVENT><INPUT type=hidden name=serverValidate><INPUT type=hidden name=evtSrcRowIdx><INPUT type=hidden name=evtSrcRowId><INPUT type=hidden name=event><INPUT type=hidden name=source><INPUT type=hidden name=_FORM_SUBMIT_BUTTON><INPUT type=hidden name=partialTargets><INPUT type=hidden name=partial><INPUT type=hidden name=searchText><INPUT type=hidden name=value><INPUT type=hidden name=state>
+
+
+
+</SPAN>
+
+</FORM></SPAN><INPUT disabled id=_pprSaveLib type=hidden><INPUT disabled id=_pprSaveScript type=hidden><INPUT disabled id=_pprSavePage type=hidden>
+
+<!-- Created by Oracle UIX , Accessibility:disabled, laf:oracle.desktop (blaf) --> 
+</body></html>

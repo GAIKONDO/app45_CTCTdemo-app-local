@@ -1,10 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import type { KnowledgeGraphSearchResult } from '@/lib/knowledgeGraphRAG';
 import { entityTypeLabels, relationTypeLabels } from '../constants/labels';
 import { callTauriCommand } from '@/lib/localFirebase';
-import { getMeetingNoteById } from '@/lib/orgApi';
+import { getMeetingNoteById, getIncidentLogById } from '@/lib/orgApi';
+import { markdownComponents } from '@/app/organization/detail/incident/utils';
 
 interface SearchResultDetailProps {
   result: KnowledgeGraphSearchResult;
@@ -13,6 +16,22 @@ interface SearchResultDetailProps {
 
 export default function SearchResultDetail({ result, onClose }: SearchResultDetailProps) {
   const router = useRouter();
+  const handleClose = (event?: React.MouseEvent) => {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    onClose();
+  };
+
+  const normalizeSectionType = (value?: string) => (value || '').toLowerCase().replace(/_/g, '-');
+  const getSummaryTabId = (sectionType?: string) => {
+    const normalized = normalizeSectionType(sectionType);
+    if (normalized === 'incident-summary') return 'q1-summary';
+    if (normalized === 'response-summary') return 'q2-summary';
+    if (normalized === 'recovery-procedure') return 'q1-q3-summary';
+    return '';
+  };
 
   const handleShowInMeeting = async () => {
     if (result.meetingNoteId) {
@@ -74,6 +93,40 @@ export default function SearchResultDetail({ result, onClose }: SearchResultDeta
     }
   };
 
+  const handleShowInIncident = async () => {
+    const incidentLogId = result.topic?.incidentLogId || result.incidentLogId || result.incidentSummary?.incidentLogId;
+    if (!incidentLogId) return;
+    const summaryTab = getSummaryTabId(result.incidentSummary?.sectionType);
+    try {
+      const orgId = result.topic?.organizationId || result.incidentSummary?.organizationId;
+      if (orgId) {
+        const params = new URLSearchParams();
+        params.append('incidentId', incidentLogId);
+        params.append('id', orgId);
+        if (summaryTab) {
+          params.append('summaryTab', summaryTab);
+        }
+        router.push(`/organization/detail/incident?${params.toString()}`);
+        return;
+      }
+      const incidentLog = await getIncidentLogById(incidentLogId);
+      if (incidentLog && incidentLog.organizationId) {
+        const params = new URLSearchParams();
+        params.append('incidentId', incidentLogId);
+        params.append('id', incidentLog.organizationId);
+        if (summaryTab) {
+          params.append('summaryTab', summaryTab);
+        }
+        router.push(`/organization/detail/incident?${params.toString()}`);
+      } else {
+        alert('障害ログの組織IDが取得できませんでした');
+      }
+    } catch (error) {
+      console.error('障害ログの取得エラー:', error);
+      alert('障害ログの取得に失敗しました');
+    }
+  };
+
   return (
     <div style={{
       backgroundColor: '#FFFFFF',
@@ -86,7 +139,9 @@ export default function SearchResultDetail({ result, onClose }: SearchResultDeta
           詳細情報
         </h2>
         <button
-          onClick={onClose}
+          type="button"
+          onMouseDown={handleClose}
+          onClick={handleClose}
           style={{
             padding: '8px 16px',
             backgroundColor: '#F3F4F6',
@@ -167,6 +222,106 @@ export default function SearchResultDetail({ result, onClose }: SearchResultDeta
         </div>
       )}
 
+      {result.type === 'incidentSummary' && result.incidentSummary && (
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#1F2937', margin: 0 }}>
+              {(result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'incident-summary'
+                ? '障害サマリ'
+                : (result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'response-summary'
+                  ? '対応サマリ'
+                  : (result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'recovery-procedure'
+                    ? '復旧手順'
+                    : '障害サマリ'}
+            </h3>
+            <button
+              onClick={handleShowInIncident}
+              style={{
+                padding: '8px 16px',
+                backgroundColor: 'transparent',
+                color: '#10B981',
+                border: '1px solid #10B981',
+                borderRadius: '8px',
+                fontSize: '13px',
+                cursor: 'pointer',
+                fontWeight: 500,
+                transition: 'all 0.2s ease',
+                boxShadow: 'none',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#10B981';
+                e.currentTarget.style.color = '#FFFFFF';
+                e.currentTarget.style.boxShadow = '0 2px 4px rgba(16, 185, 129, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent';
+                e.currentTarget.style.color = '#10B981';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
+              title="障害ログで表示"
+            >
+              障害ログで表示
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {(result.incidentSummary.summaryText || result.incidentSummary.summary) && (
+              <div>
+                <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>サマリ: </span>
+                <div className="markdown-content" style={{ fontSize: '14px', lineHeight: 1.7, color: '#111827', marginTop: '6px' }}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                    {result.incidentSummary.summaryText || result.incidentSummary.summary || ''}
+                  </ReactMarkdown>
+                </div>
+              </div>
+            )}
+            {(result.incidentSummary.serviceRequestNumber || result.incidentSummary.incidentTitle) && (
+              <div>
+                {result.incidentSummary.serviceRequestNumber && (
+                  <div>
+                    <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>サービス要求番号: </span>
+                    <span style={{ fontSize: '14px', color: '#1F2937' }}>
+                      {result.incidentSummary.serviceRequestNumber}
+                    </span>
+                  </div>
+                )}
+                {result.incidentSummary.incidentTitle && (
+                  <div style={{ marginTop: '6px' }}>
+                    <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>タイトル: </span>
+                    <span style={{ fontSize: '14px', color: '#1F2937' }}>
+                      {result.incidentSummary.incidentTitle}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+            {result.incidentSummary.keywords && result.incidentSummary.keywords.length > 0 && (
+              <div>
+                <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>キーワード: </span>
+                <span style={{ fontSize: '14px', color: '#1F2937' }}>
+                  {result.incidentSummary.keywords.join(', ')}
+                </span>
+              </div>
+            )}
+            {result.incidentSummary.semanticCategory && (
+              <div>
+                <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>セマンティック: </span>
+                <span style={{ fontSize: '14px', color: '#1F2937' }}>
+                  {result.incidentSummary.semanticCategory}
+                </span>
+              </div>
+            )}
+            {result.incidentSummary.importance && (
+              <div>
+                <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280' }}>重要度: </span>
+                <span style={{ fontSize: '14px', color: '#1F2937' }}>
+                  {result.incidentSummary.importance}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {result.type === 'topic' && (
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
@@ -232,6 +387,33 @@ export default function SearchResultDetail({ result, onClose }: SearchResultDeta
                   title="制度ページで表示"
                 >
                   制度で表示
+                </button>
+              )}
+              {(result.topic?.incidentLogId || result.incidentLogId) && (
+                <button
+                  onClick={handleShowInIncident}
+                  style={{
+                    padding: '6px 12px',
+                    backgroundColor: 'transparent',
+                    color: '#F59E0B',
+                    border: '1px solid #F59E0B',
+                    borderRadius: '6px',
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                    fontWeight: 500,
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#F59E0B';
+                    e.currentTarget.style.color = '#FFFFFF';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = '#F59E0B';
+                  }}
+                  title="障害ログページで表示"
+                >
+                  障害ログで表示
                 </button>
               )}
             </div>

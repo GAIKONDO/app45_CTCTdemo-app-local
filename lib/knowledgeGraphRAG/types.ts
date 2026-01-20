@@ -8,7 +8,7 @@ import type { Relation } from '@/types/relation';
 /**
  * 検索結果の種類
  */
-export type SearchResultType = 'entity' | 'relation' | 'topic' | 'meetingNote';
+export type SearchResultType = 'entity' | 'relation' | 'topic' | 'meetingNote' | 'incidentSummary';
 
 /**
  * トピックファイル情報
@@ -34,6 +34,7 @@ export interface TopicSummary {
   keywords?: string[];
   meetingNoteId?: string;
   regulationId?: string;
+  incidentLogId?: string;
   organizationId?: string;
   files?: TopicFileInfo[]; // トピックに紐づくファイル情報
 }
@@ -63,7 +64,26 @@ export interface KnowledgeGraphSearchResult {
   // トピックの場合
   topicId?: string;
   meetingNoteId?: string;
+  incidentLogId?: string;
   topic?: TopicSummary; // トピックの詳細情報（title, contentSummaryなど）
+  // 障害サマリ/対応サマリ/復旧手順の場合
+  incidentSummary?: {
+    id: string;
+    incidentLogId: string;
+    organizationId: string;
+    sectionType: string;
+    summaryText?: string;
+    summary?: string;
+    keywords?: string[];
+    semanticCategory?: string;
+    importance?: string;
+    serviceRequestNumber?: string;
+    incidentTitle?: string;
+    responsiblePerson?: string;
+    completedAt?: string;
+    createdAt?: string;
+    updatedAt?: string;
+  };
   // 議事録の場合
   meetingNote?: MeetingNoteSummary;
 }
@@ -90,7 +110,7 @@ export interface KnowledgeGraphContextResult {
   context: string;
   results: KnowledgeGraphSearchResult[];
   sources: Array<{
-    type: 'entity' | 'relation' | 'topic' | 'meetingNote';
+    type: 'entity' | 'relation' | 'topic' | 'meetingNote' | 'incidentSummary';
     id: string;
     name: string;
     score: number;

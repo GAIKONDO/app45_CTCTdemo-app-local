@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 import { onAuthStateChanged, signOut, type User } from '@/lib/localFirebase';
 import { callTauriCommand } from '@/lib/localFirebase';
 import { usePathname } from 'next/navigation';
-import Login from './Login';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import ErrorBoundary from './ErrorBoundary';
@@ -17,6 +16,7 @@ import { FiMessageSquare } from 'react-icons/fi';
 import { useEmbeddingRegeneration } from './EmbeddingRegenerationContext';
 
 const ADMIN_UID = 'PktGlRBWVZc9E0Y3OLSQ4TeRg0P2';
+const LOCAL_USER = { uid: 'local', email: 'local', emailVerified: true } as User;
 
 // ユーザー承認状態のキャッシュ（セッション中のみ有効）
 const userApprovalCache = new Map<string, { approved: boolean; timestamp: number }>();
@@ -37,13 +37,18 @@ export default function Layout({ children }: LayoutProps) {
     (window as any).__TAURI_METADATA__ !== undefined
   );
   
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(LOCAL_USER);
+  const [loading, setLoading] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   // Tauri環境ではFirebaseエラーを表示しないため、初期値をnullに設定
   const [firebaseError, setFirebaseError] = useState<string | null>(isTauri ? null : null);
   const [isPresentationMode, setIsPresentationMode] = useState(false);
   
   // body要素のdata属性を監視してプレゼンテーションモードの状態を取得
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   useEffect(() => {
     const checkPresentationMode = () => {
       if (typeof document !== 'undefined') {
@@ -240,6 +245,12 @@ export default function Layout({ children }: LayoutProps) {
     };
 
     const initializeAuth = async () => {
+      const authEnabled = false;
+      if (!authEnabled) {
+        setUser(LOCAL_USER);
+        setLoading(false);
+        return;
+      }
       // Tauri環境の場合はログを出力（デバッグ用）
       // 最初にTauri環境をチェックして、Firebaseエラーを表示しないようにする
       if (detectedTauri) {
@@ -467,6 +478,7 @@ export default function Layout({ children }: LayoutProps) {
         pathname={pathname}
         isNewTabPage={isNewTabPage}
         totalTopOffset={totalTopOffset}
+        isClient={isClient}
       >
         {children}
       </LayoutContent>
@@ -490,6 +502,7 @@ function LayoutContent({
   pathname,
   isNewTabPage,
   totalTopOffset,
+  isClient,
   children,
 }: {
   user: User | null;
@@ -506,6 +519,7 @@ function LayoutContent({
   pathname: string;
   isNewTabPage: boolean;
   totalTopOffset: number;
+  isClient: boolean;
   children: React.ReactNode;
 }) {
   // アクティブなタブの情報を取得
@@ -548,6 +562,10 @@ function LayoutContent({
     });
   }, [shouldShowTabBarAndUrlBar, shouldShowContent, isMainWindowTab, isBrowserViewTab, activeTabId, tabs.length, tabsLoading, isElectron, isTauri, user, isPresentationMode]);
 
+  if (!isClient) {
+    return <main />;
+  }
+
   // 新規タブページの場合は特別なレイアウト
   if (isNewTabPage) {
     // BrowserViewのタブがアクティブな場合は、何も表示しない（BrowserViewが表示される）
@@ -567,7 +585,7 @@ function LayoutContent({
             backgroundColor: '#202124',
           }}>
             <ErrorBoundary resetKeys={[pathname]}>
-              {user ? children : <Login />}
+              {children}
             </ErrorBoundary>
           </div>
         )}
@@ -596,7 +614,7 @@ function LayoutContent({
       {shouldShowContent && (
         <div className="container" style={isPresentationMode ? { margin: 0, width: '100%', maxWidth: '100%' } : containerStyle}>
           <ErrorBoundary resetKeys={[pathname]}>
-            {user ? children : <Login />}
+            {children}
           </ErrorBoundary>
         </div>
       )}

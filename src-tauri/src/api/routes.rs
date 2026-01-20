@@ -61,4 +61,7 @@ pub fn create_routes() -> Router {
         .route("/api/themes/:id", get(handlers::get_theme))
         .route("/api/themes/:id", put(handlers::update_theme))
         .route("/api/themes/:id", delete(handlers::delete_theme_handler))
+        
+        // LFM2サーバープロキシAPI（CORS問題を回避するため）
+        .route("/api/proxy/lfm2/chat", post(handlers::proxy_lfm2_chat))
 }

@@ -24,8 +24,8 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: '株式会社AIアシスタント - 事業計画策定',
-  description: '事業計画の作成・管理・共有ができるアプリケーション',
+  title: '株式会社AIアシスタント',
+  description: 'ナレッジ管理・AI支援・分析機能を備えたアプリケーション',
 };
 
 export default function RootLayout({

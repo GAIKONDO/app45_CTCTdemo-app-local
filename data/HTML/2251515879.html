@@ -1,0 +1,4752 @@
+<html xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"><head>
+<script src="../../ecl.js"></script>
+<script src="../../iine.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>2251515879_抽出ファイルをパブリッシュ後にServer環境完全更新をした場合にエラーが発生する（そ</title>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:Order msdt:dt="string">659300.000000000</mso:Order>
+<mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
+<mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
+<mso:TemplateUrl msdt:dt="string"></mso:TemplateUrl>
+<mso:ContentTypeId msdt:dt="string">0x010100EA36518E1E21534EBFC135EB6658DFBB</mso:ContentTypeId>
+<mso:TriggerFlowInfo msdt:dt="string"></mso:TriggerFlowInfo>
+<mso:_SourceUrl msdt:dt="string"></mso:_SourceUrl>
+<mso:_SharedFileIndex msdt:dt="string"></mso:_SharedFileIndex>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head><body onLoad="init()">
+
+<DIV onclick="return _pprConsumeClick(event);" onkeypress="return false;" onkeyup="return false;" id=_pprBlockingDiv onkeydown="return false;" style="CURSOR: wait; HEIGHT: 0px; WIDTH: 0px; POSITION: absolute; LEFT: 0px; TOP: 0px"></DIV>
+<DIV id=_uixDownload class=x38 style="BEHAVIOR: url(#default#download)"></DIV>
+
+<SPAN id=_pprPageContent>
+<FORM id=DefaultFormName style="MARGIN: 0px" method=post name=DefaultFormName action=/OA_HTML/OA.jsp?page=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG&amp;language_code=JA&amp;searchType=customize&amp;fwkQBSearchTypeSource=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG__QueryRN__20009&amp;_ti=1352932242&amp;retainAM=N&amp;addBreadCrumb=N&amp;oapc=10&amp;oas=kOKJp_s2DMf34JNJZC3V1w..><INPUT id=_AM_TX_ID_FIELD type=hidden value=1 name=_AM_TX_ID_FIELD><INPUT id=_FORM type=hidden value=DefaultFormName name=_FORM><SPAN id=lovHFCId><INPUT id=lovAutoClearHFInputIncidentNum type=hidden value=N name=lovAutoClearHFInputIncidentNum>
+
+<INPUT id=lovCriteriaHiddenFieldInputIncidentNum type=hidden value=InputIncidentNum name=lovCriteriaHiddenFieldInputIncidentNum><INPUT id=lovPassiveCriteriaHFInputIncidentNum type=hidden name=lovPassiveCriteriaHFInputIncidentNum><INPUT id=BASE_FORM_NAME type=hidden value=DefaultFormName name=BASE_FORM_NAME><INPUT id=lovOnClickJSHiddenFieldInputIncidentNum type=hidden name=lovOnClickJSHiddenFieldInputIncidentNum><INPUT id=lovOnClickJSExecutedHiddenFieldInputIncidentNum type=hidden value=N name=lovOnClickJSExecutedHiddenFieldInputIncidentNum><INPUT id=lovJSHiddenFieldInputIncidentNum type=hidden name=lovJSHiddenFieldInputIncidentNum></SPAN><SPAN id=PageLayoutRN>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap>
+<TABLE cellSpacing=2 cellPadding=0 width="1%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD></TR>
+<TR>
+<TD vAlign=top noWrap></TD></TR></TBODY></TABLE></TD>
+<TD style="POSITION: relative; PADDING-BOTTOM: 8px; Z-INDEX: 10" vAlign=bottom align=right>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="OA.jsp?_rc=FNDPORTALRELEASEAM&amp;_ri=0&amp;retainAM=N&amp;_ti=1352932242&amp;oapc=10&amp;menu=Y&amp;oas=6qGrEGnU3KmRSC9H5uxqdw.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OALogout.jsp?menu=Y"></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OA.jsp?page=/oracle/apps/fnd/preferences/webui/PreferencesPG&amp;retainAM=Y&amp;_ti=1352932242&amp;oapc=10&amp;menu=Y&amp;addBreadCrumb=S&amp;OAPF=Y&amp;oas=9onpdbcDcMfprG9FaNoU-g.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD width="100%" colSpan=2>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD width="100%">
+
+</TD>
+<TD></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<DIV>
+
+
+<DIV>
+<DIV class=x63>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H1 class=x18>サービス要求Q&amp;A時系列表示</H1></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR vAlign=top>
+<TD width="100%"></TD>
+<TD noWrap>
+<TABLE id=ButtonBarRN2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2 href="#"></A></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD>
+
+</TD></TR></TBODY></TABLE>
+
+
+
+
+
+<SPAN id=QATimeListHeaderRN>
+
+
+
+<TABLE id=SearchQAListHeader cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=7 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>検索条件入力</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=SearchQAContents cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=InputIncidentNum__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top noWrap>
+
+
+
+
+
+<SPAN id=InputIncidentNum__xc_0><INPUT onchange="return _LovInputVTF('InputIncidentNum',0,_getInputField(event),1,1);" onkeypress="return _submitOnEnter(event, 'DefaultFormName');" id=InputIncidentNum class=x4 value=2251515879 name=InputIncidentNum>
+
+</A></SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'SEARCHQA\',source:\'SearchButton\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'SearchButton\'});return false',this,event,true)" id=SearchButton href="#"></A></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+
+
+<SPAN id=RowSeparator>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=11></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+
+<TABLE id=QATimeListHeader1 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>サービス要求情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD><SPAN id=QATimeListContents1>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=IncidentNumber__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentNumber>2251515879</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=GroupName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当グループ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=GroupName>Tableauグループ</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=IncidentStatus__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentStatus>クローズ</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=Summary__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>問題要約</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Summary>抽出ファイルをパブリッシュ後にServer環境完全更新をした場合にエラーが発生する（そ</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=ResourceName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=ResourceName>黒井　希 (2061643)</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=QATimeListHeader2 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>製品情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=QATimeListContents2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category1Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ１</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category1Name>Tableau</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category2Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ２</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category2Name>Server</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category3Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ３</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category3Name></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+<SPAN id=QueryRN><SPAN id=ResultsTableRN>
+<TABLE cellSpacing=0 cellPadding=0 width="95%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE class=x1h border=3 cellSpacing=0 cellPadding=1 width="100%">
+<TBODY>
+<TR>
+<TH id=ResultsColumn2 class=x1r width="30%" scope=col><SPAN id=sortableHeader2 class=x24>QA情報
+
+</SPAN></TH>
+<TH id=ResultsColumn3 class="x1r x4m" scope=col><SPAN id=sortableHeader3 class=x24>内容</SPAN></TH></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:0>
+<TD id=ResultsTableRN:SpacerCell1:0>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:0 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:0 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:0 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:0 title=作成日>2014/04/23 09:39:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:0 title=作成完了日>2014/04/23 16:09:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:0 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:0 title=最終更新日>2014/04/23 16:09:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:0 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:0 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:0>
+<TD id=ResultsTableRN:SpacerCell2:0>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:0 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:0 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:0 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:0><BR><PRE>--------------------------------------------------------------------
+【契約番号】:21422
+
+【製品名】:Tableau Server
+【製品バージョン】:8.1.3
+【Build Number】:
+【製品の言語】：
+【データソース製品およびバージョン】:Redshift
+【OSおよびバージョン】:Windows 2008 R2
+
+--------------------------------------------------------------------
+SR：2251515873と類似の操作を行った際に異なるエラーメッセージが出力されましたので、それぞれ別の問い合わせとしております。
+
+TableauDesktopで抽出ファイルを作成後、TableauServerにパブリッシュしてデータの完全更新を行った際にエラー出力されて、完全更新が失敗する。
+
+操作手順：
+
+　１．TableauDesktopで抽出ファイルを作成
+　２．TableauServerに抽出ファイルをパブリッシュ
+　３．TableauServer上で接続先の情報を変更（テスト環境→本番環境）
+　４．データの完全更新　→　エラーが発生（4/19）
+　５．日を改めて、再度完全更新を実行　→　別のエラーが発生（4/21）
+
+添付画像のNo91-1.jpgは4/19のエラーメッセージ、No.91-2.jpgは4/21のエラーメッセージとなります。
+
+処理を実行した日時は、
+　4/19 14:16:06（手順４）
+　4/21 10:45:35（手順５）
+となります。
+
+発生時のTableauServerのログファイルを添付します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:1>
+<TD id=ResultsTableRN:SpacerCell1:1>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:1 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:1 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:1 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:1 title=作成日>2014/04/23 16:09:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:1 title=作成完了日>2014/04/23 16:09:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:1 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:1 title=最終更新日>2014/04/23 16:09:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:1 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:1 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:1>
+<TD id=ResultsTableRN:SpacerCell2:1>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:1 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:1 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:1 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:1><BR><PRE>-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+    下記URLよりダウンロードしてください。
+    https://soldb.ctct.co.jp/csq/mdownload.php?q=yKz68vXw1398213461MbPBN1ba507
+
+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+--------------------------------------------------------------------
+【契約番号】:21422
+
+【製品名】:Tableau Server
+【製品バージョン】:8.1.3
+【Build Number】:
+【製品の言語】：
+【データソース製品およびバージョン】:Redshift
+【OSおよびバージョン】:Windows 2008 R2
+
+--------------------------------------------------------------------
+SR：2251515873と類似の操作を行った際に異なるエラーメッセージが出力されましたので、それぞれ別の問い合わせとしております。
+
+TableauDesktopで抽出ファイルを作成後、TableauServerにパブリッシュしてデータの完全更新を行った際にエラー出力されて、完全更新が失敗する。
+
+操作手順：
+
+　１．TableauDesktopで抽出ファイルを作成
+　２．TableauServerに抽出ファイルをパブリッシュ
+　３．TableauServer上で接続先の情報を変更（テスト環境→本番環境）
+　４．データの完全更新　→　エラーが発生（4/19）
+　５．日を改めて、再度完全更新を実行　→　別のエラーが発生（4/21）
+
+添付画像のNo91-1.jpgは4/19のエラーメッセージ、No.91-2.jpgは4/21のエラーメッセージとなります。
+
+処理を実行した日時は、
+　4/19 14:16:06（手順４）
+　4/21 10:45:35（手順５）
+となります。
+
+発生時のTableauServerのログファイルを添付します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:2>
+<TD id=ResultsTableRN:SpacerCell1:2>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:2 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:2 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:2 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:2 title=作成日>2014/04/23 16:12:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:2 title=作成完了日>2014/04/23 16:12:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:2 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:2 title=最終更新日>2014/04/23 16:43:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:2 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:2 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:2>
+<TD id=ResultsTableRN:SpacerCell2:2>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:2 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:2 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:2 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:2><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+お知らせいただきました手順の「2」と「3」についても、
+実施された日時をお知らせいただけますでしょうか。
+
+&gt; ２．TableauServerに抽出ファイルをパブリッシュ
+&gt; ３．TableauServer上で接続先の情報を変更（テスト環境→本番環境）
+
+
+以上、どうぞよろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:3>
+<TD id=ResultsTableRN:SpacerCell1:3>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:3 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:3 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:3 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:3 title=作成日>2014/04/23 16:58:04</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:3 title=作成完了日>2014/04/23 16:58:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:3 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:3 title=最終更新日>2014/04/23 16:58:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:3 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:3 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:3>
+<TD id=ResultsTableRN:SpacerCell2:3>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:3 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:3 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:3 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:3><BR><PRE>お疲れ様です。
+大塚です。
+
+&gt; お知らせいただきました手順の「2」と「3」についても、
+&gt; 実施された日時をお知らせいただけますでしょうか。
+&gt;
+&gt;&gt; ２．TableauServerに抽出ファイルをパブリッシュ
+&gt;&gt; ３．TableauServer上で接続先の情報を変更（テスト環境→本番環境）
+
+こちらですが、お客様が実施された作業のため、詳細情報は不明なのですが、
+一連の手順を順次行っているので、エラーが発生する前、「4/19　16:00」前後と推測します。
+
+問題の解析において、詳細な日時が必要であればお客様よりDesktopでのログをいただき、
+手順2の実施日時を調べ、さらにTableauServer上のログから手順3の日時を調べます。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:4>
+<TD id=ResultsTableRN:SpacerCell1:4>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:4 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:4 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:4 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:4 title=作成日>2014/04/23 16:58:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:4 title=作成完了日>2014/04/23 16:58:10</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:4 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:4 title=最終更新日>2014/04/23 16:59:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:4 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:4 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:4>
+<TD id=ResultsTableRN:SpacerCell2:4>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:4 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:4 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:4 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:4><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡をいただきましてありがとう
+ございました。
+
+「データの完全更新」の処理のみで問題があったのか、その前から
+内部で問題があったのかの絞り込んだ確認をさせていただく為に「2」
+と「3」の正式な日時情報をいただけますでしょうか。
+
+お手数をお掛け致しますが、どうぞよろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:5>
+<TD id=ResultsTableRN:SpacerCell1:5>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:5 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:5 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:5 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:5 title=作成日>2014/04/24 09:10:13</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:5 title=作成完了日>2014/04/24 09:10:31</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:5 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:5 title=最終更新日>2014/04/24 09:10:31</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:5 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:5 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:5>
+<TD id=ResultsTableRN:SpacerCell2:5>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:5 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:5 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:5 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:5><BR><PRE>お疲れ様です。
+大塚です。
+
+手順２の「抽出ファイルのパブリッシュ」は「2014/04/19 14:22:54」に開始して、「同日 14:27:41」に完了しています。
+手順３の「接続先変更」はログから実施日時が抽出できませんでした。
+
+
+以上、よろしくお願いいたします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:6>
+<TD id=ResultsTableRN:SpacerCell1:6>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:6 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:6 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:6 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:6 title=作成日>2014/04/24 09:10:31</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:6 title=作成完了日>2014/04/24 09:10:31</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:6 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:6 title=最終更新日>2014/04/24 09:11:24</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:6 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:6 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:6>
+<TD id=ResultsTableRN:SpacerCell2:6>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:6 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:6 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:6 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:6><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡をいただきましてありがとうございました。
+
+内容を確認させていただきますので、今しばらくお待ちいただけますでしょうか。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:7>
+<TD id=ResultsTableRN:SpacerCell1:7>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:7 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:7 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:7 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:7 title=作成日>2014/04/24 14:20:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:7 title=作成完了日>2014/04/24 14:20:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:7 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:7 title=最終更新日>2014/04/24 14:20:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:7 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:7 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:7>
+<TD id=ResultsTableRN:SpacerCell2:7>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:7 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:7 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:7 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:7><BR><PRE>Hello,
+
+Our customer failed Full Extracts.
+His remember to executed time were  2014-04-19 14:16:06 and 2014-04-21 10:45:35.
+
+ *Data Source is Redshift
+
+I will upload log file and screen shot to your site.
+
+I found the following message in the log file.
+
+  --- ODBC Error -------------------------------------------------------------
+  File:         db\ODBCProtocolImpl.cpp, Line: 1448
+  Error Code:   -1 (SQL_ERROR)
+  -------------
+  Error Record: 1
+  Description:  'ERROR: Fetch ALL is not supported on single-node clusters. Please specify the fetch size (maximum 1000 for single-node clusters) or upgrade to a multi node installation.;
+  Error while executing the query'
+  SQLState:     XX000
+  Native Error: 7
+  ----------------------------------------------------------------------------
+
+The above message, is there related to the failure of Full Extracts?
+In the correct, Please tell me what our customer do to be successful in Full Extracts.
+
+If there are other causes, Please tell me the cause and solution.
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:8>
+<TD id=ResultsTableRN:SpacerCell1:8>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:8 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:8 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:8 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:8 title=作成日>2014/04/24 15:30:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:8 title=作成完了日>2014/04/24 15:30:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:8 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:8 title=最終更新日>2014/04/24 15:30:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:8 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:8 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:8>
+<TD id=ResultsTableRN:SpacerCell2:8>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:8 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:8 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:8 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:8><BR><PRE>Hello,
+
+Your case #00674705 has been updated. The new comment is:
+
+Hello nozomi,
+
+Thank you for contacting Tableau Technical Support. I understand the message "Fetch ALL is not supported on single-node clusters..." is being displayed on Tableau Server. Please let me know if I misunderstood your request.
+
+The issue is a known behavior and is corrected in Tableau Desktop and Tableau Server version 8.1.6. Please have the customer upgrade to the latest version of Tableau for the fix. See http://www.tableausoftware.com/support/releases/8.1.6 for more information.
+
+I believe the above information will resolve this issue. If the information provided does not resolve the issue, please let me know by responding with a few details regarding why the solution above did not resolve the issue.
+
+You may also receive a survey to confirm that your concerns have been resolved. We appreciate any feedback  on this issue as well as the general Tableau Technical Support experience.
+
+Thank you for being a valued Tableau Software customer!
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Tony  
+Tech Support
+Tableau Software</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:9>
+<TD id=ResultsTableRN:SpacerCell1:9>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:9 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:9 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:9 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:9 title=作成日>2014/04/24 15:57:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:9 title=作成完了日>2014/04/24 15:57:48</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:9 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:9 title=最終更新日>2014/04/24 15:57:48</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:9 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:9 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:9>
+<TD id=ResultsTableRN:SpacerCell2:9>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:9 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:9 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:9 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:9><BR><PRE>Hi Tony,
+
+Thank you for your reply.
+
+I have checked Release Note 8.1.6.
+ http://www.tableausoftware.com/support/releases/8.1.6
+
+"Fetch ALL is not supported on single-node clusters..."
+
+ It seemed to fixed in Tableau Desktop.
+ Fixed in Tableau Server can not be found.
+
+ Is it correct in the recognition of the following?
+  -No mention with the modified for Tableau Server in Release Note.
+  -However, it is actually fixed.
+
+Warm Regards,
+
+nozomi</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:10>
+<TD id=ResultsTableRN:SpacerCell1:10>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:10 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:10 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:10 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:10 title=作成日>2014/04/24 16:08:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:10 title=作成完了日>2014/04/24 16:08:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:10 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:10 title=最終更新日>2014/04/24 16:08:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:10 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:10 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:10>
+<TD id=ResultsTableRN:SpacerCell2:10>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:10 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:10 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:10 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:10><BR><PRE>Hello,
+
+Your case #00674705 has been updated. The new comment is:
+
+Hello nozomi,
+
+Yes that is correct, it is fixed in both Tableau Server 8.1.6 and Tableau Desktop 8.1.6.
+
+Regards,
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Tony  
+Tech Support
+Tableau Software</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:11>
+<TD id=ResultsTableRN:SpacerCell1:11>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:11 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:11 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:11 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:11 title=作成日>2014/04/24 16:25:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:11 title=作成完了日>2014/04/24 16:25:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:11 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:11 title=最終更新日>2014/04/24 16:28:15</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:11 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:11 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:11>
+<TD id=ResultsTableRN:SpacerCell2:11>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:11 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:11 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:11 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:11><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+お送りいただいておりましたログに次のメッセージが記録されている事を
+確認いたしました。
+
+ --- ODBC Error -----------------------------------
+ File:         db\ODBCProtocolImpl.cpp, Line: 1448
+ Error Code:   -1 (SQL_ERROR)
+ -------------
+ Error Record: 1
+ Description:  'ERROR: Fetch ALL is not supported on single-node clusters. Please specify the fetch size (maximum 1000 for single-node clusters) or upgrade to a multi node installation.;
+ Error while executing the query'
+ SQLState:     XX000
+ Native Error: 7
+ ---------------------------------------------------
+
+上記 ODBC エラーが影響している可能性があるようです。
+
+なお、メーカによりますとこの事象については、8.1.6 で修正されている
+との事でしたので 8.1.6 へバージョンアップしていただけますでしょうか。
+
+バージョンアップ後も問題が解消しない場合には、大変お手数ですが
+バージョンアップ後の事象発生時のログを収集して再度ご連絡いただけ
+ますようお願い致します。
+
+
+※「SR:2251515873」についての回答も別途送信させていただきますが　
+　 方向的にはバージョンアップをお願いさせていただく感じです。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:12>
+<TD id=ResultsTableRN:SpacerCell1:12>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:12 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:12 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:12 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:12 title=作成日>2014/04/30 11:03:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:12 title=作成完了日>2014/04/30 14:48:11</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:12 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:12 title=最終更新日>2014/04/30 14:48:11</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:12 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:12 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:12>
+<TD id=ResultsTableRN:SpacerCell2:12>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:12 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:12 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:12 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:12><BR><PRE>お疲れ様です。
+大塚です。
+
+本日、TableauServerのバージョンを8.1.6にバージョンアップ後、
+パブリッシュ済みの抽出ファイルの更新を実施いたしましたが、同様のエラーが発生しました。
+
+抽出ファイルをダウンロード後、
+同様に8.1.6にバージョンアップしたTableauDesktopで再度パブリッシュしましたが、
+同様のエラーが発生しました。
+
+恐れ入りますが引き続き確認をお願いいたします。
+
+※本日のログファイルを添付します。	
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:13>
+<TD id=ResultsTableRN:SpacerCell1:13>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:13 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:13 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:13 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:13 title=作成日>2014/04/30 14:48:11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:13 title=作成完了日>2014/04/30 14:48:11</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:13 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:13 title=最終更新日>2014/04/30 14:49:01</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:13 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:13 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:13>
+<TD id=ResultsTableRN:SpacerCell2:13>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:13 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:13 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:13 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:13><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡をいただきましてありがとうございました。
+
+内容を確認させていただきますのでお時間をいただけますでしょうか。
+
+以上、よろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:14>
+<TD id=ResultsTableRN:SpacerCell1:14>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:14 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:14 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:14 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:14 title=作成日>2014/04/30 21:41:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:14 title=作成完了日>2014/04/30 21:41:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:14 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:14 title=最終更新日>2014/05/01 12:45:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:14 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:14 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:14>
+<TD id=ResultsTableRN:SpacerCell2:14>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:14 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:14 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:14 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:14><BR><PRE>●ODBC　Error で、内容は SQL Error のようだ。
+　まずは、どんな場合にこのエラーになるのかを、RedShift　側に聞いてもらう？？
+
+※ちなみに、以前のバージョンの時にも出力してたっぽい。
+
+以下は、4/28以降のみ
+
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: --- ODBC Error -------------------------------------------------------------
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: File:         db\ODBCProtocolImpl.cpp, Line: 1487
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: Error Code:   -1 (SQL_ERROR)
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: -------------
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: Error Record: 1
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: Description:  'ERROR: Missing data for not-null field
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: 
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   -----------------------------------------------
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   error:  Missing data for not-null field
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   code:      1213
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   context:   Q
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   query:     1677
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   location:  :0
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   process:   query0_20 [pid=0]
+2014-04-28 15:33:10.573 (-,-,-,-) 327c:   -----------------------------------------------
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: ;
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: Error while executing the query'
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: SQLState:     XX000
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: Native Error: 7
+2014-04-28 15:33:10.573 (-,-,-,-) 327c: ----------------------------------------------------------------------------
+
+
+
+
+
+2014-04-28 15:33:12.959 (-,-,-,-) 0ad8: --- ODBC Error -------------------------------------------------------------
+2014-04-28 16:17:39.468 (-,-,-,-) 343c: --- ODBC Error -------------------------------------------------------------
+2014-04-28 16:17:39.515 (-,-,-,-) 2708: --- ODBC Error -------------------------------------------------------------
+
+
+★藤原 達也さんに相談
+　→Tableauに質問しても良いかも。（何か情報を持ってる可能性があるかも）
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:15>
+<TD id=ResultsTableRN:SpacerCell1:15>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:15 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:15 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:15 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:15 title=作成日>2014/05/01 12:44:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:15 title=作成完了日>2014/05/01 12:44:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:15 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:15 title=最終更新日>2014/05/01 12:44:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:15 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:15 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:15>
+<TD id=ResultsTableRN:SpacerCell2:15>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:15 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:15 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:15 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:15><BR><PRE>Hello,
+
+Our customer's Data Source is RedShift.
+When he execute the Full Refresh of Data Source, an error has occurred.
+
+ --- ODBC Error -------------------------------------------------------------
+ File:         db\ODBCProtocolImpl.cpp, Line: 1487
+ Error Code:   -1 (SQL_ERROR)
+ -------------
+ Error Record: 1
+ Description:  'ERROR: Missing data for not-null field
+ 
+   -----------------------------------------------
+   error:  Missing data for not-null field
+   code:      1213
+   context:   Q
+   query:     1677
+   location:  :0
+   process:   query0_20 [pid=0]
+   -----------------------------------------------
+ ;
+ Error while executing the query'
+ SQLState:     XX000
+ Native Error: 7
+ ----------------------------------------------------------------------------
+
+I will upload log file to your site.
+
+Please tell me the solution to the above error.
+
+Regards,
+
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:16>
+<TD id=ResultsTableRN:SpacerCell1:16>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:16 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:16 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:16 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:16 title=作成日>2014/05/01 13:06:52</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:16 title=作成完了日>2014/05/01 13:06:52</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:16 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:16 title=最終更新日>2014/05/01 13:08:09</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:16 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:16 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:16>
+<TD id=ResultsTableRN:SpacerCell2:16>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:16 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:16 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:16 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:16><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+ご連絡いただきました日時よりログに記録のありました次の ODBC エラーに
+ついてメーカに確認を行っております。
+
+
+　--- ODBC Error --------------------------------------------- 
+　File: db\ODBCProtocolImpl.cpp, Line: 1487 
+　Error Code: -1 (SQL_ERROR) 
+　------------- 
+　Error Record: 1 
+　Description: 'ERROR: Missing data for not-null field 
+
+　----------------------------------------------- 
+　error: Missing data for not-null field 
+　code: 1213 
+　context: Q 
+　query: 1677 
+　location: :0 
+　process: query0_20 [pid=0] 
+　----------------------------------------------- 
+　; 
+　Error while executing the query' 
+　SQLState: XX000 
+　Native Error: 7 
+　---------------------------------------------------------------
+
+ただ、上記情報からは SQL エラーのように見受けられますので、RedShift 側に
+どのような場合に上記エラーが発生するのかのご確認も行っていただけますで
+しょうか。
+
+データソース側からも確認を進めていただくと解決が早いのでは？ との思いから
+お願いさせていただいております。
+
+
+Tableau 社より回答がございましたらご連絡させていただきますが、上記 ODBC
+エラーに対してのお持ちの情報を当方にも共有していただけますと幸いです。
+
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:17>
+<TD id=ResultsTableRN:SpacerCell1:17>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:17 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:17 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:17 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:17 title=作成日>2014/05/02 11:52:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:17 title=作成完了日>2014/05/02 11:54:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:17 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:17 title=最終更新日>2014/05/02 11:54:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:17 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:17 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:17>
+<TD id=ResultsTableRN:SpacerCell2:17>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:17 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:17 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:17 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:17><BR><PRE>お疲れ様です。
+大塚です。
+
+
+ご連絡ありがとうございます。
+ODBCエラーについては、こちらからもRedshiftの担当に確認してみます。
+
+ネットでRedshiftのエラーコード（1213）を調べたところ、
+クエリーではなくロードのエラーがヒットしました。
+内容としては非常に類似していて、
+「NotNull制約のカラムにNullをロードした」
+でした。
+
+Tableauの内部処理でRedshift側にデータをロードすることはないと思います。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:18>
+<TD id=ResultsTableRN:SpacerCell1:18>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:18 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:18 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:18 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:18 title=作成日>2014/05/02 11:54:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:18 title=作成完了日>2014/05/02 11:54:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:18 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:18 title=最終更新日>2014/05/02 11:56:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:18 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:18 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:18>
+<TD id=ResultsTableRN:SpacerCell2:18>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:18 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:18 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:18 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:18><BR><PRE>おつかれさまです。
+SR:2251515879 について、連絡いたします。
+
+本件については、メーカからの回答はまだの状況です。
+メーカより連絡があり次第、ご連絡させていただきます。
+
+また、Redshift 側より得られた情報があればお知らせいただけますでしょうか。
+
+以上、よろしくお願い致します。
+
+
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:19>
+<TD id=ResultsTableRN:SpacerCell1:19>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:19 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:19 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:19 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:19 title=作成日>2014/05/02 12:55:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:19 title=作成完了日>2014/05/02 12:55:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:19 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:19 title=最終更新日>2014/05/02 13:01:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:19 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:19 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:19>
+<TD id=ResultsTableRN:SpacerCell2:19>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:19 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:19 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:19 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:19><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+メーカより調査の為に、事象が発生している Tableau Server をインストール
+している WindowsOS にて MSINFO32 の実行結果を保存したファイルを提供い
+ただきたいとの連絡がございました。
+
+
+　1. Windows の "スタート" メニューを選択
+
+　2. プログラムとファイルの検索の入力ボックス にて次の書式を実行
+
+  　　　msinfo32.exe 
+
+　3.「システム情報」ウィンドが表示されたら、メニューの
+　　　
+　　　　"ファイル" &gt; "上書き保存" 
+
+     にて任意のファイル名でファイルを保存。
+
+　　※3 で保存したファイルをお送りください。
+
+
+お手数ですが、上記手順にてファイルを保存しお送りいただけますでしょう
+か。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:20>
+<TD id=ResultsTableRN:SpacerCell1:20>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:20 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:20 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:20 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:20 title=作成日>2014/05/08 14:20:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:20 title=作成完了日>2014/05/08 14:20:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:20 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:20 title=最終更新日>2014/05/08 14:20:37</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:20 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:20 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:20>
+<TD id=ResultsTableRN:SpacerCell2:20>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:20 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:20 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:20 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:20><BR><PRE>Hello,
+
+Your case #11793075 has been updated. The new comment is:
+
+Hello nozomi,
+
+Thank you for contacting Tableau Technical Support.
+
+I understand there is an issue when attempting to refresh the RedShift data source.  The error seems to be pointing towards ODBC seeing an error regarding missing data for a not-null field.
+
+In order to properly address this case, please provide the following information:
+
+1 - Screenshots of the error as it manifests.
+
+2 - MSINFO32 Information for the machine where Tableau Server is installed. To create this file, please perform the following steps: 
+a. Open "Start" -&gt; "Run" and type “msinfo32” (without the quotes) in the "Open" box. 
+b. A window labeled System Information will open. Click on ‘File’ and select ‘Save…” 
+c. Enter a save location, then collect the resulting .nfo file and attach it to your reply 
+
+3 - To send Tableau Server log files, please see the following links: 
+
+Creating Tableau Server log files 
+http://www.tableausoftware.com/support/knowledge-base/creating-tableau-server-log-files 
+
+Alternative Method to Send Large Files 
+http://kb.tableausoftware.com/articles/knowledgebase/sending-large-files-alternative-method 
+
+Sending Large Files 
+http://kb.tableausoftware.com/articles/knowledgebase/sending-large-files 
+
+
+I look forward to your reply.
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Chandon  
+Tech Support
+Tableau Software
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:21 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:21>
+<TD id=ResultsTableRN:SpacerCell1:21>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:21 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:21 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:21 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:21 title=作成日>2014/05/08 14:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:21 title=作成完了日>2014/05/08 14:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:21 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:21 title=最終更新日>2014/05/08 14:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:21 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:21 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:21 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:21>
+<TD id=ResultsTableRN:SpacerCell2:21>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:21 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:21 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:21 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:21><BR><PRE>Hi Chandon,
+
+Thank you for your response.
+
+I have uploaded "1" and "3" to your site already.
+
+&gt; 1 - Screenshots of the error as it manifests.
+
+File namae: results_FullRefresh.xlsx
+
+*Time of Error was 2014-04-28 15:33
+
+&gt; 3 - To send Tableau Server log file
+
+File name: 20140428_TableauServer_log1.zip
+
+
+I will ask our customer to "2".
+
+Thanks,
+
+nozomi
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:22 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:22>
+<TD id=ResultsTableRN:SpacerCell1:22>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:22 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:22 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:22 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:22 title=作成日>2014/05/08 14:21:44</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:22 title=作成完了日>2014/05/08 14:21:44</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:22 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:22 title=最終更新日>2014/05/08 14:21:44</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:22 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:22__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:22 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:22 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:22>
+<TD id=ResultsTableRN:SpacerCell2:22>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:22 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:22 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:22 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:22><BR><PRE>Hello,
+
+Your case #11793075 has been updated. The new comment is:
+
+Hello nozomi,
+
+Thank you for the information provided.
+
+Since our initial suggestion did not resolve your concern, I am going to transfer this case into the Server queue.  From here, one of our Server Support Engineers will step in to provide additional insight towards resolving your current concern. 
+
+Thank you for your patience and understanding.
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Chandon  
+Tech Support
+Tableau Software</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:23 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:23>
+<TD id=ResultsTableRN:SpacerCell1:23>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:23 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:23 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:23 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:23 title=作成日>2014/05/08 14:22:05</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:23 title=作成完了日>2014/05/08 14:22:05</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:23 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:23 title=最終更新日>2014/05/08 14:22:05</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:23 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:23__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:23 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:23 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:23>
+<TD id=ResultsTableRN:SpacerCell2:23>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:23 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:23 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:23 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:23><BR><PRE>Hi Chandon,
+
+Thank you for waiting.
+
+I have received a MSINFO32 file from our customer.
+I attached to this email.
+*Password is this case no.
+
+Warm Regards,
+
+nozomi</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:24 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:24>
+<TD id=ResultsTableRN:SpacerCell1:24>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:24 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:24 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:24 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:24 title=作成日>2014/05/08 14:22:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:24 title=作成完了日>2014/05/08 14:25:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:24 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:24 title=最終更新日>2014/05/08 14:25:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:24 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:24__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:24 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:24 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:24>
+<TD id=ResultsTableRN:SpacerCell2:24>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:24 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:24 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:24 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:24><BR><PRE>お疲れ様です。
+大塚です。
+
+msinfoのデータを収集しましたので、送付いたします。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:25 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:25>
+<TD id=ResultsTableRN:SpacerCell1:25>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:25 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:25 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:25 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:25 title=作成日>2014/05/08 14:25:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:25 title=作成完了日>2014/05/08 14:25:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:25 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:25 title=最終更新日>2014/05/08 14:39:35</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:25 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:25__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:25 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:25 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:25>
+<TD id=ResultsTableRN:SpacerCell2:25>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:25 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:25 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:25 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:25><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡をいただきましてありがとうございました。
+
+お送りいただきましたファイルはメーカに展開させていただきました。
+メーカより連絡がございますまでお待ちください。
+
+また、ODBC エラーについて Redshift 側より得られた情報があれば
+お知らせいただけますようお願い致します。
+
+以上、どうぞよろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:26 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:26>
+<TD id=ResultsTableRN:SpacerCell1:26>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:26 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:26 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:26 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:26 title=作成日>2014/05/14 09:23:01</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:26 title=作成完了日>2014/05/14 09:23:01</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:26 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:26 title=最終更新日>2014/05/14 09:23:01</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:26 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:26__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:26 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:26 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:26>
+<TD id=ResultsTableRN:SpacerCell2:26>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:26 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:26 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:26 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:26><BR><PRE>Hello,
+
+Your case #11793075 has been updated. The new comment is:
+
+Hi nozomi,
+
+I am assigned to this case.  I can see in the log files that the refresh extract process is generating the error from a SQL error when performing a SELECT statement on the table "mst_tbl_member".  
+
+Is it possible to refresh the extract in Tableau Desktop?  I'm wondering if the same error occurs in Tableau Desktop.
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Marton  
+Tech Support
+Tableau Software</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:27 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:27>
+<TD id=ResultsTableRN:SpacerCell1:27>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:27 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:27 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:27 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:27 title=作成日>2014/05/14 09:37:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:27 title=作成完了日>2014/05/14 09:37:12</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:27 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:27 title=最終更新日>2014/05/14 09:40:18</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:27 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:27__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:27 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:27 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:27>
+<TD id=ResultsTableRN:SpacerCell2:27>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:27 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:27 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:27 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:27><BR><PRE>おつかれさまです。
+お時間をいただいており申し訳ございません。
+SR:2251515879 について、ご連絡致します。
+
+メーカより次の点を確認いただきたいとの連絡がございました。
+
+同データソースに対して、Tableau Desktop からの抽出の更新は成功するのかを
+確認し、その結果をお知らせいただけますでしょうか。
+また、実行時のログも採取し結果とともに送付をお願い致します。
+
+■Tableau Desktop のログ採取
+
+　1)Tableau Desktop を終了します。
+　2)エクスプローラから下記ログフォルダに移動します。
+　　　C:\Users\[username]\Documents\My Tableau Repository
+　3)「Logs」フォルダのバックアップを取得（別の場所にコピーするかアーカイブするなど）
+　4)「Logs」フォルダ配下のファイルを削除
+　5)Tableau Desktop を起動します。
+　6)事象を再現させます。
+　7)Tableau Desktop を終了します。
+　8)再度、エクスプローラから上記ログフォルダに移動し、「Logs」フォルダをZIP等でアーカ
+　　イブします。
+
+
+■Tableau Desktop での抽出の更新
+
+　データ &gt; "データソース名" &gt; 抽出 &gt; 更新
+
+
+■Tableau Desktop の環境情報
+　・バージョン
+　・OS
+
+以上、お手数をお掛けいたしますがどうぞよろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:28 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:28>
+<TD id=ResultsTableRN:SpacerCell1:28>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:28 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:28 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:28 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:28 title=作成日>2014/05/14 18:35:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:28 title=作成完了日>2014/05/15 09:32:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:28 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:28 title=最終更新日>2014/05/15 09:32:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:28 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:28__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:28 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:28 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:28>
+<TD id=ResultsTableRN:SpacerCell2:28>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:28 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:28 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:28 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:28><BR><PRE>お疲れ様です。RSシステム営業2部、芝草です。
+大塚さんに代わってご連絡します。
+
+お客様からLogを頂いたので、共有いたします。
+
+----
+■Tableau Desktop の環境情報
+・OS WindowsXP
+・Tableau Desktop 8.1.6
+
+※ログ内に出力されていますが、
+サーバでのデータ更新をした際とのエラーと同じエラーが出力されています。
+　⇒パブリッシュする前の状態では
+　　エラーが発生していなかったと記憶しています。
+　　申し訳ありませがん、その際のログは残していません。
+----
+
+16日がお客様への報告のタイミングになります。
+それまでに進捗でも構いませんので、連絡をお願いします。
+
+
+宜しくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:29 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:29>
+<TD id=ResultsTableRN:SpacerCell1:29>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:29 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:29 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:29 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:29 title=作成日>2014/05/15 09:32:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:29 title=作成完了日>2014/05/15 09:32:20</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:29 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:29 title=最終更新日>2014/05/15 09:34:33</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:29 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:29__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:29 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:29 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:29>
+<TD id=ResultsTableRN:SpacerCell2:29>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:29 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:29 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:29 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:29><BR><PRE>おつかれさまです。
+SR:2251515879 についてご連絡致します。
+
+お送りいただきましたログをメーカに展開させていただきました。
+メーカより回答がございますまでお待ちください。
+
+なお、本件のエラーは、RedShift に対する ODBC エラーが影響している可能性につ
+いて、4/24 にご連絡いたしております。
+
+該当のエラーについては大塚さんより「Redshiftの担当に確認してみます」と 5/1
+に返信をいただいておりますが、その結果のご連絡がまだございません。
+
+ODBC エラーの詳細を RedShift 側より教えていただき、それを Tableau 社に伝える
+事でも調査を進展できるのでは？ と考えておりますので、RedShift の情報について
+のご連絡を引き続きお願い致します。
+
+　--- ODBC Error --------------------------------------------- 
+　File: db\ODBCProtocolImpl.cpp, Line: 1487 
+　Error Code: -1 (SQL_ERROR) 
+　------------- 
+　Error Record: 1 
+　Description: 'ERROR: Missing data for not-null field 
+
+　----------------------------------------------- 
+　error: Missing data for not-null field 
+　code: 1213 
+　context: Q 
+　query: 1677 
+　location: :0 
+　process: query0_20 [pid=0] 
+　----------------------------------------------- 
+
+
+話は少し変わりますが、別件でメーカエスカレーションしているものがあるのです
+が、その中で Tableau Server ならびに Desktop の 8.1.7 が昨夜リリースされた
+との連絡がございました。
+8.1.7 の修正の中に Redshift に対する完全更新に関する改善が含まれているよう
+です。
+
+本ケースの問題点が該当するのかどうかは不明ですが、8.1.7 にバージョンアップ
+してお客様の事象が改善されるかどうかをご確認いただくのも一つの方法だと思わ
+れます。
+
+8.1.7 にバージョンアップ後も事象の改善が見られない場合には、8.1.7 でのログ
+を取得してご連絡いただけますと幸いです。
+また、改善されない場合には RedShift 側の情報もお待ちしておりますので、ご協
+力の程をお願い申し上げます。
+
+　[バージョンアップ後も完全更新に失敗する場合にお送りいただきたい情報]
+　　●Tableau Server
+       -ログ
+　　　 -完全更新を実施した日時をお知らせください
+　　●Tableau Desktop
+       -ログ
+
+
+【バージョンアップについて】
+
+●リリースノート
+http://www.tableausoftware.com/support/releases/8.1.7
+
+※プログラムは Tableau 社のサイトにてお客様のアカウントでログインいただき
+　ダウンロードをお願い致します。
+　サイトへのログイン後の手順についてはメーカのナレッジ（英語ではございます
+　が、イラストでわかりやすいのでそのままご案内させていただきます）をご参照
+　ください。
+　http://kb.tableausoftware.com/articles/knowledgebase/downloading-tableau-products
+
+
+バージョンアップの手順については、管理者ガイドの「8.1へのアップグレード」の
+手順を参考にしていただけますでしょうか。
+※8.1.6 から 8.1.7 への変更も同様となります。 
+
+●8.1 へのアップグレード
+http://downloads.tableausoftware.com/quickstart/server-guides/ja-jp/server_admin81.pdf#page=29&amp;zoom=auto,84.75,345.75
+
+
+なお、Tableau Server と同じマシンに Tableau Desktop もインストールされている
+場合には、Tableau Desktop も 8.1.7 にバージョンアップしていただけますようお願
+い致します。
+
+　※Windows の "コントロールパネル" &gt; "プログラムのアンインストール" 
+　　にて、Tableau Desktop を削除後に、8.1.7 をインストールしてくだ
+　　さい。
+
+
+
+※※最後になりましたが、本ケースのお客様より別件で直接お問い合せいただいて
+　　いるものがございます。
+　　そちらにおいても、今朝、バージョンアップの依頼を行わせていただきました。
+
+　　お客様と直接対応しているケース
+　　　[SR:1140501164] TableauServerでのデータ更新エラー
+
+
+以上、よろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:30 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:30>
+<TD id=ResultsTableRN:SpacerCell1:30>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:30 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:30 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:30 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:30 title=作成日>2014/05/15 09:36:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:30 title=作成完了日>2014/05/15 09:36:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:30 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:30 title=最終更新日>2014/05/15 09:36:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:30 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:30__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:30 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:30 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:30>
+<TD id=ResultsTableRN:SpacerCell2:30>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:30 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:30 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:30 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:30><BR><PRE>Hi Marton,
+
+Thank you for your helping always.
+
+Our customer did not succeed in Tableau Desktop.
+I attached log to this e-mail.
+*Password is this case no.
+
+Warm Regards,
+
+nozomi</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:31 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:31>
+<TD id=ResultsTableRN:SpacerCell1:31>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:31 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:31 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:31 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:31 title=作成日>2014/05/15 09:36:52</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:31 title=作成完了日>2014/05/15 09:36:52</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:31 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:31 title=最終更新日>2014/05/15 09:36:52</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:31 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:31__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:31 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:31 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:31>
+<TD id=ResultsTableRN:SpacerCell2:31>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:31 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:31 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:31 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:31><BR><PRE>Hello,
+
+Your case #11793075 has been updated. The new comment is:
+
+Hi nozomi,
+
+Thank you for the information that the same issue occurs in Tableau Desktop.  I am going to transfer this case to the Tableau Desktop queue.  From there one of our Tableau Desktop engineers will investigate the issue.
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Marton  
+Tech Support
+Tableau Software</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:32 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:32>
+<TD id=ResultsTableRN:SpacerCell1:32>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:32 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:32 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:32 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:32 title=作成日>2014/05/15 18:00:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:32 title=作成完了日>2014/05/15 18:00:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:32 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:32 title=最終更新日>2014/05/15 18:00:28</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:32 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:32__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:32 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:32 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:32>
+<TD id=ResultsTableRN:SpacerCell2:32>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:32 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:32 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:32 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:32><BR><PRE>Hello,
+
+Your case #11793075 has been updated. The new comment is:
+
+Hello nozomi, 
+
+I will be assisting with this case regarding the "Missing data for not-null field" error when refreshing an Amazon Redshift extract. 
+
+Please verify the following:
+
+	1. Please verify that no null fields exist in the database.
+	 
+	2. Does the user performing the extract refresh have permissions to create temp tables on the database? Please make sure the user does not have any restrictions on permissions to the Redshift database. 
+	
+	3. Please provide the exact steps taken to perform the extract refresh. 
+	
+
+Thank you for your patience and understanding.
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Scotto  
+Tech Support
+Tableau Software
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:33 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:33>
+<TD id=ResultsTableRN:SpacerCell1:33>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:33 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:33 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:33 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:33 title=作成日>2014/05/15 18:00:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:33 title=作成完了日>2014/05/15 18:00:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:33 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:33 title=最終更新日>2014/05/15 18:00:46</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:33 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:33__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:33 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:33 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:33>
+<TD id=ResultsTableRN:SpacerCell2:33>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:33 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:33 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:33 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:33><BR><PRE>Hi Scotto,
+
+Thank you for your reply.
+I have some questions about your mail.
+
+&gt; 2. Does the user performing the extract refresh have permissions to
+&gt; create temp tables on the database? Please make sure the user does
+&gt; not have any restrictions on permissions to the Redshift database.
+
+When Tableau Server execute Full Extracts of data source, does it create a temporary table in the Redshift?
+
+I read your onlinehelp of Tableau Desktop.
+
+"Connect to Data" &gt; "Basic Conection" &gt; "Examples - Connecting to Data Source" &gt; "Amazon Redshift Database"
+
+
+http://onlinehelp.tableausoftware.com/current/pro/online/en-us/help.html#examples_amazonredshift.html
+
+It is seems to have no description about the required privileges to the user at the time of connection.
+
+What privileges of the RedShift does Tableau need?
+
+If you do not know the type of the appropriate authority,
+Please tell me about the procedure when Tableau is execute Full Extracts.
+What SQL statements does Tableau send to the RedShift?
+If you tell me step by step, I can think about privileges of the RedShift user.
+
+Thanks,
+
+nozomi</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:34 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:34>
+<TD id=ResultsTableRN:SpacerCell1:34>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:34 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:34 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:34 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:34 title=作成日>2014/05/15 18:15:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:34 title=作成完了日>2014/05/15 18:15:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:34 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:34 title=最終更新日>2014/05/15 18:22:48</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:34 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:34__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:34 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:34 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:34>
+<TD id=ResultsTableRN:SpacerCell2:34>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:34 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:34 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:34 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:34><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+5/14 に芝草さんより次のご連絡をいただいておりました。
+
+&gt; 16日がお客様への報告のタイミングになります。
+&gt; それまでに進捗でも構いませんので、連絡をお願いします。
+
+本日のメーカ回答は次の内容でした。
+
+===================================
+Please verify the following:
+
+	1. Please verify that no null fields exist in the database.
+	 
+	2. Does the user performing the extract refresh have permissions to create temp tables on the database? Please make sure the user does not have any restrictions on permissions to the Redshift database. 
+	
+	3. Please provide the exact steps taken to perform the extract refresh. 
+	
+
+Thank you for your patience and understanding.
+===================================
+
+上記内容について不信な部分もあるのですが、ODBC エラーに対する詳細が
+不明なので、Tableau Support へ適切な指摘が難しい状況である事も事実
+です。
+
+現状では、お客様に RedShift への接続ユーザを確認いただき、RedShift
+の DB に管理権限を持っていなければ管理者で接続してもらった上で完全
+更新を実行してもらった結果をお知らせいただくぐらいな感じです。
+
+今朝のメールでもお願いいたしましたが、RedShift 側の説明はどのような
+感じでしょうか？
+この点についての現状のお知らせをお願い致します。
+
+ケースの状況をまとめます。
+
+【お客様に試していただきたいこと】
+
+・RedShift への接続ユーザを確認いただき、管理権限を持っていなければ
+　管理者で接続後に改めて Tableau Desktop からデータソースを抽出して
+　Tableau Server へ Publish し、完全更新を実行してもらう。
+
+・Tableau Server と Tableau Desktop のバージョンを 8.1.7 に変更した
+　上で、確認してもらう。
+
+
+以上、どうぞよろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:35 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:35>
+<TD id=ResultsTableRN:SpacerCell1:35>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:35 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:35 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:35 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:35 title=作成日>2014/05/22 13:30:00</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:35 title=作成完了日>2014/05/22 13:35:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:35 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:35 title=最終更新日>2014/05/22 13:35:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:35 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:35__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:35 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:35 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:35>
+<TD id=ResultsTableRN:SpacerCell2:35>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:35 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:35 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:35 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:35><BR><PRE>お疲れ様です。
+大塚です。
+
+昨晩から本日にかけて、Tableau社のサポートより
+Redshift用のドライバを変更（8.4.200 ⇒ 9.3.x）して動作確認を
+するような依頼が来ていましたが、対応した方が良いでしょうか？
+
+本日、お客様（グローバル直販様）先に打ち合わせを行うため訪問します。
+ドライバ変更後の動作確認が必要であれば、連絡をいただければ対応することは可能です。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:36 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:36>
+<TD id=ResultsTableRN:SpacerCell1:36>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:36 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:36 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:36 title=作成者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:36 title=作成日>2014/05/22 13:35:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:36 title=作成完了日>2014/05/22 13:35:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:36 title=最終更新者>Z3131339</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:36 title=最終更新日>2014/05/22 13:46:29</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:36 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:36__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:36 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:36 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:36>
+<TD id=ResultsTableRN:SpacerCell2:36>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:36 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:36 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:36 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:36><BR><PRE>おつかれさまです。
+SR:2251515879 についてご連絡致します。
+
+ご連絡ありがとうございます。
+
+はい、誠にお手数ですが、 まずは 32bit版 Tableau Desktop 環境において
+Redshift用のドライバを変更（8.4.200 ⇒ 9.3.x）して抽出の更新は成功する
+のかを確認し、その結果をお知らせいただけますでしょうか。
+また、実行時のログも採取し結果とともに送付をお願い致します。
+
+■Tableau Desktop のログ採取
+
+　1)Tableau Desktop を終了します。
+　2)エクスプローラから下記ログフォルダに移動します。
+　　　C:\Users\[username]\Documents\My Tableau Repository
+　3)「Logs」フォルダのバックアップを取得（別の場所にコピーするかアーカイブするなど）
+　4)「Logs」フォルダ配下のファイルを削除
+　5)Tableau Desktop を起動します。
+　6)事象を再現させます。
+　7)Tableau Desktop を終了します。
+　8)再度、エクスプローラから上記ログフォルダに移動し、「Logs」フォルダをZIP等でアーカ
+　　イブします。
+
+■Tableau Desktop での抽出の更新
+
+　データ &gt; "データソース名" &gt; 抽出 &gt; 更新
+
+以上、お手数をお掛けいたしますがどうぞよろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:37 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:37>
+<TD id=ResultsTableRN:SpacerCell1:37>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:37 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:37 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:37 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:37 title=作成日>2014/05/30 13:04:25</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:37 title=作成完了日>2014/05/30 13:04:25</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:37 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:37 title=最終更新日>2014/05/30 13:07:30</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:37 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:37__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:37 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:37 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:37>
+<TD id=ResultsTableRN:SpacerCell2:37>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:37 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:37 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:37 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:37><BR><PRE>おつかれさまです。
+SR：2251515879　について、ご連絡致します。
+
+本件、その後の状況は如何でしょうか。
+
+　-5/1 から依頼させていただいております ODBC エラーに対する
+   RedShift 側への確認について
+
+  -5/22 に依頼させていただきました RedShift用ドライバの更新
+　 後の状況について
+
+上記 2 点についてのご連絡をお待ちいたしておりますので、どうぞ
+よろしくお願い致します。
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:38 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:38>
+<TD id=ResultsTableRN:SpacerCell1:38>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:38 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:38 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:38 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:38 title=作成日>2014/06/04 10:00:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:38 title=作成完了日>2014/06/04 10:00:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:38 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:38 title=最終更新日>2014/06/04 10:03:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:38 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:38__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:38 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:38 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:38>
+<TD id=ResultsTableRN:SpacerCell2:38>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:38 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:38 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:38 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:38><BR><PRE>おつかれさまです。
+SR:2251515879 について、ご連絡致します。
+
+本件、その後の状況は如何でしょうか。
+情報の取得や確認にお時間が必要な場合には、本ケースは一度
+クローズさせていただき、情報のご連絡が可能となられた際に
+再度オープンさせていただきたく存じます。
+
+　-5/1 から依頼させていただいております ODBC エラーに対する
+   RedShift 側への確認について
+
+  -5/22 に依頼させていただきました RedShift用ドライバの更新
+　 後の状況について
+
+お忙しい中を恐縮ですが、ご連絡の程をお願い致します。
+
+なお、本日より10営業日以内にご連絡頂けなかった場合には、
+誠に勝手ながら本件は一旦クローズとさせていただきますので
+ご了承いただければと存じます。
+
+# 一旦クローズとなりましても、本 SR 番号を添えていただければ
+# 内容を引き継いで対応させていただきます。
+
+
+以上、よろしくお願い申し上げます。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:39 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:39>
+<TD id=ResultsTableRN:SpacerCell1:39>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:39 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:39 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:39 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:39 title=作成日>2014/06/04 10:12:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:39 title=作成完了日>2014/06/04 10:12:51</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:39 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:39 title=最終更新日>2014/06/04 13:17:25</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:39 title=ステータス>登録ミス</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:39__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:39 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:39 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:39>
+<TD id=ResultsTableRN:SpacerCell2:39>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:39 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:39 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:39 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:39><BR><PRE> </PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:40 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:40>
+<TD id=ResultsTableRN:SpacerCell1:40>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:40 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:40 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:40 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:40 title=作成日>2014/06/04 12:58:49</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:40 title=作成完了日>2014/06/04 13:14:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:40 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:40 title=最終更新日>2014/06/04 13:14:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:40 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:40__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:40 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:40 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:40>
+<TD id=ResultsTableRN:SpacerCell2:40>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:40 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:40 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:40 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:40><BR><PRE>お疲れ様です。
+大塚です。
+
+本件、連絡していたものと勘違いしておりました。
+ODBCドライバーのバージョンを変更しても、動作的には変わりませんでした。
+
+ただ、パブリッシュされていたワークブックをダウンロードして、TableauDesktopにて
+再抽出を実行したところ、エラーとなりましたので、
+お客様に再度TableauDesktopで作成して、TableauServerにパブリッシュし動作を確認した頂くように
+依頼しました。
+
+実施して頂いた結果、正常に更新されるようになりました。
+
+よって、本件はクローズでお願いいたします。
+
+以上、よろしくお願いいたします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:41 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:41>
+<TD id=ResultsTableRN:SpacerCell1:41>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:41 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:41 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:41 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:41 title=作成日>2014/06/04 13:06:02</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:41 title=作成完了日>2014/06/04 13:14:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:41 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:41 title=最終更新日>2014/06/04 13:16:44</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:41 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:41__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:41 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:41 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:41>
+<TD id=ResultsTableRN:SpacerCell2:41>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:41 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:41 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:41 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:41><BR><PRE>おつかれさまです。
+SR:2251515879 についてご連絡をいただきまして、ありがとうございました。
+
+本件はクローズさせていただきます。
+また何かございましたら、お問い合わせください。
+
+今後ともよろしくお願い申し上げます。
+
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:42 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:42>
+<TD id=ResultsTableRN:SpacerCell1:42>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:42 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:42 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:42 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:42 title=作成日>2014/06/04 13:18:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:42 title=作成完了日>2014/06/04 13:18:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:42 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:42 title=最終更新日>2014/06/04 13:18:16</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:42 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:42__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:42 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:42 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:42>
+<TD id=ResultsTableRN:SpacerCell2:42>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:42 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:42 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:42 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:42><BR><PRE>[SR概要]
+
+　抽出ファイルをパブリッシュ後にServer環境完全更新をした場合にエラーが発生する
+
+
+[環境情報]
+
+【製品名】:Tableau Server
+【製品バージョン】:8.1.3
+【データソース製品およびバージョン】:Redshift
+【OSおよびバージョン】:Windows 2008 R2
+
+
+[質問]
+
+ TableauDesktopで抽出ファイルを作成後、TableauServerにパブリッシュしてデータの
+ 完全更新を行った際にエラー出力されて、完全更新が失敗する。
+
+ 操作手順：
+
+　１．TableauDesktopで抽出ファイルを作成
+　２．TableauServerに抽出ファイルをパブリッシュ
+　３．TableauServer上で接続先の情報を変更（テスト環境→本番環境）
+　４．データの完全更新　→　エラーが発生（4/19）
+　５．日を改めて、再度完全更新を実行　→　別のエラーが発生（4/21）
+
+　 --- ODBC Error -------------------------------------------------------------
+ 　File:         db\ODBCProtocolImpl.cpp, Line: 1487
+　 Error Code:   -1 (SQL_ERROR)
+　 -------------
+ 　Error Record: 1
+ 　Description:  'ERROR: Missing data for not-null field
+ 
+   -----------------------------------------------
+   error:  Missing data for not-null field
+   code:      1213
+   context:   Q
+   query:     1677
+   location:  :0
+   process:   query0_20 [pid=0]
+   -----------------------------------------------
+ 　;
+ 　Error while executing the query'
+ 　SQLState:     XX000
+ 　Native Error: 7
+　 ----------------------------------------------------------------------------
+
+
+[回答]
+　
+　　(プロセス)
+
+　　　-メーカエスカレ
+　　　　→事例なしの為か、即答なし。
+　　　　　msinfo32 の結果や、RedShift 側での SQL 文の実行結果の取得
+　　　　　を依頼された。
+　　　　　また、RedShift のドライバのバージョンアップも依頼された。
+
+　　　ODBC エラーについて、RedShift側に確認した結果を報告してもらい、
+　　　その内容より調査の方向性の確認。
+
+　　　　　
+
+　　(回答)
+
+　　　　※以下2点の連絡を待っていたが、パブリッシュのやりなおしで解決したとの連絡があり、クローズ。
+
+　　　　　-5/1 から依頼させていただいております ODBC エラーに対する
+  　　　　 RedShift 側への確認について
+
+ 　　　　 -5/22 に依頼させていただきました RedShift用ドライバの更新
+　 　　　　後の状況について
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN><SPAN id=ResultsTableRN-hv></SPAN></SPAN></DIV>
+
+<DIV>
+<DIV>
+
+</DIV>
+<DIV class=x2i>
+
+</DIV>
+<DIV>
+
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD>
+<TD width="100%" align=right>
+<TABLE id=ButtonBarRN2_uixr cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2_uixr href="#"></A></TD></TR></TBODY></TABLE></TD>
+<TD></TD></TR>
+<TR>
+<TD colSpan=3>
+
+</TD></TR></TBODY></TABLE></DIV>
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 align=center border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<DIV class=xv><SPAN id=N51>Copyright 2006 ITOCHU Techno-Solutions Corporation.</SPAN></DIV>
+<DIV class=xx></DIV></TD>
+<TD class=xw></TD></TR></TBODY></TABLE></SPAN><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled><INPUT id=SearchButton$$unvalidated type=hidden value=false name=SearchButton$$unvalidated><INPUT id=SearchButton$$serverUnvalidated type=hidden value=false name=SearchButton$$serverUnvalidated><INPUT id=SearchButton$$processFormDataCalled type=hidden value=true name=SearchButton$$processFormDataCalled><INPUT id=ResultsTableRN$$unvalidated type=hidden value=false name=ResultsTableRN$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled><INPUT id=CsvOutput2$$unvalidated type=hidden value=false name=CsvOutput2$$unvalidated><INPUT id=CsvOutput2$$serverUnvalidated type=hidden value=false name=CsvOutput2$$serverUnvalidated><INPUT id=CsvOutput2$$processFormDataCalled type=hidden value=true name=CsvOutput2$$processFormDataCalled><SPAN id=_DefaultFormName_Postscript><INPUT type=hidden name=_FORMEVENT><INPUT type=hidden name=serverValidate><INPUT type=hidden name=evtSrcRowIdx><INPUT type=hidden name=evtSrcRowId><INPUT type=hidden name=event><INPUT type=hidden name=source><INPUT type=hidden name=_FORM_SUBMIT_BUTTON><INPUT type=hidden name=partialTargets><INPUT type=hidden name=partial><INPUT type=hidden name=searchText><INPUT type=hidden name=value><INPUT type=hidden name=state>
+
+
+
+</SPAN>
+
+</FORM></SPAN><INPUT disabled id=_pprSaveLib type=hidden><INPUT disabled id=_pprSaveScript type=hidden><INPUT disabled id=_pprSavePage type=hidden>
+
+<!-- Created by Oracle UIX , Accessibility:disabled, laf:oracle.desktop (blaf) --> 
+</body></html>

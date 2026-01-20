@@ -4,6 +4,7 @@ import type { Relation } from '@/types/relation';
 import type { KnowledgeGraphSearchResult } from '@/lib/knowledgeGraphRAG';
 import { getAllRelations } from '@/lib/relationApi';
 import { getEntityById } from '@/lib/entityApi';
+import { getIncidentAiGraphData } from '@/lib/incidentAiGraph';
 
 const isDev = process.env.NODE_ENV === 'development';
 const devWarn = (...args: any[]) => {
@@ -45,11 +46,16 @@ export function useGraphData() {
       // エンティティ間のリレーションを取得（検索結果のエンティティに関連するリレーション）
       // 最適化: getAllRelations()を1回だけ呼び出す
       try {
-        const allRelations = await getAllRelations();
+        const [allRelations, incidentGraph] = await Promise.all([
+          getAllRelations(),
+          getIncidentAiGraphData(),
+        ]);
+        const allGraphRelations = [...allRelations, ...incidentGraph.relations];
+        const incidentEntityMap = new Map(incidentGraph.entities.map(entity => [entity.id, entity]));
         
         // 各エンティティに関連するリレーションをフィルタリング
         for (const entity of entities) {
-          const relatedRelations = allRelations.filter(rel => 
+          const relatedRelations = allGraphRelations.filter(rel => 
             (rel.sourceEntityId === entity.id || rel.targetEntityId === entity.id) &&
             !relationIds.has(rel.id)
           );
@@ -66,7 +72,7 @@ export function useGraphData() {
               // 関連エンティティも追加（まだ含まれていない場合）
               if (rel.sourceEntityId && !entityIds.has(rel.sourceEntityId)) {
                 try {
-                  const sourceEntity = await getEntityById(rel.sourceEntityId);
+                  const sourceEntity = incidentEntityMap.get(rel.sourceEntityId) || await getEntityById(rel.sourceEntityId);
                   if (sourceEntity) {
                     entities.push(sourceEntity);
                     entityIds.add(sourceEntity.id);
@@ -78,7 +84,7 @@ export function useGraphData() {
               
               if (rel.targetEntityId && !entityIds.has(rel.targetEntityId)) {
                 try {
-                  const targetEntity = await getEntityById(rel.targetEntityId);
+                  const targetEntity = incidentEntityMap.get(rel.targetEntityId) || await getEntityById(rel.targetEntityId);
                   if (targetEntity) {
                     entities.push(targetEntity);
                     entityIds.add(targetEntity.id);

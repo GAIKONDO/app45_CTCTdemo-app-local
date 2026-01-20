@@ -1,6 +1,6 @@
 'use client';
 
-import { signOut, type User } from '@/lib/localFirebase';
+import type { User } from '@/lib/localFirebase';
 
 interface HeaderProps {
   user: User | null | undefined;
@@ -9,14 +9,6 @@ interface HeaderProps {
 }
 
 export default function Header({ user, sidebarOpen = false, onAIAssistantToggle }: HeaderProps) {
-  const handleSignOut = async () => {
-    try {
-      await signOut(null);
-    } catch (error) {
-      console.error('ログアウトエラー:', error);
-    }
-  };
-
   // サイドバー幅: 70px, サイドメニュー幅: 280px
   // AIアシスタントパネル幅: 480px（開いている場合）
   const sidebarWidth = user ? (sidebarOpen ? 350 : 70) : 0;
@@ -60,27 +52,6 @@ export default function Header({ user, sidebarOpen = false, onAIAssistantToggle 
         {user && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
             <span style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '14px' }}>{user.email}</span>
-            <button 
-              onClick={handleSignOut} 
-              style={{ 
-                background: 'none', 
-                border: 'none', 
-                color: 'rgba(255, 255, 255, 0.7)', 
-                cursor: 'pointer',
-                fontSize: '14px',
-                padding: '4px 0',
-                transition: 'color 0.2s ease',
-                fontWeight: 400
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'white';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
-              }}
-            >
-              Log out
-            </button>
           </div>
         )}
       </div>

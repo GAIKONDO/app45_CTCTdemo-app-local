@@ -6,28 +6,34 @@
 import type { LocalModelProvider } from '../index';
 import type { ChatMessage, ChatOptions, StreamingOptions, ModelInfo, ChatResult } from '../types';
 import { cleanResponse } from '../responseCleaner';
+import { getLfmApiUrls } from '../lfmUrl';
 
 export class LlamaCppServerProvider implements LocalModelProvider {
   readonly name = 'llamacpp';
   readonly supportsStreaming = true; // llama-serverはストリーミングをサポート
   readonly supportsFunctionCalling = false; // 現時点では未対応
 
-  private apiUrl: string;
-  private baseUrl: string;
+  private apiUrls: string[];
+  private useProxy: boolean; // プロキシ経由でアクセスするかどうか
+  private static roundRobinIndex = 0;
 
   constructor(apiUrl?: string) {
     // API URLを取得: 引数 > localStorage > 環境変数 > デフォルト
     if (apiUrl) {
-      this.apiUrl = apiUrl;
-    } else if (typeof window !== 'undefined') {
-      const savedUrl = localStorage.getItem('NEXT_PUBLIC_LLAMA_CPP_API_URL');
-      this.apiUrl = savedUrl || process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080';
+      this.apiUrls = [apiUrl];
     } else {
-      this.apiUrl = process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080';
+      this.apiUrls = getLfmApiUrls();
     }
+    
+    // Tauriアプリケーションの場合はプロキシ経由でアクセス（CORS問題を回避）
+    this.useProxy = typeof window !== 'undefined' && (window as any).__TAURI__ !== undefined;
+  }
 
-    // ベースURLを抽出（/v1/chat/completions などを除く）
-    this.baseUrl = this.apiUrl.replace(/\/v1\/.*$/, '').replace(/\/$/, '');
+  private getNextApiUrl(): string {
+    if (this.apiUrls.length === 1) return this.apiUrls[0];
+    const index = LlamaCppServerProvider.roundRobinIndex % this.apiUrls.length;
+    LlamaCppServerProvider.roundRobinIndex += 1;
+    return this.apiUrls[index];
   }
 
   /**
@@ -58,10 +64,12 @@ export class LlamaCppServerProvider implements LocalModelProvider {
     const startTime = Date.now();
     let firstTokenTime: number | undefined;
 
+    const selectedApiUrl = this.getNextApiUrl();
+    const baseUrl = selectedApiUrl.replace(/\/v1\/.*$/, '').replace(/\/$/, '');
     // llama-serverは通常、/v1/chat/completions エンドポイントを使用
-    const chatUrl = this.apiUrl.includes('/v1/') 
-      ? this.apiUrl 
-      : `${this.baseUrl}/v1/chat/completions`;
+    const chatUrl = selectedApiUrl.includes('/v1/') 
+      ? selectedApiUrl 
+      : `${baseUrl}/v1/chat/completions`;
 
     // システムメッセージを分離（llama-serverの形式に合わせる）
     const systemMessages = messages.filter(m => m.role === 'system');
@@ -92,18 +100,48 @@ export class LlamaCppServerProvider implements LocalModelProvider {
     }
 
     try {
-      const response = await fetch(chatUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(requestBody),
-      });
+      // プロキシ経由でアクセスする場合
+      let response: Response;
+      if (this.useProxy) {
+        // Rust APIサーバー経由でプロキシ（apiClient.tsと同じロジックを使用）
+        const API_SERVER_PORT = process.env.NEXT_PUBLIC_API_SERVER_PORT 
+          ? parseInt(process.env.NEXT_PUBLIC_API_SERVER_PORT, 10)
+          : (process.env.NODE_ENV === 'development' ? 3010 : 3011);
+        const proxyUrl = `http://127.0.0.1:${API_SERVER_PORT}/api/proxy/lfm2/chat`;
+        
+        console.log(`🔄 [LlamaCppServerProvider] プロキシ経由でアクセス: ${proxyUrl}`);
+        
+        response = await fetch(proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody),
+        }).catch((fetchError: any) => {
+          // プロキシ経由でも失敗した場合
+          console.error(`❌ [LlamaCppServerProvider] プロキシエラー:`, fetchError);
+          throw new Error(`LFM2サーバーへの接続に失敗しました（プロキシ経由）: ${fetchError.message || 'Unknown error'}\n\nRust APIサーバーが起動しているか確認してください: http://127.0.0.1:${API_SERVER_PORT}`);
+        });
+      } else {
+        // 直接アクセス
+        console.log(`🔄 [LlamaCppServerProvider] 直接アクセス: ${chatUrl}`);
+        response = await fetch(chatUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody),
+        }).catch((fetchError: any) => {
+          // fetch自体が失敗した場合（ネットワークエラー、CORSエラーなど）
+          console.error(`❌ [LlamaCppServerProvider] 直接アクセスエラー:`, fetchError);
+          throw new Error(`LlamaCpp Serverへの接続に失敗しました: ${fetchError.message || 'Unknown error'}\n\nサーバーが起動しているか確認してください: ${selectedApiUrl}`);
+        });
+      }
 
       if (!response.ok) {
         const errorText = await response.text().catch(() => 'Unknown error');
-        throw new Error(`LlamaCpp Server APIエラー: ${response.status} ${errorText}`);
+        throw new Error(`LlamaCpp Server APIエラー: ${response.status} ${response.statusText}\n\n${errorText}`);
       }
 
-      const data = await response.json();
+      const data = await response.json().catch((jsonError: any) => {
+        throw new Error(`LlamaCpp Serverからの応答の解析に失敗しました: ${jsonError.message || 'Unknown error'}`);
+      });
       
       // OpenAI互換形式のレスポンスを処理
       // 形式: { choices: [{ message: { content: "..." } }] }
@@ -141,7 +179,7 @@ export class LlamaCppServerProvider implements LocalModelProvider {
     } catch (error: any) {
       // エラーメッセージを改善
       if (error.message?.includes('fetch')) {
-        throw new Error(`LlamaCpp Serverに接続できませんでした。サーバーが起動しているか確認してください: ${this.apiUrl}`);
+        throw new Error(`LlamaCpp Serverに接続できませんでした。サーバーが起動しているか確認してください: ${selectedApiUrl}`);
       }
       throw error;
     }

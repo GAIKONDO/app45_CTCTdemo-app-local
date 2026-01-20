@@ -924,3 +924,65 @@ pub async fn delete_theme_handler(
         ))
     }
 }
+
+// LFM2サーバーへのプロキシエンドポイント（CORS問題を回避するため）
+pub async fn proxy_lfm2_chat(
+    AxumJson(payload): AxumJson<HashMap<String, Value>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    // LFM2サーバーのURLを取得
+    let lfm2_url = std::env::var("NEXT_PUBLIC_LLAMA_CPP_API_URL")
+        .unwrap_or_else(|_| "http://localhost:8080".to_string());
+    
+    let chat_url = if lfm2_url.contains("/v1/") {
+        format!("{}/chat/completions", lfm2_url.replace("/v1/", ""))
+    } else {
+        format!("{}/v1/chat/completions", lfm2_url)
+    };
+    
+    eprintln!("🔄 [proxy_lfm2_chat] LFM2サーバーにプロキシ: {}", chat_url);
+    
+    // reqwestクライアントを作成
+    let client = reqwest::Client::new();
+    
+    // LFM2サーバーにリクエストを転送
+    match client
+        .post(&chat_url)
+        .json(&payload)
+        .send()
+        .await
+    {
+        Ok(response) => {
+            let status = response.status();
+            match response.json::<Value>().await {
+                Ok(data) => {
+                    if status.is_success() {
+                        eprintln!("✅ [proxy_lfm2_chat] プロキシ成功");
+                        Ok(Json(data))
+                    } else {
+                        eprintln!("❌ [proxy_lfm2_chat] LFM2サーバーエラー: {}", status);
+                        Err((
+                            StatusCode::from_u16(status.as_u16()).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR),
+                            Json(json!({ "error": format!("LFM2サーバーエラー: {}", status), "data": data }))
+                        ))
+                    }
+                }
+                Err(e) => {
+                    eprintln!("❌ [proxy_lfm2_chat] レスポンス解析エラー: {}", e);
+                    Err((
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        Json(json!({ "error": format!("レスポンスの解析に失敗しました: {}", e) }))
+                    ))
+                }
+            }
+        }
+        Err(e) => {
+            eprintln!("❌ [proxy_lfm2_chat] LFM2サーバーへの接続エラー: {}", e);
+            Err((
+                StatusCode::BAD_GATEWAY,
+                Json(json!({ 
+                    "error": format!("LFM2サーバーに接続できませんでした: {}\n\nサーバーが起動しているか確認してください: {}", e, lfm2_url)
+                }))
+            ))
+        }
+    }
+}

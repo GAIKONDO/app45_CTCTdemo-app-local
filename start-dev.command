@@ -21,7 +21,7 @@ print_error() {
 
 # タイトル表示
 echo "=========================================="
-echo "  Demo App Local 開発環境起動"
+echo "  CTCDEMO-APP-LOCAL 開発環境起動"
 echo "=========================================="
 echo ""
 
@@ -72,7 +72,7 @@ fi
 
 # 開発サーバーを起動
 print_info "開発サーバーを起動しています..."
-print_info "ポート3015でNext.js開発サーバーが起動します"
+print_info "ポート3030でNext.js開発サーバーが起動します"
 print_info "Tauriアプリケーションが自動的に起動します"
 echo ""
 print_info "停止するには、このウィンドウで Ctrl+C を押してください"

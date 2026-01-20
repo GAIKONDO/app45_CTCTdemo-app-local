@@ -1,6 +1,7 @@
 use tauri::{AppHandle, Manager, State};
 use std::collections::HashMap;
 use std::fs;
+use std::process::Command;
 use crate::db::{WriteJob, WriteQueueState};
 
 #[tauri::command]
@@ -18,16 +19,43 @@ pub async fn get_path(app: AppHandle) -> Result<String, String> {
 
 #[tauri::command]
 pub async fn get_project_root() -> Result<String, String> {
-    // 開発環境では、現在の作業ディレクトリがプロジェクトルートになる可能性が高い
     // 環境変数から取得を試みる
     if let Ok(project_root) = std::env::var("PROJECT_ROOT") {
+        eprintln!("✅ [get_project_root] 環境変数から取得: {}", project_root);
         return Ok(project_root);
     }
     
-    // 環境変数が設定されていない場合、現在の作業ディレクトリを使用
+    // 実行ファイルの場所からプロジェクトルートを推測
+    if let Ok(exe_path) = std::env::current_exe() {
+        eprintln!("🔍 [get_project_root] 実行ファイルのパス: {}", exe_path.display());
+        
+        // 実行ファイルの親ディレクトリを取得
+        if let Some(exe_dir) = exe_path.parent() {
+            // 開発環境では、target/debugまたはtarget/releaseからプロジェクトルートを推測
+            let mut current = exe_dir;
+            while let Some(parent) = current.parent() {
+                // targetディレクトリが見つかった場合、その親がプロジェクトルート
+                if current.file_name().and_then(|n| n.to_str()) == Some("target") {
+                    let project_root = parent.to_string_lossy().to_string();
+                    eprintln!("✅ [get_project_root] targetディレクトリから推測: {}", project_root);
+                    return Ok(project_root);
+                }
+                current = parent;
+            }
+        }
+    }
+    
+    // 現在の作業ディレクトリを使用（開発環境では通常プロジェクトルート）
     match std::env::current_dir() {
-        Ok(path) => Ok(path.to_string_lossy().to_string()),
-        Err(e) => Err(format!("プロジェクトルートの取得に失敗しました: {}", e)),
+        Ok(path) => {
+            let project_root = path.to_string_lossy().to_string();
+            eprintln!("✅ [get_project_root] 現在の作業ディレクトリを使用: {}", project_root);
+            Ok(project_root)
+        },
+        Err(e) => {
+            eprintln!("❌ [get_project_root] プロジェクトルートの取得に失敗: {}", e);
+            Err(format!("プロジェクトルートの取得に失敗しました: {}", e))
+        },
     }
 }
 
@@ -320,5 +348,45 @@ pub async fn get_table_schema(table_name: String) -> Result<HashMap<String, Stri
     }
     
     Ok(schema)
+}
+
+/// LFM2サーバーを起動する
+#[tauri::command]
+pub async fn start_lfm2_server() -> Result<HashMap<String, String>, String> {
+    let script_path = if cfg!(target_os = "macos") {
+        // プロジェクトルートから相対パスで取得
+        match std::env::current_dir() {
+            Ok(dir) => dir.join("scripts").join("start-lfm2-server.command"),
+            Err(e) => return Err(format!("現在のディレクトリの取得に失敗: {}", e)),
+        }
+    } else {
+        return Err("LFM2サーバーの起動はmacOSのみサポートされています".to_string());
+    };
+
+    if !script_path.exists() {
+        return Err(format!("LFM2サーバー起動スクリプトが見つかりません: {}", script_path.display()));
+    }
+
+    eprintln!("🚀 LFM2サーバーを起動します: {}", script_path.display());
+
+    // macOSでは、.commandファイルをopenコマンドで実行すると新しいターミナルウィンドウで開かれる
+    let output = if cfg!(target_os = "macos") {
+        Command::new("open")
+            .arg(&script_path)
+            .output()
+            .map_err(|e| format!("LFM2サーバーの起動に失敗しました: {}", e))?
+    } else {
+        return Err("LFM2サーバーの起動はmacOSのみサポートされています".to_string());
+    };
+
+    if output.status.success() {
+        let mut result = HashMap::new();
+        result.insert("success".to_string(), "true".to_string());
+        result.insert("message".to_string(), "LFM2サーバーを起動しました。新しいターミナルウィンドウでサーバーが実行されます。".to_string());
+        Ok(result)
+    } else {
+        let error_msg = String::from_utf8_lossy(&output.stderr);
+        Err(format!("LFM2サーバーの起動に失敗しました: {}", error_msg))
+    }
 }
 

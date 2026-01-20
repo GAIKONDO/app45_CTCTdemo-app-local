@@ -372,7 +372,10 @@ export async function syncTopicToChroma(
       organizationId,
       title,
       content,
-      metadata as any
+      metadata as any,
+      undefined,
+      undefined,
+      undefined
     );
     console.log(`✅ ChromaDBのトピックを同期しました: ${topicId}`);
   } catch (error) {

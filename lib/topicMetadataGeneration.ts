@@ -72,7 +72,14 @@ async function callGPTAPI(
       
       // エラーメッセージを改善
       if (error.message?.includes('fetch') || error.message?.includes('接続')) {
-        throw new Error(`LlamaCpp Serverに接続できませんでした。\n\n【確認事項】\n1. llama-serverが起動しているか確認:\n   cd /Users/gaikondo/Desktop/test-app/app50_LFM2\n   ./ai/bin/run_lfm2_server.sh ./ai/models/LFM2-8B-A1B-Q4_K_M.gguf\n\n2. サーバーが http://localhost:8080 で起動しているか確認\n3. 環境変数 NEXT_PUBLIC_LLAMA_CPP_API_URL が正しく設定されているか確認\n\n【現在の設定】\n- 使用モデル: ${model}`);
+        let apiUrls = 'http://localhost:8080';
+        try {
+          const { getLfmApiUrls } = await import('./localModel/lfmUrl');
+          apiUrls = getLfmApiUrls().join(', ');
+        } catch {
+          // ignore
+        }
+        throw new Error(`LlamaCpp Serverに接続できませんでした。\n\n【確認事項】\n1. llama-serverが起動しているか確認:\n   cd /Users/gaikondo/Desktop/test-app/app50_LFM2\n   ./ai/bin/run_lfm2_server.sh ./ai/models/LFM2-8B-A1B-Q4_K_M.gguf\n\n2. サーバーが ${apiUrls} で起動しているか確認\n3. 環境変数 NEXT_PUBLIC_LLAMA_CPP_API_URL / NEXT_PUBLIC_LLAMA_CPP_API_URLS が正しく設定されているか確認\n\n【現在の設定】\n- 使用モデル: ${model}`);
       }
       
       throw new Error(`LlamaCpp Server API呼び出しエラー: ${error.message || String(error)}`);
@@ -645,18 +652,18 @@ export async function generateTopicMetadata(
   try {
     console.log('🤖 トピックメタデータのAI生成を開始:', { title, contentLength: content.length, model });
 
-    // 並列で生成（パフォーマンス向上）
-    const [semanticCategory, importance, keywords, summary] = await Promise.all([
-      generateSemanticCategory(title, content, model),
-      generateImportance(title, content, model),
-      generateKeywords(title, content, 5, model),
-      generateSummary(title, content, 100, model),
-    ]);
+    const { semanticCategory, importance, keywords, summary } = await generateSummaryKeywordSemanticMetadata(
+      title,
+      content,
+      model,
+      { maxSummaryLength: 100, maxKeywords: 5 }
+    );
 
+    const keywordList = keywords ?? [];
     const metadata = {
       semanticCategory,
       importance,
-      keywords: keywords.length > 0 ? keywords : undefined,
+      keywords: keywordList.length > 0 ? keywordList : undefined,
       summary: summary || undefined,
     };
 
@@ -665,6 +672,137 @@ export async function generateTopicMetadata(
   } catch (error) {
     console.error('❌ トピックメタデータ生成エラー:', error);
     // エラー時は空のメタデータを返す
+    return {};
+  }
+}
+
+type SummaryKeywordSemanticOptions = {
+  maxSummaryLength?: number;
+  maxKeywords?: number;
+};
+
+export async function generateSummaryKeywordSemanticMetadata(
+  title: string,
+  content: string,
+  model: string = 'gpt-4o-mini',
+  options?: SummaryKeywordSemanticOptions
+): Promise<Partial<Pick<TopicMetadata, 'semanticCategory' | 'importance' | 'keywords' | 'summary'>>> {
+  const maxSummaryLength = Math.max(50, options?.maxSummaryLength ?? 200);
+  const maxKeywords = Math.max(3, options?.maxKeywords ?? 8);
+  const isLocalModel = model.startsWith('qwen') ||
+                       model.startsWith('llama') ||
+                       model.startsWith('mistral') ||
+                       model.includes(':latest') ||
+                       model.includes(':instruct') ||
+                       model.includes('lfm2') ||
+                       model.includes('LFM2') ||
+                       model.endsWith('.gguf');
+  const buildSystemPrompt = (strict: boolean) => `あなたはテキストのメタデータを生成する専門家です。
+以下のテキストから、要約・キーワード・セマンティック情報を抽出してください。
+
+必ずJSONのみで返してください。説明文やマークダウンは不要です。
+${strict ? 'JSONの前後に一切の文字を含めないでください。' : ''}
+出力形式:
+{
+  "summary": "要約（${maxSummaryLength}文字以内）",
+  "keywords": ["キーワード1", "キーワード2", "..."] (最大${maxKeywords}件),
+  "semanticCategory": "セマンティックカテゴリ（短い名詞句）",
+  "importance": "high | medium | low"
+}`;
+  const userPrompt = `以下の内容から生成してください。
+タイトル: ${title}
+内容: ${content}`;
+
+  try {
+    const runRequest = async (strict: boolean) => {
+      return callGPTAPI([
+        { role: 'system', content: buildSystemPrompt(strict) },
+        { role: 'user', content: userPrompt },
+      ], model);
+    };
+
+    let result = await runRequest(isLocalModel);
+    if (!result.trim()) {
+      console.warn('⚠️ メタデータの応答が空でした。再試行します');
+      result = await runRequest(true);
+    }
+
+    let jsonMatch = result.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      console.warn('⚠️ メタデータJSONが見つかりませんでした。厳格モードで再試行します');
+      const retryResult = await runRequest(true);
+      jsonMatch = retryResult.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        result = retryResult;
+      }
+    }
+    const parsed = (() => {
+      if (!jsonMatch) {
+        console.warn('⚠️ メタデータJSONが見つかりませんでした:', result.substring(0, 200));
+        return {};
+      }
+      try {
+        return JSON.parse(jsonMatch[0]) as {
+          summary?: string;
+          keywords?: string[] | string;
+          semanticCategory?: string;
+          importance?: string;
+        };
+      } catch (error) {
+        console.warn('⚠️ メタデータJSONの解析に失敗しました:', error);
+        return {};
+      }
+    })();
+
+    const summary = parsed.summary?.trim();
+    const normalizedSummary = summary
+      ? summary.length > maxSummaryLength
+        ? summary.substring(0, maxSummaryLength - 3) + '...'
+        : summary
+      : undefined;
+    const keywords = Array.isArray(parsed.keywords)
+      ? parsed.keywords
+      : typeof parsed.keywords === 'string'
+        ? parsed.keywords.split(',').map(k => k.trim())
+        : [];
+    const normalizedKeywords = keywords.filter(k => k.length > 0).slice(0, maxKeywords);
+    const importance = parsed.importance?.toLowerCase();
+    const normalizedImportance = importance === 'high' || importance === 'medium' || importance === 'low'
+      ? importance
+      : undefined;
+    const normalizedSemanticCategory = parsed.semanticCategory?.trim() || undefined;
+
+    const missingSummary = !normalizedSummary;
+    const missingKeywords = normalizedKeywords.length === 0;
+    const missingSemantic = !normalizedSemanticCategory;
+    const missingImportance = !normalizedImportance;
+    const needsFallback = missingSummary && missingKeywords && missingSemantic && missingImportance;
+
+    if (!needsFallback && !missingSummary && !missingKeywords && !missingSemantic && !missingImportance) {
+      return {
+        summary: normalizedSummary,
+        keywords: normalizedKeywords.length > 0 ? normalizedKeywords : undefined,
+        semanticCategory: normalizedSemanticCategory,
+        importance: normalizedImportance,
+      };
+    }
+
+    console.warn('⚠️ 一括メタデータ生成が不足のためフォールバックを実行します');
+    const [fallbackSummary, fallbackKeywords, fallbackSemantic, fallbackImportance] = await Promise.all([
+      missingSummary ? generateSummary(title, content, maxSummaryLength, model) : Promise.resolve(undefined),
+      missingKeywords ? generateKeywords(title, content, maxKeywords, model) : Promise.resolve([]),
+      missingSemantic ? generateSemanticCategory(title, content, model) : Promise.resolve(undefined),
+      missingImportance ? generateImportance(title, content, model) : Promise.resolve(undefined),
+    ]);
+
+    return {
+      summary: normalizedSummary || fallbackSummary || undefined,
+      keywords: normalizedKeywords.length > 0 ? normalizedKeywords : (fallbackKeywords.length > 0 ? fallbackKeywords : undefined),
+      semanticCategory: normalizedSemanticCategory || fallbackSemantic || undefined,
+      importance: normalizedImportance || fallbackImportance || undefined,
+    };
+  } catch (error) {
+    console.error('❌ メタデータ生成エラー:', error);
     return {};
   }
 }
@@ -682,7 +820,10 @@ export async function extractEntities(
                        model.startsWith('llama') || 
                        model.startsWith('mistral') ||
                        model.includes(':latest') ||
-                       model.includes(':instruct');
+                       model.includes(':instruct') ||
+                       model.includes('lfm2') ||
+                       model.includes('LFM2') ||
+                       model.endsWith('.gguf');
   const isGPT5 = model.startsWith('gpt-5');
 
   const systemPrompt = (isLocalModel || isGPT5)
@@ -880,6 +1021,7 @@ JSON以外の文字は一切含めないでください。`
         aliases: e.aliases || [],
         metadata: e.metadata || {},
       } as Omit<Entity, 'id' | 'createdAt' | 'updatedAt'>))
+      .slice(0, 10)
       .map((e, index) => ({
         ...e,
         id: `entity_${Date.now()}_${index}_${Math.random().toString(36).substr(2, 9)}`,
@@ -912,7 +1054,10 @@ export async function extractRelations(
                        model.startsWith('llama') || 
                        model.startsWith('mistral') ||
                        model.includes(':latest') ||
-                       model.includes(':instruct');
+                       model.includes(':instruct') ||
+                       model.includes('lfm2') ||
+                       model.includes('LFM2') ||
+                       model.endsWith('.gguf');
   const isGPT5 = model.startsWith('gpt-5');
 
   const systemPrompt = (isLocalModel || isGPT5)
@@ -1161,8 +1306,19 @@ ${entityList}
       return [];
     }
 
-    // エンティティ名からIDをマッピング
-    const entityMap = new Map(entities.map(e => [e.name, e.id]));
+    const normalizeEntityName = (value: string) => value
+      .trim()
+      .toLowerCase()
+      .replace(/^[\s`"'’“”\(\)\[\]{}<>「」『』【】・:：,，。]+/g, '')
+      .replace(/[\s`"'’“”\(\)\[\]{}<>「」『』【】・:：,，。]+$/g, '');
+    // エンティティ名/別名からIDをマッピング（大小文字・空白差異を吸収）
+    const entityMap = new Map<string, string>();
+    entities.forEach(entity => {
+      entityMap.set(normalizeEntityName(entity.name), entity.id);
+      (entity.aliases || []).forEach(alias => {
+        entityMap.set(normalizeEntityName(alias), entity.id);
+      });
+    });
     console.log(`📊 エンティティマップ: ${entityMap.size}件`, Array.from(entityMap.keys()));
 
     // Relation型に変換（IDとタイムスタンプは後で付与）
@@ -1176,8 +1332,8 @@ ${entityList}
         return true;
       })
       .map((r: any) => {
-        const sourceId = entityMap.get(r.sourceEntityName);
-        const targetId = entityMap.get(r.targetEntityName);
+        const sourceId = entityMap.get(normalizeEntityName(r.sourceEntityName));
+        const targetId = entityMap.get(normalizeEntityName(r.targetEntityName));
 
         if (!sourceId || !targetId) {
           console.warn('⚠️ エンティティIDが見つかりません:', {
@@ -1200,7 +1356,7 @@ ${entityList}
     
     console.log(`✅ リレーションマッピング完了: ${mappedRelations.length}件（元のリレーション: ${relations.length}件）`);
     
-    return mappedRelations.map((r, index) => ({
+    return mappedRelations.slice(0, 10).map((r, index) => ({
       ...r,
       id: `relation_${Date.now()}_${index}_${Math.random().toString(36).substr(2, 9)}`,
       topicId: '', // topicIdは呼び出し側で設定

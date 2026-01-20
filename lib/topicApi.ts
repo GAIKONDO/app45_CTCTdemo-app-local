@@ -27,6 +27,7 @@ export interface TopicSearchInfo {
   topicId: string;
   meetingNoteId?: string;
   regulationId?: string;
+  incidentLogId?: string;
   title: string;
   content: string;
   summary?: string;
@@ -46,10 +47,11 @@ export interface TopicSearchInfo {
 export async function getTopicById(
   topicId: string,
   meetingNoteId?: string,
-  regulationId?: string
+  regulationId?: string,
+  incidentLogId?: string
 ): Promise<TopicSearchInfo | null> {
   try {
-    const parentId = meetingNoteId || regulationId;
+    const parentId = meetingNoteId || regulationId || incidentLogId;
     
     // まず、topicsテーブルから直接取得を試みる（優先）
     // idが {meetingNoteId}-topic-{topicId} 形式の場合
@@ -72,6 +74,7 @@ export async function getTopicById(
             topicId: topicData.topicId || topicId,
             meetingNoteId: topicData.meetingNoteId || meetingNoteId,
             regulationId: topicData.regulationId || regulationId,
+            incidentLogId: topicData.incidentLogId || incidentLogId,
             title: topicData.title || '',
             content: topicData.content || '',
             summary: topicData.description || topicData.contentSummary || topicData.summary,
@@ -98,6 +101,8 @@ export async function getTopicById(
         } else if (regulationId) {
           // regulationIdの場合は、meetingNoteIdがregulationIdとして保存されている可能性がある
           conditions.meetingNoteId = regulationId;
+        } else if (incidentLogId) {
+          conditions.incidentLogId = incidentLogId;
         }
         
         const topicResults = await callTauriCommand('query_get', {
@@ -113,6 +118,7 @@ export async function getTopicById(
             topicId: topicData.topicId || topicId,
             meetingNoteId: topicData.meetingNoteId || meetingNoteId,
             regulationId: topicData.regulationId || regulationId,
+            incidentLogId: topicData.incidentLogId || incidentLogId,
             title: topicData.title || '',
             content: topicData.content || '',
             summary: topicData.description || topicData.contentSummary || topicData.summary,
@@ -134,7 +140,7 @@ export async function getTopicById(
     
     // topicsテーブルにない場合、議事録または制度のJSONからパースして取得（フォールバック）
     if (!parentId) {
-      console.warn(`[getTopicById] meetingNoteIdまたはregulationIdが必要です: topicId=${topicId}`);
+      console.warn(`[getTopicById] meetingNoteIdまたはregulationIdまたはincidentLogIdが必要です: topicId=${topicId}`);
       return null;
     }
     
@@ -217,7 +223,7 @@ export async function getTopicById(
  * 複数のトピックIDでトピック情報を一括取得（N+1問題の解決）
  */
 export async function getTopicsByIds(
-  topicIdsWithParentIds: Array<{ topicId: string; meetingNoteId?: string; regulationId?: string }>,
+  topicIdsWithParentIds: Array<{ topicId: string; meetingNoteId?: string; regulationId?: string; incidentLogId?: string }>,
   concurrencyLimit: number = 5
 ): Promise<TopicSearchInfo[]> {
   if (topicIdsWithParentIds.length === 0) {
@@ -229,12 +235,12 @@ export async function getTopicsByIds(
 
   try {
     const results = await Promise.allSettled(
-      topicIdsWithParentIds.map(({ topicId, meetingNoteId, regulationId }) =>
+      topicIdsWithParentIds.map(({ topicId, meetingNoteId, regulationId, incidentLogId }) =>
         limit(async () => {
           try {
-            return await getTopicById(topicId, meetingNoteId, regulationId);
+            return await getTopicById(topicId, meetingNoteId, regulationId, incidentLogId);
           } catch (error: any) {
-            console.error(`[getTopicsByIds] トピック取得エラー (${topicId}, meetingNoteId=${meetingNoteId}, regulationId=${regulationId}):`, error);
+            console.error(`[getTopicsByIds] トピック取得エラー (${topicId}, meetingNoteId=${meetingNoteId}, regulationId=${regulationId}, incidentLogId=${incidentLogId}):`, error);
             return null;
           }
         })

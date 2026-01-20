@@ -2,6 +2,7 @@ use crate::database::{sign_in as db_sign_in, sign_up as db_sign_up, sign_out as 
                       get_current_user as db_get_current_user, get_doc, set_doc, update_doc, delete_doc, add_doc, get_collection,
                       export_to_file, import_from_file, export_organizations_and_members_to_file,
                       delete_meeting_note_with_relations as db_delete_meeting_note_with_relations,
+                      delete_incident_log_with_relations as db_delete_incident_log_with_relations,
                       update_meeting_note_item_content as db_update_meeting_note_item_content};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -243,6 +244,36 @@ pub async fn delete_meeting_note_with_relations(note_id: String) -> Result<HashM
             let error_string = format!("{:?}", e);
             eprintln!("❌ [delete_meeting_note_with_relations] エラー: note_id={}, error={}", note_id, error_msg);
             eprintln!("❌ [delete_meeting_note_with_relations] エラー詳細: {}", error_string);
+            
+            // エラーメッセージを詳細に返す
+            let detailed_error = if error_string.contains("database is locked") || error_string.contains("locked") {
+                format!("データベースロック: {}", error_msg)
+            } else {
+                error_msg
+            };
+            
+            Err(detailed_error)
+        }
+    }
+}
+
+#[tauri::command]
+pub async fn delete_incident_log_with_relations(log_id: String) -> Result<HashMap<String, Value>, String> {
+    eprintln!("🗑️ [delete_incident_log_with_relations] コマンド呼び出し: log_id={}", log_id);
+    
+    match db_delete_incident_log_with_relations(&log_id) {
+        Ok(_) => {
+            eprintln!("✅ [delete_incident_log_with_relations] 成功: log_id={}", log_id);
+            let mut result = HashMap::new();
+            result.insert("success".to_string(), Value::Bool(true));
+            result.insert("logId".to_string(), Value::String(log_id));
+            Ok(result)
+        }
+        Err(e) => {
+            let error_msg = format!("障害ログの一括削除エラー: {}", e);
+            let error_string = format!("{:?}", e);
+            eprintln!("❌ [delete_incident_log_with_relations] エラー: log_id={}, error={}", log_id, error_msg);
+            eprintln!("❌ [delete_incident_log_with_relations] エラー詳細: {}", error_string);
             
             // エラーメッセージを詳細に返す
             let detailed_error = if error_string.contains("database is locked") || error_string.contains("locked") {

@@ -1,34 +1,24 @@
 'use client';
 
-export type OrganizationTab = 'introduction' | 'focusAreas' | 'startups' | 'focusInitiatives' | 'meetingNotes' | 'regulations' | 'graphviz';
+export type OrganizationTab = 'introduction' | 'focusAreas' | 'startups' | 'focusInitiatives' | 'meetingNotes' | 'statistics' | 'incidentLogs' | 'regulations' | 'graphviz' | 'knowledgeGraph' | 'ragSearch' | 'aiAssistant';
 
 interface OrganizationTabBarProps {
   activeTab: OrganizationTab;
   onTabChange: (tab: OrganizationTab) => void;
-  focusInitiativesCount?: number;
-  meetingNotesCount?: number;
-  regulationsCount?: number;
-  startupsCount?: number;
-  graphvizCount?: number;
+  incidentLogsCount?: number;
 }
 
 export function OrganizationTabBar({ 
   activeTab, 
   onTabChange, 
-  focusInitiativesCount = 0,
-  meetingNotesCount = 0,
-  regulationsCount = 0,
-  startupsCount = 0,
-  graphvizCount = 0
+  incidentLogsCount = 0
 }: OrganizationTabBarProps) {
   const tabs = [
-    { id: 'introduction' as const, label: '組織紹介' },
-    { id: 'focusAreas' as const, label: '注力領域' },
-    { id: 'startups' as const, label: `スタートアップ (${startupsCount})` },
-    { id: 'focusInitiatives' as const, label: `注力施策 (${focusInitiativesCount})` },
-    { id: 'meetingNotes' as const, label: `議事録 (${meetingNotesCount})` },
-    { id: 'regulations' as const, label: `制度 (${regulationsCount})` },
-    { id: 'graphviz' as const, label: `Graphviz (${graphvizCount})` },
+    { id: 'statistics' as const, label: '統計情報' },
+    { id: 'incidentLogs' as const, label: `障害ログ (${incidentLogsCount})` },
+    { id: 'knowledgeGraph' as const, label: 'ナレッジグラフ' },
+    { id: 'ragSearch' as const, label: 'RAG検索' },
+    { id: 'aiAssistant' as const, label: 'AIアシスタント' },
   ];
 
   return (

@@ -128,6 +128,22 @@ export function generateUniqueMeetingNoteId(): string {
 }
 
 /**
+ * 障害ログのIDを生成（内部関数）
+ */
+function generateIncidentLogId(): string {
+  const timestamp = Date.now().toString(36);
+  const randomPart = Math.random().toString(36).substring(2, 11);
+  return `incident_${timestamp}_${randomPart}`;
+}
+
+/**
+ * 障害ログのユニークIDを生成（エクスポート）
+ */
+export function generateUniqueIncidentLogId(): string {
+  return generateIncidentLogId();
+}
+
+/**
  * 制度のIDを生成（内部関数）
  */
 function generateRegulationId(): string {

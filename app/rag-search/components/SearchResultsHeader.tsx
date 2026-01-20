@@ -12,6 +12,7 @@ interface SearchResultsHeaderProps {
     entities: KnowledgeGraphSearchResult[];
     relations: KnowledgeGraphSearchResult[];
     topics: KnowledgeGraphSearchResult[];
+    summaries: KnowledgeGraphSearchResult[];
   };
   viewMode: 'list' | 'graph';
   onViewModeChange: (mode: 'list' | 'graph') => void;
@@ -79,6 +80,20 @@ export default function SearchResultsHeader({
             safeScore.toFixed(3),
             safeSimilarity.toFixed(3),
           ];
+        } else if (result.type === 'incidentSummary' && result.incidentSummary) {
+          return [
+            result.incidentSummary.sectionType === 'incident_summary'
+              ? '障害サマリ'
+              : result.incidentSummary.sectionType === 'response_summary'
+                ? '対応サマリ'
+                : result.incidentSummary.sectionType === 'recovery_procedure'
+                  ? '復旧手順'
+                  : '障害サマリ',
+            result.incidentSummary.id,
+            (result.incidentSummary.summaryText || result.incidentSummary.summary || '').slice(0, 80),
+            safeScore.toFixed(3),
+            safeSimilarity.toFixed(3),
+          ];
         } else {
           return [
             'トピック',
@@ -116,9 +131,12 @@ export default function SearchResultsHeader({
         検索結果 ({totalCount}件)
       </h2>
       <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-        <div style={{ display: 'flex', gap: '8px', fontSize: '14px', color: '#6B7280' }}>
+        <div style={{ display: 'flex', gap: '8px', fontSize: '14px', color: '#6B7280', flexWrap: 'wrap' }}>
           <span>エンティティ: {groupedResults.entities.length}</span>
           <span>リレーション: {groupedResults.relations.length}</span>
+          <span>障害サマリ: {groupedResults.summaries.filter(r => r.type === 'incidentSummary' && (r.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'incident-summary').length}</span>
+          <span>対応サマリ: {groupedResults.summaries.filter(r => r.type === 'incidentSummary' && (r.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'response-summary').length}</span>
+          <span>復旧手順: {groupedResults.summaries.filter(r => r.type === 'incidentSummary' && (r.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'recovery-procedure').length}</span>
           <span>トピック: {groupedResults.topics.length}</span>
         </div>
         

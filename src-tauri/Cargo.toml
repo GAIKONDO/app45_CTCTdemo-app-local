@@ -1,12 +1,12 @@
 [package]
-name = "demo-app-local"
+name = "ctcdemo-app-local"
 version = "2.1.3"
-description = "Demo App Local - Local demo desktop application"
+description = "CTCDEMO-APP-LOCAL - Local demo desktop application"
 authors = ["you"]
 license = ""
 repository = ""
 edition = "2021"
-default-run = "demo-app-local"
+default-run = "ctcdemo-app-local"
 
 [build-dependencies]
 tauri-build = { version = "2.0", features = [] }

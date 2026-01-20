@@ -637,6 +637,12 @@ APIキーは https://platform.openai.com/api-keys で取得できます。`);
       },
       body: JSON.stringify(requestBody),
       signal: controller.signal,
+    }).catch((fetchError: any) => {
+      // ネットワークエラーの場合
+      if (fetchError.message?.includes('Failed to fetch') || fetchError.message?.includes('Load failed') || fetchError.message?.includes('offline')) {
+        throw new Error('インターネット接続を確認してください。ネットワークエラーが発生しました。');
+      }
+      throw fetchError;
     });
     
     clearTimeout(timeoutId);
@@ -760,6 +766,12 @@ APIキーは https://aistudio.google.com/app/apikey で取得できます。`);
       },
       body: JSON.stringify(requestBody),
       signal: controller.signal,
+    }).catch((fetchError: any) => {
+      // ネットワークエラーの場合
+      if (fetchError.message?.includes('Failed to fetch') || fetchError.message?.includes('Load failed') || fetchError.message?.includes('offline')) {
+        throw new Error('インターネット接続を確認してください。ネットワークエラーが発生しました。');
+      }
+      throw fetchError;
     });
     
     clearTimeout(timeoutId);
@@ -854,6 +866,12 @@ APIキーは https://console.anthropic.com/ で取得できます。`);
       },
       body: JSON.stringify(requestBody),
       signal: controller.signal,
+    }).catch((fetchError: any) => {
+      // ネットワークエラーの場合
+      if (fetchError.message?.includes('Failed to fetch') || fetchError.message?.includes('Load failed') || fetchError.message?.includes('offline')) {
+        throw new Error('インターネット接続を確認してください。ネットワークエラーが発生しました。');
+      }
+      throw fetchError;
     });
     
     clearTimeout(timeoutId);

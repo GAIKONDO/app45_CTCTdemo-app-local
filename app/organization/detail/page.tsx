@@ -10,6 +10,11 @@ import IntroductionTab from './components/tabs/IntroductionTab';
 import FocusAreasTab from './components/tabs/FocusAreasTab';
 import FocusInitiativesTab from './components/tabs/FocusInitiativesTab';
 import MeetingNotesTab from './components/tabs/MeetingNotesTab';
+import IncidentLogsTab from './components/tabs/IncidentLogsTab';
+import { IncidentLogsDashboardTab } from '@/app/components/dashboard/IncidentLogsDashboardTab';
+import { OrganizationKnowledgeGraphTab } from './components/tabs/OrganizationKnowledgeGraphTab';
+import { OrganizationRAGSearchTab } from './components/tabs/OrganizationRAGSearchTab';
+import { OrganizationAIAssistantTab } from './components/tabs/OrganizationAIAssistantTab';
 import RegulationsTab from './components/tabs/RegulationsTab';
 import StartupsTab from './components/tabs/StartupsTab';
 import GraphvizTab from './components/tabs/GraphvizTab';
@@ -17,6 +22,8 @@ import AddInitiativeModal from './components/modals/AddInitiativeModal';
 import DeleteInitiativeModal from './components/modals/DeleteInitiativeModal';
 import AddMeetingNoteModal from './components/modals/AddMeetingNoteModal';
 import DeleteMeetingNoteModal from './components/modals/DeleteMeetingNoteModal';
+import AddIncidentLogModal from './components/modals/AddIncidentLogModal';
+import DeleteIncidentLogModal from './components/modals/DeleteIncidentLogModal';
 import AddRegulationModal from './components/modals/AddRegulationModal';
 import DeleteRegulationModal from './components/modals/DeleteRegulationModal';
 import AddStartupModal from './components/modals/AddStartupModal';
@@ -25,6 +32,7 @@ import { OrganizationTabBar, type OrganizationTab } from './components/Organizat
 import { useOrganizationData } from './hooks/useOrganizationData';
 import { useInitiativeHandlers } from './hooks/useInitiativeHandlers';
 import { useMeetingNoteHandlers } from './hooks/useMeetingNoteHandlers';
+import { useIncidentLogHandlers } from './hooks/useIncidentLogHandlers';
 import { useRegulationHandlers } from './hooks/useRegulationHandlers';
 import { useStartupHandlers } from './hooks/useStartupHandlers';
 import { getAllGraphvizYamlFiles } from '@/lib/graphvizApi';
@@ -59,6 +67,9 @@ function OrganizationDetailPageContent() {
     meetingNotes,
     setMeetingNotes,
     meetingNotesByOrg,
+    incidentLogs,
+    setIncidentLogs,
+    incidentLogsByOrg,
     regulations,
     setRegulations,
     regulationsByOrg,
@@ -80,6 +91,7 @@ function OrganizationDetailPageContent() {
   const startupsTabRef = useRef<HTMLDivElement>(null);
   const focusInitiativesTabRef = useRef<HTMLDivElement>(null);
   const meetingNotesTabRef = useRef<HTMLDivElement>(null);
+  const incidentLogsTabRef = useRef<HTMLDivElement>(null);
   const regulationsTabRef = useRef<HTMLDivElement>(null);
   const graphvizTabRef = useRef<HTMLDivElement>(null);
   
@@ -97,6 +109,14 @@ function OrganizationDetailPageContent() {
     organization,
     meetingNotes,
     setMeetingNotes,
+  });
+  
+  // 障害ログ関連のハンドラー
+  const incidentLogHandlers = useIncidentLogHandlers({
+    organizationId,
+    organization,
+    incidentLogs,
+    setIncidentLogs,
   });
   
   // 制度関連のハンドラー
@@ -118,7 +138,7 @@ function OrganizationDetailPageContent() {
 
   // タブパラメータが変更されたときにactiveTabを更新
   useEffect(() => {
-    if (tabParam && ['introduction', 'focusAreas', 'startups', 'focusInitiatives', 'meetingNotes', 'regulations', 'graphviz'].includes(tabParam)) {
+    if (tabParam && ['introduction', 'statistics', 'incidentLogs', 'knowledgeGraph', 'ragSearch', 'aiAssistant'].includes(tabParam)) {
       setActiveTab(tabParam);
     } else if (!tabParam) {
       setActiveTab('introduction');
@@ -152,33 +172,9 @@ function OrganizationDetailPageContent() {
         tabRef = introductionTabRef;
         tabName = '組織紹介';
         break;
-      case 'focusAreas':
-        tabRef = focusAreasTabRef;
-        tabName = '注力領域';
-        break;
-      case 'startups':
-        tabRef = startupsTabRef;
-        tabName = 'スタートアップ';
-        break;
-      case 'focusInitiatives':
-        tabRef = focusInitiativesTabRef;
-        tabName = '注力施策';
-        break;
-      case 'meetingNotes':
-        tabRef = meetingNotesTabRef;
-        tabName = '議事録';
-        break;
-      case 'regulations':
-        tabRef = regulationsTabRef;
-        tabName = '制度';
-        break;
-      case 'startups':
-        tabRef = startupsTabRef;
-        tabName = 'スタートアップ';
-        break;
-      case 'graphviz':
-        tabRef = graphvizTabRef;
-        tabName = 'Graphviz';
+      case 'incidentLogs':
+        tabRef = incidentLogsTabRef;
+        tabName = '障害ログ';
         break;
     }
 
@@ -305,11 +301,7 @@ function OrganizationDetailPageContent() {
         <OrganizationTabBar
           activeTab={activeTab}
           onTabChange={handleTabChange}
-          focusInitiativesCount={focusInitiatives.length}
-          meetingNotesCount={meetingNotes.length}
-          regulationsCount={regulations.length}
-          startupsCount={startups.length}
-          graphvizCount={graphvizCount}
+          incidentLogsCount={incidentLogs.length}
         />
 
         {/* タブコンテンツ */}
@@ -321,55 +313,30 @@ function OrganizationDetailPageContent() {
           />
         )}
 
-        {activeTab === 'focusAreas' && (
-          <FocusAreasTab
-            organizationContent={organizationContent}
-            tabRef={focusAreasTabRef}
-            onDownloadImage={handleDownloadTabImage}
-          />
+        {activeTab === 'statistics' && (
+          <div style={{ marginTop: '16px' }}>
+            <IncidentLogsDashboardTab />
+          </div>
         )}
 
-        {activeTab === 'startups' && (
-          <StartupsTab
-            organizationId={organizationId}
-            startups={startups}
-            startupsByOrg={startupsByOrg}
-            expandedOrgIds={expandedOrgIds}
-            setExpandedOrgIds={setExpandedOrgIds}
-            editingStartupId={startupHandlers.editingStartupId}
-            editingStartupTitle={startupHandlers.editingStartupTitle}
-            setEditingStartupTitle={startupHandlers.setEditingStartupTitle}
-            savingStartup={startupHandlers.savingStartup}
-            tabRef={startupsTabRef}
-            onDownloadImage={handleDownloadTabImage}
-            onOpenAddModal={startupHandlers.handleOpenAddStartupModal}
-            onStartEdit={startupHandlers.handleStartEditStartup}
-            onCancelEdit={startupHandlers.handleCancelEditStartup}
-            onSaveEdit={startupHandlers.handleSaveEditStartup}
-            onDelete={startupHandlers.handleDeleteStartup}
-          />
+        {activeTab === 'knowledgeGraph' && (
+          <div style={{ marginTop: '16px' }}>
+            <OrganizationKnowledgeGraphTab organizationId={organizationId} />
+          </div>
         )}
 
-        {activeTab === 'focusInitiatives' && (
-          <FocusInitiativesTab
-            organizationId={organizationId}
-            focusInitiatives={focusInitiatives}
-            initiativesByOrg={initiativesByOrg}
-            expandedOrgIds={expandedOrgIds}
-            setExpandedOrgIds={setExpandedOrgIds}
-            editingInitiativeId={initiativeHandlers.editingInitiativeId}
-            editingTitle={initiativeHandlers.editingTitle}
-            setEditingTitle={initiativeHandlers.setEditingTitle}
-            savingInitiative={initiativeHandlers.savingInitiative}
-            tabRef={focusInitiativesTabRef}
-            onDownloadImage={handleDownloadTabImage}
-            onOpenAddModal={initiativeHandlers.handleOpenAddInitiativeModal}
-            onStartEdit={initiativeHandlers.handleStartEdit}
-            onCancelEdit={initiativeHandlers.handleCancelEdit}
-            onSaveEdit={initiativeHandlers.handleSaveEdit}
-            onDelete={initiativeHandlers.handleDeleteInitiative}
-          />
+        {activeTab === 'ragSearch' && (
+          <div style={{ marginTop: '16px' }}>
+            <OrganizationRAGSearchTab organizationId={organizationId} />
+          </div>
         )}
+
+        {activeTab === 'aiAssistant' && (
+          <div style={{ marginTop: '16px' }}>
+            <OrganizationAIAssistantTab />
+          </div>
+        )}
+
 
         {/* 注力施策追加モーダル */}
         <AddInitiativeModal
@@ -398,56 +365,44 @@ function OrganizationDetailPageContent() {
           onConfirm={initiativeHandlers.confirmDeleteInitiative}
         />
 
-        {activeTab === 'meetingNotes' && (
-          <MeetingNotesTab
+
+        {activeTab === 'incidentLogs' && (
+          <IncidentLogsTab
             organizationId={organizationId}
-            meetingNotes={meetingNotes}
-            meetingNotesByOrg={meetingNotesByOrg}
+            incidentLogs={incidentLogs}
+            incidentLogsByOrg={incidentLogsByOrg}
             expandedOrgIds={expandedOrgIds}
             setExpandedOrgIds={setExpandedOrgIds}
-            editingMeetingNoteId={meetingNoteHandlers.editingMeetingNoteId}
-            editingMeetingNoteTitle={meetingNoteHandlers.editingMeetingNoteTitle}
-            setEditingMeetingNoteTitle={meetingNoteHandlers.setEditingMeetingNoteTitle}
-            savingMeetingNote={meetingNoteHandlers.savingMeetingNote}
-            tabRef={meetingNotesTabRef}
+            editingIncidentLogId={incidentLogHandlers.editingIncidentLogId}
+            editingIncidentLogTitle={incidentLogHandlers.editingIncidentLogTitle}
+            setEditingIncidentLogTitle={incidentLogHandlers.setEditingIncidentLogTitle}
+            editingIncidentLogStatus={incidentLogHandlers.editingIncidentLogStatus}
+            setEditingIncidentLogStatus={incidentLogHandlers.setEditingIncidentLogStatus}
+            editingIncidentLogResponsibleGroup={incidentLogHandlers.editingIncidentLogResponsibleGroup}
+            setEditingIncidentLogResponsibleGroup={incidentLogHandlers.setEditingIncidentLogResponsibleGroup}
+            editingIncidentLogResponsiblePerson={incidentLogHandlers.editingIncidentLogResponsiblePerson}
+            setEditingIncidentLogResponsiblePerson={incidentLogHandlers.setEditingIncidentLogResponsiblePerson}
+            editingIncidentLogCategory1={incidentLogHandlers.editingIncidentLogCategory1}
+            setEditingIncidentLogCategory1={incidentLogHandlers.setEditingIncidentLogCategory1}
+            editingIncidentLogCategory2={incidentLogHandlers.editingIncidentLogCategory2}
+            setEditingIncidentLogCategory2={incidentLogHandlers.setEditingIncidentLogCategory2}
+            editingIncidentLogCategory3={incidentLogHandlers.editingIncidentLogCategory3}
+            setEditingIncidentLogCategory3={incidentLogHandlers.setEditingIncidentLogCategory3}
+            editingIncidentLogCreatedAt={incidentLogHandlers.editingIncidentLogCreatedAt}
+            setEditingIncidentLogCreatedAt={incidentLogHandlers.setEditingIncidentLogCreatedAt}
+            editingIncidentLogCompletedAt={incidentLogHandlers.editingIncidentLogCompletedAt}
+            setEditingIncidentLogCompletedAt={incidentLogHandlers.setEditingIncidentLogCompletedAt}
+            savingIncidentLog={incidentLogHandlers.savingIncidentLog}
+            tabRef={incidentLogsTabRef}
             onDownloadImage={handleDownloadTabImage}
-            onOpenAddModal={meetingNoteHandlers.handleOpenAddMeetingNoteModal}
-            onStartEdit={meetingNoteHandlers.handleStartEditMeetingNote}
-            onCancelEdit={meetingNoteHandlers.handleCancelEditMeetingNote}
-            onSaveEdit={meetingNoteHandlers.handleSaveEditMeetingNote}
-            onDelete={meetingNoteHandlers.handleDeleteMeetingNote}
+            onOpenAddModal={incidentLogHandlers.handleOpenAddIncidentLogModal}
+            onStartEdit={incidentLogHandlers.handleStartEditIncidentLog}
+            onCancelEdit={incidentLogHandlers.handleCancelEditIncidentLog}
+            onSaveEdit={incidentLogHandlers.handleSaveEditIncidentLog}
+            onDelete={incidentLogHandlers.handleDeleteIncidentLog}
           />
         )}
 
-        {activeTab === 'regulations' && (
-          <RegulationsTab
-            organizationId={organizationId}
-            regulations={regulations}
-            regulationsByOrg={regulationsByOrg}
-            expandedOrgIds={expandedOrgIds}
-            setExpandedOrgIds={setExpandedOrgIds}
-            editingRegulationId={regulationHandlers.editingRegulationId}
-            editingRegulationTitle={regulationHandlers.editingRegulationTitle}
-            setEditingRegulationTitle={regulationHandlers.setEditingRegulationTitle}
-            savingRegulation={regulationHandlers.savingRegulation}
-            tabRef={regulationsTabRef}
-            onDownloadImage={handleDownloadTabImage}
-            onOpenAddModal={regulationHandlers.handleOpenAddRegulationModal}
-            onStartEdit={regulationHandlers.handleStartEditRegulation}
-            onCancelEdit={regulationHandlers.handleCancelEditRegulation}
-            onSaveEdit={regulationHandlers.handleSaveEditRegulation}
-            onDelete={regulationHandlers.handleDeleteRegulation}
-          />
-        )}
-
-        {activeTab === 'graphviz' && (
-          <GraphvizTab
-            organizationId={organizationId}
-            tabRef={graphvizTabRef}
-            onDownloadImage={handleDownloadTabImage}
-            onFilesChange={setGraphvizCount}
-          />
-        )}
 
         {/* 議事録追加モーダル */}
         <AddMeetingNoteModal
@@ -474,6 +429,48 @@ function OrganizationDetailPageContent() {
           savingMeetingNote={meetingNoteHandlers.savingMeetingNote}
           onClose={meetingNoteHandlers.cancelDeleteMeetingNote}
           onConfirm={meetingNoteHandlers.confirmDeleteMeetingNote}
+        />
+
+        {/* 障害ログ追加モーダル */}
+        <AddIncidentLogModal
+          isOpen={incidentLogHandlers.showAddIncidentLogModal}
+          newIncidentLogId={incidentLogHandlers.newIncidentLogId}
+          newIncidentLogTitle={incidentLogHandlers.newIncidentLogTitle}
+          newIncidentLogDescription={incidentLogHandlers.newIncidentLogDescription}
+          newIncidentLogServiceRequestNumber={incidentLogHandlers.newIncidentLogServiceRequestNumber}
+          newIncidentLogProblemSummary={incidentLogHandlers.newIncidentLogProblemSummary}
+          newIncidentLogResponsibleGroup={incidentLogHandlers.newIncidentLogResponsibleGroup}
+          newIncidentLogResponsiblePerson={incidentLogHandlers.newIncidentLogResponsiblePerson}
+          newIncidentLogResponsiblePersonNumber={incidentLogHandlers.newIncidentLogResponsiblePersonNumber}
+          newIncidentLogStatus={incidentLogHandlers.newIncidentLogStatus}
+          newIncidentLogCategory1={incidentLogHandlers.newIncidentLogCategory1}
+          newIncidentLogCategory2={incidentLogHandlers.newIncidentLogCategory2}
+          newIncidentLogCategory3={incidentLogHandlers.newIncidentLogCategory3}
+          savingIncidentLog={incidentLogHandlers.savingIncidentLog}
+          onClose={() => {
+            incidentLogHandlers.setShowAddIncidentLogModal(false);
+          }}
+          onSave={incidentLogHandlers.handleAddIncidentLog}
+          onTitleChange={incidentLogHandlers.setNewIncidentLogTitle}
+          onDescriptionChange={incidentLogHandlers.setNewIncidentLogDescription}
+          onServiceRequestNumberChange={incidentLogHandlers.setNewIncidentLogServiceRequestNumber}
+          onProblemSummaryChange={incidentLogHandlers.setNewIncidentLogProblemSummary}
+          onResponsibleGroupChange={incidentLogHandlers.setNewIncidentLogResponsibleGroup}
+          onResponsiblePersonChange={incidentLogHandlers.setNewIncidentLogResponsiblePerson}
+          onResponsiblePersonNumberChange={incidentLogHandlers.setNewIncidentLogResponsiblePersonNumber}
+          onStatusChange={incidentLogHandlers.setNewIncidentLogStatus}
+          onCategory1Change={incidentLogHandlers.setNewIncidentLogCategory1}
+          onCategory2Change={incidentLogHandlers.setNewIncidentLogCategory2}
+          onCategory3Change={incidentLogHandlers.setNewIncidentLogCategory3}
+        />
+
+        {/* 障害ログ削除確認モーダル */}
+        <DeleteIncidentLogModal
+          isOpen={incidentLogHandlers.showDeleteIncidentLogConfirmModal && !!incidentLogHandlers.deleteTargetIncidentLogId}
+          logTitle={incidentLogs.find(l => l.id === incidentLogHandlers.deleteTargetIncidentLogId)?.title || 'この障害ログ'}
+          savingIncidentLog={incidentLogHandlers.savingIncidentLog}
+          onClose={incidentLogHandlers.cancelDeleteIncidentLog}
+          onConfirm={incidentLogHandlers.confirmDeleteIncidentLog}
         />
 
         {/* 制度追加モーダル */}

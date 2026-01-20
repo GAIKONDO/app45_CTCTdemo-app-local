@@ -9,6 +9,7 @@ export {
   generateUniqueId,
   generateUniqueInitiativeId,
   generateUniqueMeetingNoteId,
+  generateUniqueIncidentLogId,
   generateUniqueRegulationId,
   generateUniqueStartupId,
   generateUniqueThemeId,
@@ -65,6 +66,15 @@ export {
   getMeetingNoteById,
   deleteMeetingNote,
 } from './meetingNotes';
+
+// 障害ログ関連
+export {
+  getAllIncidentLogs,
+  getIncidentLogs,
+  saveIncidentLog,
+  getIncidentLogById,
+  deleteIncidentLog,
+} from './incidentLogs';
 
 // 制度関連
 export {

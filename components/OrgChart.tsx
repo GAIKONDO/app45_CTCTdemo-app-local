@@ -2,7 +2,7 @@
 
 import { useMemo, useCallback, useRef } from 'react';
 import { convertOrgToPlantUML } from '@/lib/orgToPlantUML';
-import PlantUMLDiagram from '@/components/pages/component-test/test-concept/PlantUMLDiagram';
+import PlantUMLDiagram from '@/components/PlantUMLDiagram';
 import type { OrgNodeData } from './OrgChart';
 
 // メンバー情報の詳細型定義

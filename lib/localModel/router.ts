@@ -6,6 +6,7 @@ import type { LocalModelProvider } from './index';
 import type { ModelConfig } from './types';
 import { OllamaProvider } from './providers/ollamaProvider';
 import { LlamaCppServerProvider } from './providers/llamaCppProvider';
+import { getPrimaryLfmApiUrl } from './lfmUrl';
 
 /**
  * プロバイダーインスタンスのキャッシュ
@@ -46,9 +47,7 @@ export function getProviderForModel(modelConfig: ModelConfig): LocalModelProvide
 export function getModelConfig(modelId: string): ModelConfig {
   // LFM2 8B-A1Bの設定
   if (modelId === 'lfm2-8b-a1b-q4-k-m' || modelId.includes('LFM2-8B-A1B')) {
-    const apiUrl = typeof window !== 'undefined' 
-      ? (localStorage.getItem('NEXT_PUBLIC_LLAMA_CPP_API_URL') || process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080')
-      : (process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080');
+    const apiUrl = getPrimaryLfmApiUrl();
     
     return {
       id: 'lfm2-8b-a1b-q4-k-m',
@@ -60,9 +59,7 @@ export function getModelConfig(modelId: string): ModelConfig {
   
   // GGUFファイルパス（.ggufで終わる）の場合はllamacppとして扱う
   if (modelId.endsWith('.gguf')) {
-    const apiUrl = typeof window !== 'undefined' 
-      ? (localStorage.getItem('NEXT_PUBLIC_LLAMA_CPP_API_URL') || process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080')
-      : (process.env.NEXT_PUBLIC_LLAMA_CPP_API_URL || 'http://localhost:8080');
+    const apiUrl = getPrimaryLfmApiUrl();
     
     return {
       id: modelId,

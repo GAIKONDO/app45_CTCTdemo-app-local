@@ -485,6 +485,12 @@ pub async fn clear_chromadb_data_dir() -> Result<(), String> {
     let data_dir = get_default_chromadb_data_dir()?;
     
     eprintln!("🗑️ ChromaDBのデータディレクトリをクリアします: {}", data_dir.display());
+
+    // サーバー停止（稼働中なら停止してから削除）
+    if let Err(e) = stop_chromadb_server().await {
+        eprintln!("⚠️ ChromaDBサーバーの停止中にエラーが発生しました: {}", e);
+    }
+    tokio::time::sleep(Duration::from_secs(1)).await;
     
     // ディレクトリが存在する場合、削除
     if data_dir.exists() {
@@ -498,6 +504,33 @@ pub async fn clear_chromadb_data_dir() -> Result<(), String> {
         eprintln!("ℹ️ ChromaDBのデータディレクトリは存在しませんでした");
     }
     
+    Ok(())
+}
+
+/// ChromaDBのデータストレージをリセット（サーバー停止 → クリア → 再起動）
+pub async fn reset_chromadb_storage() -> Result<(), String> {
+    let data_dir = get_default_chromadb_data_dir()?;
+    let port = std::env::var("CHROMADB_PORT")
+        .ok()
+        .and_then(|s| s.parse::<u16>().ok())
+        .unwrap_or(8001);
+
+    eprintln!("🧹 ChromaDBストレージをリセットします: {}", data_dir.display());
+
+    if let Err(e) = stop_chromadb_server().await {
+        eprintln!("⚠️ ChromaDBサーバー停止中にエラーが発生しました: {}", e);
+    }
+
+    // サーバー停止後に少し待機
+    tokio::time::sleep(Duration::from_secs(1)).await;
+
+    clear_chromadb_data_dir().await?;
+
+    // クリア後に少し待機
+    tokio::time::sleep(Duration::from_secs(2)).await;
+
+    init_chromadb_server(data_dir, port).await?;
+
     Ok(())
 }
 
@@ -1183,6 +1216,120 @@ pub async fn count_entities(organization_id: Option<String>) -> Result<usize, St
     Ok(count)
 }
 
+/// トピック埋め込みの件数を取得（メタデータフィルタ対応）
+pub async fn count_topics(
+    organization_id: String,
+    topic_id: Option<String>,
+    incident_log_id: Option<String>,
+) -> Result<usize, String> {
+    if organization_id.is_empty() {
+        return Err("organizationIdが指定されていません".to_string());
+    }
+
+    // クライアントが初期化されていない場合、自動的に初期化を試みる
+    if CHROMADB_CLIENT.get().is_none() {
+        eprintln!("⚠️ ChromaDBクライアントが初期化されていません。自動初期化を試みます...");
+
+        // サーバーが起動しているか確認
+        let server_lock = CHROMADB_SERVER.get();
+        let port = if let Some(server_lock) = server_lock {
+            let port_opt = {
+                let server_guard = server_lock.lock().unwrap();
+                server_guard.as_ref().map(|server| server.port())
+            };
+
+            if let Some(port) = port_opt {
+                port
+            } else {
+                let port = std::env::var("CHROMADB_PORT")
+                    .ok()
+                    .and_then(|s| s.parse::<u16>().ok())
+                    .unwrap_or(8001);
+                let data_dir = get_default_chromadb_data_dir()?;
+                match init_chromadb_server(data_dir, port).await {
+                    Ok(_) => {
+                        eprintln!("✅ ChromaDBサーバーの自動起動に成功しました");
+                        port
+                    }
+                    Err(e) => {
+                        return Err(format!("ChromaDBサーバーの起動に失敗しました: {}", e));
+                    }
+                }
+            }
+        } else {
+            let port = std::env::var("CHROMADB_PORT")
+                .ok()
+                .and_then(|s| s.parse::<u16>().ok())
+                .unwrap_or(8000);
+            let data_dir = get_default_chromadb_data_dir()?;
+            match init_chromadb_server(data_dir, port).await {
+                Ok(_) => {
+                    eprintln!("✅ ChromaDBサーバーの自動起動に成功しました");
+                    port
+                }
+                Err(e) => {
+                    return Err(format!("ChromaDBサーバーの起動に失敗しました: {}", e));
+                }
+            }
+        };
+
+        if CHROMADB_CLIENT.get().is_none() {
+            if let Err(e) = init_chromadb_client(port).await {
+                return Err(format!(
+                    "ChromaDBクライアントが初期化されていません。初期化に失敗しました: {}",
+                    e
+                ));
+            }
+            eprintln!("✅ ChromaDBクライアントの自動初期化に成功しました");
+        }
+    }
+
+    let client_lock = get_chromadb_client()?;
+    let collection_name = format!("topics_{}", organization_id);
+
+    let client = {
+        let client_guard = client_lock.lock().await;
+        client_guard
+            .as_ref()
+            .ok_or("ChromaDBクライアントが初期化されていません")?
+            .clone()
+    };
+
+    let collection = get_or_create_collection_with_error_handling(client, &collection_name).await?;
+
+    let mut filter = serde_json::Map::new();
+    if let Some(tid) = topic_id {
+        if !tid.is_empty() {
+            filter.insert("topicId".to_string(), Value::String(tid));
+        }
+    }
+    if let Some(log_id) = incident_log_id {
+        if !log_id.is_empty() {
+            filter.insert("incidentLogId".to_string(), Value::String(log_id));
+        }
+    }
+
+    let get_options = GetOptions {
+        ids: vec![],
+        where_metadata: if filter.is_empty() {
+            None
+        } else {
+            Some(serde_json::Value::Object(filter))
+        },
+        limit: None,
+        offset: None,
+        where_document: None,
+        include: None,
+    };
+
+    let results = collection
+        .get(get_options)
+        .await
+        .map_err(|e| format!("トピック件数の取得に失敗しました: {}", e))?;
+
+    Ok(results.ids.len())
+}
+
 /// リレーション埋め込みを保存
 pub async fn save_relation_embedding(
     relation_id: String,
@@ -1678,6 +1825,7 @@ pub struct TopicSearchResult {
     pub topic_id: String,
     pub meeting_note_id: Option<String>,
     pub regulation_id: Option<String>,
+    pub incident_log_id: Option<String>,
     pub similarity: f32,
     pub title: String,
     pub content_summary: String,
@@ -1725,7 +1873,7 @@ async fn search_topics_in_collection(
                                             .get(i)
                                             .and_then(|m_opt| m_opt.as_ref());
                                         
-                                        // メタデータからmeetingNoteIdまたはregulationIdを取得
+                                        // メタデータからmeetingNoteId/regulationId/incidentLogIdを取得
                                         let meeting_note_id = metadata
                                             .and_then(|m| {
                                                 m.get("meetingNoteId")
@@ -1736,6 +1884,13 @@ async fn search_topics_in_collection(
                                         let regulation_id = metadata
                                             .and_then(|m| {
                                                 m.get("regulationId")
+                                                    .and_then(|v| v.as_str())
+                                                    .map(|s| s.to_string())
+                                            });
+                                        
+                                        let incident_log_id = metadata
+                                            .and_then(|m| {
+                                                m.get("incidentLogId")
                                                     .and_then(|v| v.as_str())
                                                     .map(|s| s.to_string())
                                             });
@@ -1769,6 +1924,7 @@ async fn search_topics_in_collection(
                                             topic_id: topic_id.clone(),
                                             meeting_note_id,
                                             regulation_id,
+                                            incident_log_id,
                                             similarity,
                                             title,
                                             content_summary,

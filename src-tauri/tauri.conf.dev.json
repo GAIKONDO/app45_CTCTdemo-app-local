@@ -1,22 +1,22 @@
 {
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:3015"
+    "devUrl": "http://localhost:3030"
   },
   "app": {
     "windows": [
       {
-        "title": "Demo App Local",
+        "title": "CTCDEMO-APP-LOCAL",
         "width": 1400,
         "height": 900,
         "resizable": true,
         "fullscreen": false,
         "devtools": true,
-        "url": "http://localhost:3015"
+        "url": "http://localhost:3030"
       }
     ],
     "security": {
-      "csp": "default-src 'self' http://localhost:3015; connect-src 'self' http://localhost:3015 http://localhost:3010 http://localhost:11434 http://127.0.0.1:3015 http://127.0.0.1:3010 http://127.0.0.1:11434 ws://localhost:* ws://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://*.ollama.ai; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3015; style-src 'self' 'unsafe-inline' http://localhost:3015; img-src 'self' data: https: file: http://localhost:3015; font-src 'self' data: http://localhost:3015;"
+      "csp": "default-src 'self' http://localhost:3030; connect-src 'self' http://localhost:3030 http://localhost:3010 http://localhost:11434 http://localhost:8080 http://127.0.0.1:3030 http://127.0.0.1:3010 http://127.0.0.1:11434 http://127.0.0.1:8080 ws://localhost:* ws://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://*.ollama.ai; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3030; style-src 'self' 'unsafe-inline' http://localhost:3030; img-src 'self' data: https: file: http://localhost:3030; font-src 'self' data: http://localhost:3030;"
     }
   },
   "bundle": {

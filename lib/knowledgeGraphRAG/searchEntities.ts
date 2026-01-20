@@ -27,7 +27,7 @@ export async function searchEntities(
     console.log('[searchEntities] 検索開始:', { queryText, limit, filters, weights, hybridConfig: config });
     
     // 並列でベクトル検索とBM25検索を実行
-    const [vectorResults, bm25Results] = await Promise.all([
+    const [vectorResultsInitial, bm25ResultsInitial] = await Promise.all([
       config.useVector
         ? findSimilarEntitiesChroma(
             queryText,
@@ -50,15 +50,39 @@ export async function searchEntities(
         : Promise.resolve([]),
     ]);
 
+    let vectorResults = vectorResultsInitial;
+    let bm25Results = bm25ResultsInitial;
+    let useBM25Fallback = false;
+
+    if (!config.useBM25 && config.useVector && vectorResults.length === 0) {
+      bm25Results = await searchEntitiesBM25(
+        queryText,
+        limit * 2,
+        filters
+      ).catch(error => {
+        console.warn('[searchEntities] BM25フォールバック検索エラー:', error);
+        return [];
+      });
+
+      if (bm25Results.length > 0) {
+        useBM25Fallback = true;
+        console.warn('[searchEntities] ベクトル検索が0件のためBM25にフォールバックしました');
+      }
+    }
+
     console.log('[searchEntities] 検索結果:', {
       vectorCount: vectorResults.length,
       bm25Count: bm25Results.length,
     });
 
+    const effectiveConfig = useBM25Fallback
+      ? { ...config, useBM25: true, useVector: false }
+      : config;
+
     // 検索結果を統合
     let combinedResults: Array<{ id: string; score: number; similarity: number; bm25Score: number }> = [];
     
-    if (config.useVector && config.useBM25) {
+    if (effectiveConfig.useVector && effectiveConfig.useBM25) {
       // ハイブリッド検索: ベクトル検索とBM25検索を統合
       const vectorResultsForHybrid = vectorResults.map(r => ({
         id: r.entityId,
@@ -72,9 +96,9 @@ export async function searchEntities(
       combinedResults = combineSearchResults(
         vectorResultsForHybrid,
         bm25ResultsForHybrid,
-        config.weights
+        effectiveConfig.weights
       );
-    } else if (config.useVector) {
+    } else if (effectiveConfig.useVector) {
       // ベクトル検索のみ
       combinedResults = vectorResults.map(r => ({
         id: r.entityId,
@@ -82,7 +106,7 @@ export async function searchEntities(
         similarity: r.similarity,
         bm25Score: 0,
       }));
-    } else if (config.useBM25) {
+    } else if (effectiveConfig.useBM25) {
       // BM25検索のみ
       combinedResults = bm25Results.map(r => ({
         id: r.entityId,
@@ -154,12 +178,12 @@ export async function searchEntities(
       );
 
       // BM25スコアがある場合は、ハイブリッドスコアを計算
-      if (bm25Score > 0 && config.useBM25 && config.useVector) {
+      if (bm25Score > 0 && effectiveConfig.useBM25 && effectiveConfig.useVector) {
         // BM25スコアを0-1の範囲に正規化（簡易版）
         const normalizedBM25 = Math.min(1, bm25Score / 10); // BM25スコアは通常0-10程度
         // ハイブリッドスコア: ベクトルスコアとBM25スコアの重み付き平均
-        baseScore = baseScore * config.weights.vector + normalizedBM25 * config.weights.bm25;
-      } else if (bm25Score > 0 && config.useBM25 && !config.useVector) {
+        baseScore = baseScore * effectiveConfig.weights.vector + normalizedBM25 * effectiveConfig.weights.bm25;
+      } else if (bm25Score > 0 && effectiveConfig.useBM25 && !effectiveConfig.useVector) {
         // BM25のみの場合
         const normalizedBM25 = Math.min(1, bm25Score / 10);
         baseScore = normalizedBM25;

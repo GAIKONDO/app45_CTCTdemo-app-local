@@ -16,6 +16,7 @@ interface KnowledgeGraph2DProps {
   maxNodes?: number; // 最大ノード数（パフォーマンス最適化用）
   highlightedEntityId?: string | null; // ハイライト表示するエンティティID
   highlightedRelationId?: string | null; // ハイライト表示するリレーションID
+  height?: number; // グラフ高さ
 }
 
 interface GraphNode {
@@ -37,7 +38,7 @@ interface GraphLink {
   description?: string;
 }
 
-export default function KnowledgeGraph2D({ entities, relations, isLoading, onEntityClick, maxNodes = 1000, highlightedEntityId, highlightedRelationId }: KnowledgeGraph2DProps) {
+export default function KnowledgeGraph2D({ entities, relations, isLoading, onEntityClick, maxNodes = 1000, highlightedEntityId, highlightedRelationId, height = 600 }: KnowledgeGraph2DProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const simulationRef = useRef<any>(null);
@@ -106,7 +107,7 @@ export default function KnowledgeGraph2D({ entities, relations, isLoading, onEnt
     }
 
     const width = containerRef.current.clientWidth;
-    const height = 600; // 固定の高さ
+    const graphHeight = height;
 
     // SVGをクリア
     select(svgRef.current).selectAll('*').remove();
@@ -114,7 +115,7 @@ export default function KnowledgeGraph2D({ entities, relations, isLoading, onEnt
     // SVG設定
     const svg = select(svgRef.current)
       .attr('width', width)
-      .attr('height', height);
+      .attr('height', graphHeight);
 
     // ズーム設定
     const zoomBehavior = zoom<SVGSVGElement, unknown>()
@@ -307,7 +308,7 @@ export default function KnowledgeGraph2D({ entities, relations, isLoading, onEnt
     const simulation = forceSimulation<GraphNode>(nodes)
       .force('link', forceLink<GraphNode, GraphLink>(links).distance(linkDistance))
       .force('charge', forceManyBody<GraphNode>().strength(chargeStrength))
-      .force('center', forceCenter<GraphNode>(width / 2, height / 2))
+      .force('center', forceCenter<GraphNode>(width / 2, graphHeight / 2))
       .force('collision', forceCollide<GraphNode>().radius(collisionRadius))
       .alpha(alpha)
       .alphaDecay(alphaDecay);
@@ -342,17 +343,33 @@ export default function KnowledgeGraph2D({ entities, relations, isLoading, onEnt
       node.attr('transform', (d) => `translate(${d.x ?? 0},${d.y ?? 0})`);
     });
 
-    // 初期ズーム設定
-    const initialTransform = zoomIdentity
-      .translate(width / 2, height / 2)
-      .scale(0.8)
-      .translate(-width / 2, -height / 2);
-    svg.call(zoomBehavior.transform, initialTransform);
+    const fitToView = () => {
+      if (nodes.length === 0) return;
+      const xs = nodes.map(n => n.x ?? 0);
+      const ys = nodes.map(n => n.y ?? 0);
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+      const padding = 40;
+      const boundsWidth = Math.max(1, maxX - minX);
+      const boundsHeight = Math.max(1, maxY - minY);
+      const scaleX = (width - padding * 2) / boundsWidth;
+      const scaleY = (graphHeight - padding * 2) / boundsHeight;
+      let scale = Math.min(scaleX, scaleY);
+      scale = Math.max(0.1, Math.min(4, scale));
+      const translateX = (width - scale * (minX + maxX)) / 2;
+      const translateY = (graphHeight - scale * (minY + maxY)) / 2;
+      svg.call(zoomBehavior.transform, zoomIdentity.translate(translateX, translateY).scale(scale));
+    };
+
+    simulation.on('end', fitToView);
+    setTimeout(fitToView, 400);
 
     return () => {
       simulation.stop();
     };
-  }, [displayEntities, displayRelations, isLoading]);
+  }, [displayEntities, displayRelations, isLoading, height]);
 
   if (isLoading) {
     return (
@@ -463,7 +480,7 @@ export default function KnowledgeGraph2D({ entities, relations, isLoading, onEnt
         ref={containerRef}
         style={{
           width: '100%',
-          height: '600px',
+          height: `${height}px`,
           border: '1px solid #E5E7EB',
           borderTop: 'none',
           borderRadius: '0 0 8px 8px',

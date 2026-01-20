@@ -248,6 +248,9 @@ export async function getKnowledgeGraphContextWithResults(
         let linkText = '';
         if (topic.regulationId) {
           linkText = ` [制度ページ: /organization/detail/regulation?regulationId=${topic.regulationId}${result.topicId ? `&topicId=${result.topicId}` : ''}]`;
+        } else if (topic.incidentLogId) {
+          const orgId = topic.organizationId || 'unknown';
+          linkText = ` [障害ログページ: /organization/detail/incident?incidentId=${topic.incidentLogId}&id=${orgId}${result.topicId ? `&topicId=${result.topicId}` : ''}]`;
         } else if (result.meetingNoteId) {
           linkText = ` [議事録ページ: /organization/meeting?meetingId=${result.meetingNoteId}${result.topicId ? `&topicId=${result.topicId}` : ''}]`;
         }

@@ -143,6 +143,7 @@ fn main() {
             commands::db::doc_update,
             commands::db::doc_delete,
             commands::db::delete_meeting_note_with_relations,
+            commands::db::delete_incident_log_with_relations,
             commands::db::update_meeting_note_item_content,
             // コレクション操作コマンド
             commands::db::collection_add,
@@ -164,6 +165,7 @@ fn main() {
             commands::app::diagnose_database,
             commands::app::get_table_schema,
             commands::app::update_chroma_sync_status,
+            commands::app::start_lfm2_server,
             // 組織管理コマンド
             commands::organization::create_org,
             commands::organization::update_org,
@@ -210,6 +212,7 @@ fn main() {
             commands::chromadb::chromadb_save_topic_embedding,
             commands::chromadb::chromadb_get_topic_embedding,
             commands::chromadb::chromadb_find_similar_topics,
+            commands::chromadb::chromadb_count_topics,
             commands::chromadb::chromadb_save_design_doc_embedding,
             commands::chromadb::chromadb_find_similar_design_docs,
             commands::chromadb::chromadb_get_design_doc_metadata,
@@ -218,6 +221,7 @@ fn main() {
             commands::chromadb::chromadb_delete_entity_embedding,
             commands::chromadb::chromadb_delete_relation_embedding,
             commands::chromadb::chromadb_clear_data_dir,
+            commands::chromadb::chromadb_reset_storage,
             commands::chromadb::chromadb_delete_organization_collections,
             commands::chromadb::chromadb_save_meeting_note_embedding,
             commands::chromadb::chromadb_find_similar_meeting_notes,
@@ -239,6 +243,7 @@ fn main() {
             commands::fs::read_file,
             commands::fs::write_file,
             commands::fs::file_exists,
+            commands::fs::list_html_files,
             commands::fs::save_topic_file,
             commands::fs::save_topic_image, // 後方互換性のため保持
             commands::fs::save_graphviz_yaml_file_attachment,

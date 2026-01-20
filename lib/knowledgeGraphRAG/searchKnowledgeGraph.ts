@@ -8,6 +8,9 @@ import { searchEntities } from './searchEntities';
 import { searchRelations } from './searchRelations';
 import { searchTopics } from './searchTopics';
 import { searchMeetingNotes } from './searchMeetingNotes';
+import { getIncidentAiGraphData, getIncidentAiSummaries } from '@/lib/incidentAiGraph';
+import { getAllIncidentLogs, getIncidentLogs } from '@/lib/orgApi';
+import { normalizeDateTime } from '@/app/organization/detail/incident/utils/dateTimeUtils';
 import { adjustWeightsForQuery, DEFAULT_WEIGHTS } from '../ragSearchScoring';
 import { type HybridSearchConfig, DEFAULT_HYBRID_CONFIG } from './hybridSearch';
 import { analyzeQuery, getSearchStrategy, logQueryAnalysis, type QueryAnalysis } from './queryRouter';
@@ -150,6 +153,193 @@ export async function searchKnowledgeGraph(
         return [] as KnowledgeGraphSearchResult[];
       })
     ]);
+
+    const incidentAiResults = await (async () => {
+      try {
+        const incidentGraph = await getIncidentAiGraphData(filters?.organizationId);
+        if (incidentGraph.entities.length === 0 && incidentGraph.relations.length === 0) {
+          return [] as KnowledgeGraphSearchResult[];
+        }
+        const normalize = (value: string) => value.toLowerCase();
+        const tokens = normalize(normalizedQuery).split(/\s+/).filter(Boolean);
+        const scoreMatch = (text: string) => {
+          const normalizedText = normalize(text);
+          if (normalizedText.includes(normalize(normalizedQuery))) return 0.9;
+          const hits = tokens.filter(token => normalizedText.includes(token)).length;
+          if (hits > 0) return 0.4 + Math.min(0.3, hits * 0.1);
+          return 0;
+        };
+
+        const entityResultsLocal: KnowledgeGraphSearchResult[] = incidentGraph.entities
+          .map(entity => {
+            const aliasText = (entity.aliases || []).join(' ');
+            const score = Math.max(
+              scoreMatch(entity.name),
+              aliasText ? scoreMatch(aliasText) : 0
+            );
+            if (score <= 0) return null;
+            if (filters?.entityType && entity.type !== filters.entityType) return null;
+            if (filters?.createdAfter && entity.createdAt && entity.createdAt < filters.createdAfter) return null;
+            if (filters?.createdBefore && entity.createdAt && entity.createdAt > filters.createdBefore) return null;
+            if (filters?.updatedAfter && entity.updatedAt && entity.updatedAt < filters.updatedAfter) return null;
+            if (filters?.updatedBefore && entity.updatedAt && entity.updatedAt > filters.updatedBefore) return null;
+            return {
+              type: 'entity',
+              id: entity.id,
+              score,
+              similarity: 0,
+              entity,
+            } as KnowledgeGraphSearchResult;
+          })
+          .filter((item): item is KnowledgeGraphSearchResult => item !== null);
+
+        const entityMap = new Map(incidentGraph.entities.map(e => [e.id, e]));
+        const relationResultsLocal: KnowledgeGraphSearchResult[] = incidentGraph.relations
+          .map(relation => {
+            if (filters?.relationType && relation.relationType !== filters.relationType) return null;
+            if (filters?.createdAfter && relation.createdAt && relation.createdAt < filters.createdAfter) return null;
+            if (filters?.createdBefore && relation.createdAt && relation.createdAt > filters.createdBefore) return null;
+            if (filters?.updatedAfter && relation.updatedAt && relation.updatedAt < filters.updatedAfter) return null;
+            if (filters?.updatedBefore && relation.updatedAt && relation.updatedAt > filters.updatedBefore) return null;
+            const sourceName = relation.sourceEntityId ? entityMap.get(relation.sourceEntityId)?.name || '' : '';
+            const targetName = relation.targetEntityId ? entityMap.get(relation.targetEntityId)?.name || '' : '';
+            const relationText = `${sourceName} ${relation.relationType} ${targetName} ${relation.description || ''}`;
+            const score = scoreMatch(relationText);
+            if (score <= 0) return null;
+            return {
+              type: 'relation',
+              id: relation.id,
+              score,
+              similarity: 0,
+              relation,
+            } as KnowledgeGraphSearchResult;
+          })
+          .filter((item): item is KnowledgeGraphSearchResult => item !== null);
+
+        return [...entityResultsLocal, ...relationResultsLocal];
+      } catch (error) {
+        console.warn('[searchKnowledgeGraph] incident-ai検索エラー:', error);
+        return [] as KnowledgeGraphSearchResult[];
+      }
+    })();
+
+    const incidentSummaryResults = await (async () => {
+      try {
+        const summaries = await getIncidentAiSummaries(filters?.organizationId);
+        if (summaries.length === 0) {
+          return [] as KnowledgeGraphSearchResult[];
+        }
+        const incidentLogs = filters?.organizationId
+          ? await getIncidentLogs(filters.organizationId)
+          : await getAllIncidentLogs();
+        const incidentLogMap = new Map(incidentLogs.map(log => [log.id, log]));
+        const normalize = (value: string) => value.toLowerCase();
+        const tokens = normalize(normalizedQuery).split(/\s+/).filter(Boolean);
+        const scoreMatch = (text: string) => {
+          const normalizedText = normalize(text);
+          if (normalizedText.includes(normalize(normalizedQuery))) return 0.9;
+          const hits = tokens.filter(token => normalizedText.includes(token)).length;
+          if (hits > 0) return 0.4 + Math.min(0.3, hits * 0.1);
+          return 0;
+        };
+
+        const parseKeywords = (value: unknown): string[] => {
+          if (Array.isArray(value)) return value.map(String);
+          if (typeof value === 'string') {
+            try {
+              const parsed = JSON.parse(value);
+              if (Array.isArray(parsed)) return parsed.map(String);
+            } catch {
+              return value.split(',').map(v => v.trim()).filter(Boolean);
+            }
+          }
+          return [];
+        };
+
+        const parseLatestCompletedAt = (content?: string, fallback?: string): string | undefined => {
+          if (!content) return fallback;
+          let parsed: any = null;
+          if (typeof content === 'string') {
+            try {
+              parsed = JSON.parse(content);
+            } catch {
+              return fallback;
+            }
+          } else if (typeof content === 'object') {
+            parsed = content;
+          }
+          if (!parsed || typeof parsed !== 'object') return fallback;
+
+          let latest: Date | null = null;
+          Object.values(parsed).forEach((tabData: any) => {
+            const items = tabData?.items;
+            if (!Array.isArray(items)) return;
+            items.forEach((item: any) => {
+              const qaInfo = item?.qaInfo;
+              if (!qaInfo) return;
+              const completedDate = qaInfo.completedDate || qaInfo.lastUpdatedDate;
+              if (typeof completedDate !== 'string') return;
+              const normalized = normalizeDateTime(completedDate);
+              const date = new Date(normalized || completedDate);
+              if (Number.isNaN(date.getTime())) return;
+              if (!latest || date > latest) {
+                latest = date;
+              }
+            });
+          });
+          return latest ? latest.toISOString() : fallback;
+        };
+
+        return summaries.map(summary => {
+          const summaryText = summary.summaryText || summary.summary || '';
+          const keywords = parseKeywords(summary.keywordsJson);
+          const semanticCategory = summary.semanticCategory || '';
+          const importance = summary.importance || '';
+          const incidentLog = incidentLogMap.get(summary.incidentLogId);
+          const completedAt = parseLatestCompletedAt(incidentLog?.content, incidentLog?.updatedAt as string | undefined);
+          const textParts = [
+            summaryText,
+            keywords.join(' '),
+            semanticCategory,
+            importance,
+            incidentLog?.serviceRequestNumber || '',
+            incidentLog?.title || '',
+            incidentLog?.responsiblePerson || '',
+            completedAt || '',
+            summary.sectionType || '',
+          ].filter(Boolean);
+          const score = scoreMatch(textParts.join(' '));
+          if (score <= 0) return null;
+          return {
+            type: 'incidentSummary',
+            id: summary.id,
+            score,
+            similarity: 0,
+            incidentLogId: summary.incidentLogId,
+            incidentSummary: {
+              id: summary.id,
+              incidentLogId: summary.incidentLogId,
+              organizationId: summary.organizationId,
+              sectionType: summary.sectionType,
+              summaryText: summaryText,
+              summary: summary.summary,
+              keywords,
+              semanticCategory: summary.semanticCategory,
+              importance: summary.importance,
+              serviceRequestNumber: incidentLog?.serviceRequestNumber,
+              incidentTitle: incidentLog?.title,
+              responsiblePerson: incidentLog?.responsiblePerson,
+              completedAt,
+              createdAt: summary.createdAt,
+              updatedAt: summary.updatedAt,
+            },
+          } as KnowledgeGraphSearchResult;
+        }).filter((item): item is KnowledgeGraphSearchResult => item !== null);
+      } catch (error) {
+        console.warn('[searchKnowledgeGraph] incident-summary検索エラー:', error);
+        return [] as KnowledgeGraphSearchResult[];
+      }
+    })();
     
     console.log('[searchKnowledgeGraph] 並列検索完了:', {
       entityCount: entityResults.length,
@@ -164,6 +354,8 @@ export async function searchKnowledgeGraph(
       ...relationResults,
       ...topicResults,
       ...meetingNoteResults,
+      ...incidentAiResults,
+      ...incidentSummaryResults,
     ];
 
     console.log('[searchKnowledgeGraph] 検索結果:', {
@@ -171,6 +363,8 @@ export async function searchKnowledgeGraph(
       relationCount: relationResults.length,
       topicCount: topicResults.length,
       meetingNoteCount: meetingNoteResults.length,
+      incidentAiCount: incidentAiResults.length,
+      incidentSummaryCount: incidentSummaryResults.length,
       totalCount: allResults.length,
     });
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { getAllEntities, getEntityById } from '@/lib/entityApi';
 import { getAllRelations, getRelationById } from '@/lib/relationApi';
+import { getIncidentAiGraphData } from '@/lib/incidentAiGraph';
 import { getAllTopicsBatch, getOrgTreeFromDb, getAllOrganizationsFromTree, getAllMembersBatch } from '@/lib/orgApi';
 import type { Entity } from '@/types/entity';
 import type { Relation } from '@/types/relation';
@@ -19,6 +20,25 @@ const devLog = (...args: any[]) => {
 const devWarn = (...args: any[]) => {
   if (isDev) {
     console.warn(...args);
+  }
+};
+
+const LOAD_TIMEOUT_MS = 20000;
+
+const withTimeout = async <T,>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> => {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const timeoutPromise = new Promise<T>((_resolve, reject) => {
+    timeoutId = setTimeout(() => {
+      reject(new Error(`[useKnowledgeGraphData] ${label} timeout after ${timeoutMs}ms`));
+    }, timeoutMs);
+  });
+
+  try {
+    return await Promise.race([promise, timeoutPromise]);
+  } finally {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
   }
 };
 
@@ -51,8 +71,9 @@ interface UseKnowledgeGraphDataReturn {
   setViewMode: React.Dispatch<React.SetStateAction<'list' | 'graph2d' | 'graph3d'>>;
 }
 
-export function useKnowledgeGraphData(): UseKnowledgeGraphDataReturn {
+export function useKnowledgeGraphData(organizationId?: string): UseKnowledgeGraphDataReturn {
   const searchParams = useSearchParams();
+  const searchParamsKey = searchParams?.toString() ?? '';
   const [entities, setEntities] = useState<Entity[]>([]);
   const [relations, setRelations] = useState<Relation[]>([]);
   const [topics, setTopics] = useState<TopicInfo[]>([]);
@@ -77,14 +98,16 @@ export function useKnowledgeGraphData(): UseKnowledgeGraphDataReturn {
         
         // Promise.allSettledを使用して、一部が失敗しても続行
         const results = await Promise.allSettled([
-          getAllEntities(),
-          getAllRelations(),
-          getAllTopicsBatch(),
+          withTimeout(getAllEntities(), LOAD_TIMEOUT_MS, 'getAllEntities'),
+          withTimeout(getAllRelations(), LOAD_TIMEOUT_MS, 'getAllRelations'),
+          withTimeout(getAllTopicsBatch(), LOAD_TIMEOUT_MS, 'getAllTopicsBatch'),
+          withTimeout(getIncidentAiGraphData(organizationId), LOAD_TIMEOUT_MS, 'getIncidentAiGraphData'),
         ]);
         
         const allEntities = results[0].status === 'fulfilled' ? results[0].value : [];
         const allRelations = results[1].status === 'fulfilled' ? results[1].value : [];
         const allTopics = results[2].status === 'fulfilled' ? results[2].value : [];
+        const incidentGraph = results[3].status === 'fulfilled' ? results[3].value : { entities: [], relations: [] };
         
         // エラーがあった場合はログに出力（エラーログは残す）
         if (results[0].status === 'rejected') {
@@ -96,13 +119,20 @@ export function useKnowledgeGraphData(): UseKnowledgeGraphDataReturn {
         if (results[2].status === 'rejected') {
           console.error('❌ [ナレッジグラフ] トピックの読み込みエラー:', results[2].reason);
         }
+        if (results[3].status === 'rejected') {
+          console.error('❌ [ナレッジグラフ] 障害ログAIメタデータの読み込みエラー:', results[3].reason);
+        }
         
-        setEntities(allEntities);
-        setRelations(allRelations);
+        setEntities([...allEntities, ...incidentGraph.entities]);
+        setRelations([...allRelations, ...incidentGraph.relations]);
         setTopics(allTopics);
         
         // 組織ツリーを取得して、typeで組織と事業会社を区別
-        const orgTreeData = await getOrgTreeFromDb();
+        const orgTreeData = await withTimeout(getOrgTreeFromDb(), LOAD_TIMEOUT_MS, 'getOrgTreeFromDb')
+          .catch(error => {
+            console.error('❌ [ナレッジグラフ] 組織ツリーの読み込みエラー:', error);
+            return null;
+          });
         if (orgTreeData) {
           const allOrgs = getAllOrganizationsFromTree(orgTreeData);
           setOrganizations(allOrgs.map(org => ({
@@ -173,7 +203,7 @@ export function useKnowledgeGraphData(): UseKnowledgeGraphDataReturn {
     };
 
     loadData();
-  }, [searchParams]);
+  }, [searchParamsKey, organizationId]);
 
   // フィルター用データの読み込み（最適化版：一括取得）
   useEffect(() => {

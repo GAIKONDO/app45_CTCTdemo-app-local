@@ -15,6 +15,7 @@ const ALLOWED_TABLES: &[&str] = &[
     "organizationContents",
     "focusInitiatives",
     "meetingNotes",
+    "incidentLogs", // 障害ログテーブル
     "regulations", // 制度テーブル
     "startups", // スタートアップテーブル
     "themes",
@@ -36,6 +37,9 @@ const ALLOWED_TABLES: &[&str] = &[
     "graphvizYamlFiles", // Graphviz YAMLファイルテーブル
     "graphvizDotFiles", // Graphviz DOTファイルテーブル
     "graphvizYamlFileAttachments", // Graphviz YAMLファイル添付ファイルテーブル
+    "incident_ai_summaries",
+    "incident_ai_entities",
+    "incident_ai_relations",
 ];
 
 // テーブル名の検証関数
@@ -89,7 +93,10 @@ pub fn get_doc(collection_name: &str, doc_id: &str) -> SqlResult<HashMap<String,
                            col_name == "topicIds" ||
                            col_name == "categoryIds" ||
                            col_name == "relatedVCS" ||
-                           col_name == "responsibleDepartments" {
+                           col_name == "responsibleDepartments" ||
+                           col_name == "keywordsJson" ||
+                           col_name == "aliasesJson" ||
+                           col_name == "metadataJson" {
                             // JSON文字列をパース、失敗した場合は空のオブジェクト/配列を返す
                             eprintln!("📖 [get_doc] JSONフィールド '{}' を処理: value={}", col_name, s.chars().take(200).collect::<String>());
                             match serde_json::from_str::<Value>(&s) {
@@ -270,6 +277,9 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
         "evaluationChartSnapshots", // スタートアップの評価チャートスナップショット
         "competitorComparison", // スタートアップの競合比較データ
         "deepSearch", // スタートアップのDeepsearchデータ
+        "keywordsJson",
+        "aliasesJson",
+        "metadataJson",
     ];
     
     // INTEGER型のフィールドのリスト
@@ -321,8 +331,8 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
         eprintln!("📋 [set_doc] categoryIdsがrow_dataに含まれているか: {}", row_data.contains_key("categoryIds"));
     }
     
-    // meetingNotes、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を一時的に無効化（古い外部キー制約が残っている可能性があるため）
-    if collection_name == "meetingNotes" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
+    // meetingNotes、incidentLogs、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を一時的に無効化（古い外部キー制約が残っている可能性があるため）
+    if collection_name == "meetingNotes" || collection_name == "incidentLogs" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
         if let Err(e) = conn.execute("PRAGMA foreign_keys = OFF", []) {
             eprintln!("⚠️ [set_doc] 外部キー制約の無効化に失敗しました（続行します）: {}", e);
         } else {
@@ -404,8 +414,8 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
                 eprintln!("✅ [set_doc] 更新成功: {}行更新", rows_affected);
                 tx.commit()?;
                 
-                // meetingNotes、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を再度有効化
-                if collection_name == "meetingNotes" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
+                // meetingNotes、incidentLogs、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を再度有効化
+                if collection_name == "meetingNotes" || collection_name == "incidentLogs" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
                     if let Err(e) = conn.execute("PRAGMA foreign_keys = ON", []) {
                         eprintln!("⚠️ [set_doc] 外部キー制約の再有効化に失敗しました（続行します）: {}", e);
                     } else {
@@ -420,7 +430,7 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
                 eprintln!("❌ [set_doc] クエリ: {}", query);
                 
                 // エラー時も外部キー制約を再有効化
-                if collection_name == "meetingNotes" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
+                if collection_name == "meetingNotes" || collection_name == "incidentLogs" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
                     let _ = conn.execute("PRAGMA foreign_keys = ON", []);
                 }
                 
@@ -497,8 +507,8 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
                 eprintln!("✅ [set_doc] 挿入成功: {}行挿入", rows_affected);
                 tx.commit()?;
                 
-                // meetingNotes、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を再度有効化
-                if collection_name == "meetingNotes" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
+                // meetingNotes、incidentLogs、focusInitiatives、topics、entities、relationsテーブルの場合、外部キー制約を再度有効化
+                if collection_name == "meetingNotes" || collection_name == "incidentLogs" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
                     if let Err(e) = conn.execute("PRAGMA foreign_keys = ON", []) {
                         eprintln!("⚠️ [set_doc] 外部キー制約の再有効化に失敗しました（続行します）: {}", e);
                     } else {
@@ -513,7 +523,7 @@ pub fn set_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Value>
                 eprintln!("❌ [set_doc] クエリ: {}", query);
                 
                 // エラー時も外部キー制約を再有効化
-                if collection_name == "meetingNotes" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
+                if collection_name == "meetingNotes" || collection_name == "incidentLogs" || collection_name == "focusInitiatives" || collection_name == "topics" || collection_name == "entities" || collection_name == "relations" {
                     let _ = conn.execute("PRAGMA foreign_keys = ON", []);
                 }
                 
@@ -584,6 +594,9 @@ pub fn update_doc(collection_name: &str, doc_id: &str, data: HashMap<String, Val
         "relatedVCS", // スタートアップの関連VCリスト
         "responsibleDepartments", // スタートアップの主管事業部署リスト
         "levels", // テーマ階層設定のレベル配列
+        "keywordsJson",
+        "aliasesJson",
+        "metadataJson",
     ];
     
     // INTEGER型のフィールドのリスト
@@ -885,8 +898,8 @@ pub fn delete_doc(collection_name: &str, doc_id: &str) -> SqlResult<()> {
     })?;
     let conn = db.get_connection()?;
     
-    // focusInitiativesテーブルの場合、外部キー制約を一時的に無効化（古い外部キー制約が残っている可能性があるため）
-    if collection_name == "focusInitiatives" {
+    // focusInitiatives、incidentLogsテーブルの場合、外部キー制約を一時的に無効化（古い外部キー制約が残っている可能性があるため）
+    if collection_name == "focusInitiatives" || collection_name == "incidentLogs" {
         if let Err(e) = conn.execute("PRAGMA foreign_keys = OFF", []) {
             eprintln!("⚠️ [delete_doc] 外部キー制約の無効化に失敗しました（続行します）: {}", e);
         } else {
@@ -1101,7 +1114,10 @@ pub fn get_collection(collection_name: &str, conditions: Option<HashMap<String, 
                            col_name == "topicIds" ||
                            col_name == "categoryIds" ||
                            col_name == "relatedVCS" ||
-                           col_name == "responsibleDepartments" {
+                           col_name == "responsibleDepartments" ||
+                           col_name == "keywordsJson" ||
+                           col_name == "aliasesJson" ||
+                           col_name == "metadataJson" {
                             // JSON文字列をパース、失敗した場合は空のオブジェクト/配列を返す
                             eprintln!("📖 [get_collection] JSONフィールド '{}' を処理: value={}", col_name, s.chars().take(200).collect::<String>());
                             match serde_json::from_str::<Value>(&s) {
@@ -1246,6 +1262,101 @@ pub fn delete_meeting_note_with_relations(note_id: &str) -> SqlResult<()> {
     
     eprintln!("✅ [delete_meeting_note_with_relations] 全ての削除が完了しました (リレーション: {}件, トピック: {}件, 議事録: {}件)", 
         relation_ids.len(), deleted_topics, deleted_notes);
+    Ok(())
+}
+
+pub fn delete_incident_log_with_relations(log_id: &str) -> SqlResult<()> {
+    eprintln!("🗑️ [delete_incident_log_with_relations] 開始: log_id={}", log_id);
+    
+    let db = get_db().ok_or_else(|| {
+        eprintln!("❌ [delete_incident_log_with_relations] データベースが初期化されていません");
+        rusqlite::Error::SqliteFailure(
+            rusqlite::ffi::Error::new(rusqlite::ffi::SQLITE_MISUSE),
+            Some("データベースが初期化されていません".to_string())
+        )
+    })?;
+    
+    let conn = db.get_connection()?;
+    
+    // 外部キー制約を一時的に無効化（古い外部キー制約が残っている可能性があるため）
+    if let Err(e) = conn.execute("PRAGMA foreign_keys = OFF", []) {
+        eprintln!("⚠️ [delete_incident_log_with_relations] 外部キー制約の無効化に失敗しました（続行します）: {}", e);
+    } else {
+        eprintln!("✅ [delete_incident_log_with_relations] 外部キー制約を無効化しました");
+    }
+    
+    // 1つのトランザクション内で全ての削除を実行
+    let tx = conn.unchecked_transaction()?;
+    
+    // 1. 関連するrelationsを取得（incidentLogIdでtopicsを検索し、そのtopicsに関連するrelationsを取得）
+    eprintln!("📊 [delete_incident_log_with_relations] 関連するrelationsを取得中...");
+    let relation_ids: Vec<String> = {
+        let query = "SELECT id FROM relations WHERE topicId IN (
+            SELECT id FROM topics WHERE incidentLogId = ?1
+        )";
+        let mut stmt = tx.prepare(query)?;
+        let rows = stmt.query_map([log_id], |row| {
+            Ok(row.get::<_, String>(0)?)
+        })?;
+        rows.collect::<Result<Vec<_>, _>>().unwrap_or_else(|e| {
+            eprintln!("⚠️ [delete_incident_log_with_relations] relations取得エラー: {}", e);
+            Vec::new()
+        })
+    };
+    
+    eprintln!("📊 [delete_incident_log_with_relations] 関連するrelations: {}件", relation_ids.len());
+    
+    // 2. relationsを削除
+    if !relation_ids.is_empty() {
+        // ループで個別削除（rusqliteのIN句は可変長パラメータを直接サポートしていないため）
+        let mut deleted_count = 0;
+        for id in &relation_ids {
+            deleted_count += tx.execute(
+                "DELETE FROM relations WHERE id = ?1",
+                [id.as_str()]
+            )?;
+        }
+        eprintln!("✅ [delete_incident_log_with_relations] relations削除: {}件", deleted_count);
+    }
+    
+    // 3. topicsを削除
+    eprintln!("📊 [delete_incident_log_with_relations] topicsを削除中...");
+    let deleted_topics = tx.execute(
+        "DELETE FROM topics WHERE incidentLogId = ?1",
+        [log_id]
+    )?;
+    eprintln!("✅ [delete_incident_log_with_relations] topics削除: {}件", deleted_topics);
+    
+    // 4. incidentLogsを削除
+    eprintln!("📊 [delete_incident_log_with_relations] incidentLogsを削除中...");
+    let deleted_logs = tx.execute(
+        "DELETE FROM incidentLogs WHERE id = ?1",
+        [log_id]
+    )?;
+    
+    if deleted_logs == 0 {
+        eprintln!("⚠️ [delete_incident_log_with_relations] incidentLogsが存在しません: log_id={}", log_id);
+        tx.rollback()?;
+        return Err(rusqlite::Error::SqliteFailure(
+            rusqlite::ffi::Error::new(rusqlite::ffi::SQLITE_NOTFOUND),
+            Some(format!("障害ログ '{}' が存在しません", log_id))
+        ));
+    }
+    
+    eprintln!("✅ [delete_incident_log_with_relations] incidentLogs削除: {}件", deleted_logs);
+    
+    // トランザクションをコミット
+    tx.commit()?;
+    
+    // 外部キー制約を再度有効化
+    if let Err(e) = conn.execute("PRAGMA foreign_keys = ON", []) {
+        eprintln!("⚠️ [delete_incident_log_with_relations] 外部キー制約の再有効化に失敗しました（続行します）: {}", e);
+    } else {
+        eprintln!("✅ [delete_incident_log_with_relations] 外部キー制約を再有効化しました");
+    }
+    
+    eprintln!("✅ [delete_incident_log_with_relations] 全ての削除が完了しました (リレーション: {}件, トピック: {}件, 障害ログ: {}件)", 
+        relation_ids.len(), deleted_topics, deleted_logs);
     Ok(())
 }
 

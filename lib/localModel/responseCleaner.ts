@@ -103,12 +103,51 @@ export function removeThinkingProcess(text: string): string {
 }
 
 /**
+ * コードブロックマーカーを除去
+ * LFM2モデルがコードブロック形式で応答を返す場合があるため
+ */
+function removeCodeBlockMarkers(text: string): string {
+  if (!text) return text;
+
+  let cleaned = text.trim();
+
+  // 先頭と末尾のコードブロックマーカーを除去
+  // パターン1: ```markdown ... ``` または ``` ... ```
+  if (cleaned.startsWith('```')) {
+    // 先頭の ```markdown や ```json などの形式を除去
+    cleaned = cleaned.replace(/^```[a-z]*\n?/i, '');
+    // 末尾の ``` を除去
+    cleaned = cleaned.replace(/\n?```$/g, '');
+    cleaned = cleaned.trim();
+  }
+
+  // パターン2: 全体がコードブロックで囲まれている場合
+  // 先頭と末尾の両方に ``` がある場合
+  const codeBlockPattern = /^```[a-z]*\s*\n([\s\S]*?)\n```$/i;
+  const match = cleaned.match(codeBlockPattern);
+  if (match && match[1]) {
+    cleaned = match[1].trim();
+  }
+
+  // パターン3: 複数のコードブロックマーカーが残っている場合
+  // 先頭と末尾の ``` を再度除去（念のため）
+  cleaned = cleaned.replace(/^```+\s*/g, '');
+  cleaned = cleaned.replace(/\s*```+$/g, '');
+  cleaned = cleaned.trim();
+
+  return cleaned;
+}
+
+/**
  * レスポンス全体をクリーニング
  */
 export function cleanResponse(text: string): string {
   if (!text) return text;
 
   let cleaned = removeThinkingProcess(text);
+
+  // コードブロックマーカーを除去（LFM2モデルがコードブロック形式で返す場合がある）
+  cleaned = removeCodeBlockMarkers(cleaned);
 
   // その他の不要なタグやマーカーを除去（必要に応じて追加）
   // 例: <internal>, <system> など

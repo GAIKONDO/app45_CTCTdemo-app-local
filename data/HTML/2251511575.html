@@ -1,0 +1,3033 @@
+<html xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"><head>
+<script src="../../ecl.js"></script>
+<script src="../../iine.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>2251511575_集計方法</title>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:Order msdt:dt="string">653600.000000000</mso:Order>
+<mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
+<mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">千田　智永</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
+<mso:TemplateUrl msdt:dt="string"></mso:TemplateUrl>
+<mso:ContentTypeId msdt:dt="string">0x010100EA36518E1E21534EBFC135EB6658DFBB</mso:ContentTypeId>
+<mso:TriggerFlowInfo msdt:dt="string"></mso:TriggerFlowInfo>
+<mso:_SourceUrl msdt:dt="string"></mso:_SourceUrl>
+<mso:_SharedFileIndex msdt:dt="string"></mso:_SharedFileIndex>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head><body onLoad="init()">
+
+<DIV onclick="return _pprConsumeClick(event);" onkeypress="return false;" onkeyup="return false;" id=_pprBlockingDiv onkeydown="return false;" style="CURSOR: wait; HEIGHT: 0px; WIDTH: 0px; POSITION: absolute; LEFT: 0px; TOP: 0px"></DIV>
+<DIV id=_uixDownload class=x38 style="BEHAVIOR: url(#default#download)"></DIV>
+
+<SPAN id=_pprPageContent>
+<FORM id=DefaultFormName style="MARGIN: 0px" method=post name=DefaultFormName action=/OA_HTML/OA.jsp?page=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG&amp;language_code=JA&amp;searchType=customize&amp;fwkQBSearchTypeSource=/oracle/apps/xxcs/qalist/webui/XXCS05041501PG__QueryRN__20009&amp;_ti=1545630248&amp;retainAM=N&amp;addBreadCrumb=N&amp;oapc=7&amp;oas=2Ah0iy1LLnm_P5itG85rjw..><INPUT id=_AM_TX_ID_FIELD type=hidden value=1 name=_AM_TX_ID_FIELD><INPUT id=_FORM type=hidden value=DefaultFormName name=_FORM><SPAN id=lovHFCId><INPUT id=lovAutoClearHFInputIncidentNum type=hidden value=N name=lovAutoClearHFInputIncidentNum>
+
+<INPUT id=lovCriteriaHiddenFieldInputIncidentNum type=hidden value=InputIncidentNum name=lovCriteriaHiddenFieldInputIncidentNum><INPUT id=lovPassiveCriteriaHFInputIncidentNum type=hidden name=lovPassiveCriteriaHFInputIncidentNum><INPUT id=BASE_FORM_NAME type=hidden value=DefaultFormName name=BASE_FORM_NAME><INPUT id=lovOnClickJSHiddenFieldInputIncidentNum type=hidden name=lovOnClickJSHiddenFieldInputIncidentNum><INPUT id=lovOnClickJSExecutedHiddenFieldInputIncidentNum type=hidden value=N name=lovOnClickJSExecutedHiddenFieldInputIncidentNum><INPUT id=lovJSHiddenFieldInputIncidentNum type=hidden name=lovJSHiddenFieldInputIncidentNum></SPAN><SPAN id=PageLayoutRN>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap>
+<TABLE cellSpacing=2 cellPadding=0 width="1%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD></TR>
+<TR>
+<TD vAlign=top noWrap></TD></TR></TBODY></TABLE></TD>
+<TD style="POSITION: relative; PADDING-BOTTOM: 8px; Z-INDEX: 10" vAlign=bottom align=right>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="OA.jsp?_rc=FNDPORTALRELEASEAM&amp;_ri=0&amp;retainAM=N&amp;_ti=1545630248&amp;oapc=7&amp;menu=Y&amp;oas=wh4msqJJPTGG_VKe6CNFpg.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OALogout.jsp?menu=Y"></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center><A class=xy href="/OA_HTML/OA.jsp?page=/oracle/apps/fnd/preferences/webui/PreferencesPG&amp;retainAM=Y&amp;_ti=1545630248&amp;oapc=7&amp;menu=Y&amp;addBreadCrumb=S&amp;OAPF=Y&amp;oas=iZxk_tSpvHz8d8ckAIeRHQ.."></A></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD>
+<TD vAlign=bottom>
+
+</TD>
+<TD vAlign=bottom>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD align=center></TD></TR>
+<TR>
+<TD align=center></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD width="100%" colSpan=2>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD width="100%">
+
+</TD>
+<TD></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+<DIV>
+
+
+<DIV>
+<DIV class=x63>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H1 class=x18>サービス要求Q&amp;A時系列表示</H1></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR vAlign=top>
+<TD width="100%"></TD>
+<TD noWrap>
+<TABLE id=ButtonBarRN2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2 href="#"></A></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD>
+
+</TD></TR></TBODY></TABLE>
+
+
+<SPAN id=QATimeListHeaderRN>
+
+
+
+<TABLE id=SearchQAListHeader cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=7 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>検索条件入力</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=SearchQAContents cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=InputIncidentNum__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top noWrap>
+
+
+
+
+
+<SPAN id=InputIncidentNum__xc_0><INPUT onchange="return _LovInputVTF('InputIncidentNum',0,_getInputField(event),1,1);" onkeypress="return _submitOnEnter(event, 'DefaultFormName');" id=InputIncidentNum class=x4 value=2251511575 name=InputIncidentNum>
+
+</A></SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'SEARCHQA\',source:\'SearchButton\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'SearchButton\'});return false',this,event,true)" id=SearchButton href="#"></A></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+
+
+<SPAN id=RowSeparator>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=11></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+
+<TABLE id=QATimeListHeader1 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>サービス要求情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD><SPAN id=QATimeListContents1>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=IncidentNumber__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>サービス要求番号</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentNumber>2251511575</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=GroupName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当グループ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=GroupName>Tableauグループ</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=IncidentStatus__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=IncidentStatus>クローズ連絡待</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD width="5%">
+
+</TD>
+<TD vAlign=top>
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=Summary__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>問題要約</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Summary>集計方法</SPAN></TD></TR>
+<TR>
+<TD height=3></TD>
+<TD></TD>
+<TD></TD></TR>
+<TR id=ResourceName__xc_>
+<TD vAlign=top noWrap align=right><SPAN class=x8>担当者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=ResourceName>黒井　希 (2061643)</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=QATimeListHeader2 cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD height=17 width=20></TD></TR>
+<TR>
+<TD rowSpan=3 width=20>
+
+</TD>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD width="100%">
+<H2 class=x3w>製品情報</H2></TD></TR>
+<TR>
+<TD class=x2i></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD height=2></TD></TR>
+<TR>
+<TD>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE id=QATimeListContents2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category1Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ１</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category1Name>Tableau</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category2Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ２</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category2Name>DeskTop</SPAN></TD></TR></TBODY></TABLE></TD>
+<TD>
+
+</TD>
+<TD>
+<TABLE id=Category3Name__xc_ cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD vAlign=top noWrap align=right><SPAN class=x8>カテゴリ３</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top><SPAN id=Category3Name></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN>
+
+
+
+<SPAN id=QueryRN><SPAN id=ResultsTableRN>
+<TABLE cellSpacing=0 cellPadding=0 width="95%" border=0>
+<TBODY>
+<TR>
+<TD>
+<TABLE class=x1h border=3 cellSpacing=0 cellPadding=1 width="100%">
+<TBODY>
+<TR>
+<TH id=ResultsColumn2 class=x1r width="30%" scope=col><SPAN id=sortableHeader2 class=x24>QA情報
+
+</SPAN></TH>
+<TH id=ResultsColumn3 class="x1r x4m" scope=col><SPAN id=sortableHeader3 class=x24>内容</SPAN></TH></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:0>
+<TD id=ResultsTableRN:SpacerCell1:0>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:0 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:0 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:0 title=作成者>ZZBAT11</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:0 title=作成日>2014/04/02 17:01:36</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:0 title=作成完了日>2014/04/02 17:43:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:0 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:0 title=最終更新日>2014/04/02 17:43:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:0 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:0__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:0 title=添付>有</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:0 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:0>
+<TD id=ResultsTableRN:SpacerCell2:0>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:0 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:0 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:0 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:0><BR><PRE>【お問い合わせ内容】
+
+
+お世話になります。
+
+購入に対してクーポンの使用頻度をセグメントし【COUPON USED %_GROUP】、ユーザ数を求めたいと思っております。
+
+現状はセグメントされることなく、全てがまとまって表示される結果となっております。
+
+方法をご教授願えればと思います。
+
+よろしくお願いします。
+
+
+
+
+--------------------------------------------------------------------
+【契約番号】:
+
+【製品名】:
+【製品バージョン】:
+【Build Number】:
+【製品の言語】：
+【データソース製品およびバージョン】:
+【OSおよびバージョン】:
+
+--------------------------------------------------------------------</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:1>
+<TD id=ResultsTableRN:SpacerCell1:1>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:1 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:1 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:1 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:1 title=作成日>2014/04/02 17:14:41</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:1></SPAN><BR></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:1 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:1 title=最終更新日>2014/04/02 17:14:41</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:1 title=ステータス>登録ミス</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:1__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:1 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:1 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:1>
+<TD id=ResultsTableRN:SpacerCell2:1>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:1 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:1 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:1 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:1><BR><PRE>-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+    添付ファイルがあります。
+
+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+
+【お問い合わせ内容】
+
+
+お世話になります。
+
+購入に対してクーポンの使用頻度をセグメントし【COUPON USED %_GROUP】、ユーザ数を求めたいと思っております。
+
+現状はセグメントされることなく、全てがまとまって表示される結果となっております。
+
+方法をご教授願えればと思います。
+
+よろしくお願いします。
+
+
+
+
+--------------------------------------------------------------------
+【契約番号】:
+
+【製品名】:
+【製品バージョン】:
+【Build Number】:
+【製品の言語】：
+【データソース製品およびバージョン】:
+【OSおよびバージョン】:
+
+--------------------------------------------------------------------</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:2>
+<TD id=ResultsTableRN:SpacerCell1:2>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:2 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:2 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:2 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:2 title=作成日>2014/04/02 17:43:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:2 title=作成完了日>2014/04/02 17:43:19</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:2 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:2 title=最終更新日>2014/04/02 17:47:15</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:2 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:2__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:2 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:2 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:2>
+<TD id=ResultsTableRN:SpacerCell2:2>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:2 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:2 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:2 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:2><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡致します。
+
+添付のワークブック(.twbx) を確認させていただきましたが、ご質問の
+「購入に対してクーポンの使用頻度をセグメントし【COUPON USED %_GROUP】、
+ユーザ数を求めたい」のイメージがわかりかねる状況です。
+
+大変お手数ではございますが、どのような結果をイメージされていらっしゃ
+るのかを Excel などで情報を切り貼りして作成するなので、詳細にお知ら
+せいただけますでしょうか。
+
+また、ご利用の Tableau Desktop のバージョン情報についてもご連絡いただけ
+ますようお願い申し上げます。
+
+　※バージョンの確認方法
+　　  Tableau Desktop起動→
+  　  [ヘルプ]メニュー → [Tableauのバージョン情報]の画面ショット
+
+
+以上、よろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:3>
+<TD id=ResultsTableRN:SpacerCell1:3>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:3 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:3 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:3 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:3 title=作成日>2014/04/02 18:07:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:3 title=作成完了日>2014/04/02 18:07:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:3 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:3 title=最終更新日>2014/04/02 18:07:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:3 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:3__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:3 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:3 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:3>
+<TD id=ResultsTableRN:SpacerCell2:3>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:3 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:3 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:3 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:3><BR><PRE>お世話になります。
+
+バージョン情報とイメージのEXCELをお送り致します。
+
+ーーーーーーーーーーーーーーーーーーーーーーーーー
+
+【製品名】: TABLEAU DESKTOP
+
+【製品バージョン】:8.1.3
+
+【Build Number】:
+
+【製品の言語】：日本語
+
+【データソース製品およびバージョン】:
+
+【OSおよびバージョン】:Windows 8.1
+
+ーーーーーーーーーーーーーーーーーーーーーーーーー
+
+宜しくお願いします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:4>
+<TD id=ResultsTableRN:SpacerCell1:4>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:4 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:4 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:4 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:4 title=作成日>2014/04/03 09:56:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:4 title=作成完了日>2014/04/03 09:56:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:4 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:4 title=最終更新日>2014/04/03 09:57:55</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:4 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:4__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:4 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:4 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:4>
+<TD id=ResultsTableRN:SpacerCell2:4>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:4 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:4 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:4 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:4><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡をいただきましてありがとうございました。
+
+ご質問については、次の内容の認識でよろしいでしょうか。
+
+　 a) データソース(tm_order)で、実データを保有しているのは
+　　  "COUPON USED %"
+   b) "COUPON USED %" の値により、次のグループで分類したい。
+        0.1 より小さい場合には「UNDER 10%」
+        0.1 以上 0.2 より小さい場合には「OVER 10%」
+        0.2 以上 0.3 より小さい場合には「OVER 20%」
+        0.3 以上 0.4 より小さい場合には「OVER 30%」
+        0.4 以上 0.5 より小さい場合には「OVER 40%」
+        0.5 以上 0.6 より小さい場合には「OVER 50%」
+        0.6 以上 0.7 より小さい場合には「OVER 60%」
+　 c) 各グループ名と各グループが何件だったのかを表示したい。
+　 d) 全ての合計の件数も表示したい。
+
+上記内容で確認を進めさせていただきますので、当方の認識に間違い
+がある場合にはご指摘いただけますでしょうか。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:5>
+<TD id=ResultsTableRN:SpacerCell1:5>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:5 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:5 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:5 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:5 title=作成日>2014/04/03 10:49:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:5 title=作成完了日>2014/04/03 10:49:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:5 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:5 title=最終更新日>2014/04/03 10:49:42</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:5 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:5__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:5 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:5 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:5>
+<TD id=ResultsTableRN:SpacerCell2:5>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:5 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:5 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:5 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:5><BR><PRE>お世話になっております。
+
+早急なご返答ありがとうございます。
+
+ご連絡頂いた内容で概ね間違いがないのですが、下記a)のみ理解を共有させて頂ければと思います。
+
+ a) データソース(tm_order)で、実データを保有しているのは
+  "COUPON USED %"
+
+①データベース上には"COUPON USED %"は存在しておりません。
+
+②下記の数式にて"COUPON USED %"として、オーダーに対してクーポンの使用％を計算しようと思っております。
+
+ countd([coupon_id])/countd([order_no])
+
+例：１０オーダー中（order_no)、３クーポン(coupon_id）が使用されていれば、３０％のオーダーにてクーポンが使用されている。
+
+③"COUPON USED %"を１０%単位でグループ化させたのが"COUPON USED %_GROUP”となります。
+
+上記方法が正しい算出手段なのかも含め教えて頂ければと思います。
+
+b)に関しましては、ご説明のとおりとなります。
+
+c)に関しましては、ユーザー（カスタマー）単位でお客様の過去の買い物で何％の割合でクーポンを使用しているのかをグループ化したいと思っております。
+
+d)に関しましては、ご説明の通りとなります。
+
+
+宜しくお願いします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:6>
+<TD id=ResultsTableRN:SpacerCell1:6>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:6 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:6 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:6 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:6 title=作成日>2014/04/03 10:50:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:6 title=作成完了日>2014/04/03 10:50:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:6 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:6 title=最終更新日>2014/04/03 10:52:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:6 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:6__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:6 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:6 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:6>
+<TD id=ResultsTableRN:SpacerCell2:6>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:6 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:6 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:6 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:6><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡をいただきましてありがとうございました。
+
+"COUPON USED %" についは、計算式との事、承知致しました。
+ご指摘いただきましてありがとうございました。
+
+回答のご連絡につきましては、今しばらくお時間をいただけますでしょうか。
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:7>
+<TD id=ResultsTableRN:SpacerCell1:7>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:7 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:7 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:7 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:7 title=作成日>2014/04/03 13:12:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:7 title=作成完了日>2014/04/03 13:50:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:7 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:7 title=最終更新日>2014/04/03 13:50:21</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:7 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:7__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:7 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:7 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:7>
+<TD id=ResultsTableRN:SpacerCell2:7>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:7 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:7 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:7 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:7><BR><PRE>●検証
+
+
+a) "COUPON USED %" について
+
+　　　Callerのやりたい事：オーダーに対してクーポンの使用％を計算
+　　　設定されている式： countd([coupon_id])/countd([order_no])
+
+　　　→単なる式じゃないと割り合いの計算はできないのでは？
+
+　　　　◎　[coupon_id]/[order_no]
+
+
+b) "COUPON USED %" の値により、次のグループで分類したい。
+
+　　　Callerのやりたい事：
+
+        0.1 より小さい場合には「UNDER 10%」
+        0.1 以上 0.2 より小さい場合には「OVER 10%」
+        0.2 以上 0.3 より小さい場合には「OVER 20%」
+        0.3 以上 0.4 より小さい場合には「OVER 30%」
+        0.4 以上 0.5 より小さい場合には「OVER 40%」
+        0.5 以上 0.6 より小さい場合には「OVER 50%」
+        0.6 以上 0.7 より小さい場合には「OVER 60%」
+
+　　　設定されている式：
+
+　　　　IF [COUPON USED %] &lt; 0.1 THEN "UNDER 10%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.2 THEN "OVER 10%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.3 THEN "OVER 20%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.4 THEN "OVER 30%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.5 THEN "OVER 40%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.6 THEN "OVER 50%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.7 THEN "OVER 60%"
+　　　　ELSE  ""  END
+
+
+　　　→式  [coupon_id]/[order_no] の値をみたところ
+　　　　0.0047 - 0.0058 になっている。
+　　　　これだと、全部 "" になっちゃう。
+
+　　　　◎式の変更が必要　
+
+　　　　　　例：　0.005 より小さい場合には "OVER 0.004"
+                  0.005 以上の場合には "OVER 0.005"
+
+               IF [COUPON USED % (コピー)] &lt; 0.005
+ 　　　　　　　THEN 'OVER 0.004'
+　　　　　　　 ELSE 'OVER 0.005'
+　　　　　　　 END
+
+c) 各グループ名と各グループが何件だったのかを表示したい。
+
+     ・ b) で修正した "COUPON USED %_GROUP" をディメンションに変更し、シートの行にドラッグ&amp;ドロップ
+　　 ・メジャーの"レコード数" を "マーク"枠の"テキスト"ボタンの上にドラッグ&amp;ドロップ
+
+d) 全ての合計の件数も表示したい。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:8>
+<TD id=ResultsTableRN:SpacerCell1:8>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:8 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:8 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:8 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:8 title=作成日>2014/04/03 13:50:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:8 title=作成完了日>2014/04/03 13:50:39</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:8 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:8 title=最終更新日>2014/04/03 14:03:49</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:8 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:8__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:8 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:8 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:8>
+<TD id=ResultsTableRN:SpacerCell2:8>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:8 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:8 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:8 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:8><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡致します。
+
+お時間をいただきましてありがとうございました。
+ご質問内容について回答致します。
+
+
+a) [COUPON USED %] について
+
+　 [COUPON USED %] については、オーダーに対してクーポンの使用 % を
+　 計算したいとの事でした。
+　 GLABO_140420.twbx 内の式では、割合の計算にはならないように考え
+　 ます。
+　
+　　　設定されている式： countd([coupon_id])/countd([order_no])
+
+      ※countd()は、グループ内のアイテム数を返す関数です。
+　　　　使用例については次のナレッジを参考にしてください。
+　　　　http://kb.tableausoftware.com/articles/knowledgebase/getting-total-count-distinct
+   
+
+　 ご連絡いただきました例から考えますと、単純に次の式で割合を計算
+　 されては如何でしょうか。
+
+　　&gt; 例：１０オーダー中（order_no)、３クーポン(coupon_id）が使用
+    &gt;     されていれば、３０％のオーダーにてクーポンが使用されている。
+
+　　[coupon_id]/[order_no]
+
+
+b) "COUPON USED %" の値により、表示対象項目を分類したい。
+
+　　　設定されている式：
+
+　　　　IF [COUPON USED %] &lt; 0.1 THEN "UNDER 10%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.2 THEN "OVER 10%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.3 THEN "OVER 20%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.4 THEN "OVER 30%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.5 THEN "OVER 40%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.6 THEN "OVER 50%"
+　　　　ELSEIF [COUPON USED %] &lt; 0.7 THEN "OVER 60%"
+　　　　ELSE  ""  END
+
+
+　　[coupon_id]/[order_no] の結果の値を GLABO_140420.twbx で
+　　確認したところ、値の範囲は次のようになるようです。
+
+　　　　0.0047 - 0.0058 
+
+　　計算結果にあわせて、式の &lt; の右側部分を変更する必要がある
+　　ように思われます。
+
+　　　　例：　GLABO_140420.twbx において
+
+　　　　　0.005 より小さい場合には "OVER 0.004"
+          0.005 以上の場合には "OVER 0.005"
+
+               IF [COUPON USED %] &lt; 0.005
+ 　　　　　　　THEN 'OVER 0.004'
+　　　　　　　 ELSE 'OVER 0.005'
+　　　　　　　 END
+
+
+c) 各グループ名と各グループが何件だったのかを表示したい。
+
+    C-1.「COUPON USED %_GROUP」の値（グループ名）を表示したい
+　　　
+　　　　  　[COUPON USED %_GROUP] をディメンションに変更し、シートの行に
+   　　  　 ドラッグ&amp;ドロップ
+　　
+    C-2. 「COUPON USED %_GROUP」の各項目の件数を表示したい
+
+　　　　　　メジャーの[レコード数] を "マーク"枠の"テキスト"ボタンの上に
+　　　　　　ドラッグ&amp;ドロップ
+
+
+d) 全ての合計の件数も表示したい。
+　　
+　　　メニューより、 "分析" &gt; "合計" &gt; "列の総計を表示"
+
+　　総計については次のマニュルもご参照ください。
+　　http://onlinehelp.tableausoftware.com/current/pro/online/ja-jp/help.htm#calculations_totals_grandtotal_turnon.html
+
+
+上記、それぞれについて、ご確認いただけますでしょうか。
+
+
+※　a) について [order_no] を注文数、[coupon_id] を使用数としての
+　　回答とさせていただきましたが、当方の認識が違っている場合には、
+　　割合に対する各項目の説明なども含めてもう少し詳細にご連絡を
+　　いただけますと幸いです。
+
+
+以上、よろしくお願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:9>
+<TD id=ResultsTableRN:SpacerCell1:9>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:9 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:9 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:9 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:9 title=作成日>2014/04/03 15:14:26</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:9 title=作成完了日>2014/04/03 16:45:43</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:9 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:9 title=最終更新日>2014/04/03 16:45:43</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:9 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:9__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:9 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:9 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:9>
+<TD id=ResultsTableRN:SpacerCell2:9>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:9 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:9 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:9 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:9><BR><PRE>お世話になります。
+
+下記が項目の意味となります。
+
+[order_no] =オーダーナンバー
+
+[coupon_id]=クーポンアイディ
+
+それぞれ、連番で発行されるものとなっています。
+
+データベースは１行１オーダーとなっています。
+
+ですので、ご連絡頂きました方法ですと単純にそれぞれ連番で発行された番号を数値として割っている為、下記範囲の結果になっていると思われます。
+
+0.0047 - 0.0058
+
+お客様の中には１回の購入のみで、その際にクーポンを使われている方もいるので最大ですと100%という値も必ず存在する状況です。
+
+同じく１回のみの購入で0%という値も存在する為、実際の幅は0%-100%となると思います。
+
+再度ご確認頂けますでしょうか？
+
+宜しくお願いします。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:10>
+<TD id=ResultsTableRN:SpacerCell1:10>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:10 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:10 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:10 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:10 title=作成日>2014/04/03 15:23:45</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:10 title=作成完了日>2014/04/03 16:46:02</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:10 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:10 title=最終更新日>2014/04/03 16:48:56</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:10 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:10__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:10 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:10 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:10>
+<TD id=ResultsTableRN:SpacerCell2:10>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:10 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:10 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:10 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:10><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡をいただきましてありがとうございました。
+
+また、認識に違いがあるとの事、大変失礼いたしました。
+
+これまでにお知らせいただいた情報から、次のように認識致しました。
+
+　a) ソースデータ(trn_order) に実在する値
+
+　　　・[user_id]  　：お客様毎のユニークな番号
+　　　・[order_no] 　：注文番号
+　　　・[coupon_id]  ：クーポン番号
+
+　　[user_id] でグループ化すると次のような出力値になりました。
+　　※4ユーザ分のみ抜粋
+
+   ●表A（本メールでの仮の呼び名）
+　　user_id     order_no    coupon_id
+    ----------  ----------  ----------	
+    2090000012  2140507810  12046436
+    2090000018  2140405869  12225038
+                2140705773  12388501
+                2141005564  12380206
+                2141207194  NULL
+                2141400461  12486702
+    2090000114  2140604089  NULL
+    2090000136  2140301239  NULL
+                2140305929  NULL
+                2140409262  12229413
+                2140901988  NULL  
+
+    この場合、各ユーザのオーダにクーポンが含まれる（紐づいている？）
+  割合は次になります。
+
+　 ●表B（本メールでの仮の呼び名）
+
+    2090000012： 1/1   100%  
+    2090000018:  4/5    80%  
+    2090000114:  0/1     0%
+    2090000136:  1/4    25%
+
+お送りいただきました ブック1.xlsx は上記「表B」の % をベースとした
+出力結果を出したい。との状況でしょうか。
+
+この場合、 [user_id] をディメンションとする結果より「表B」のような
+別表をソースに作成いただき、それを元に ブック1.xlsx のような結果を
+出す事は可能と考えます。
+「表B」のような別表をソースに持たずにお客様のイメージする出力結果を
+出す方法につきましては、実現は難しいものと考えます。
+念の為に、実現の有無をメーカに確認させていただきますので、お時間を
+いただけますでしょうか。
+
+お時間を頂戴いたしまして誠に恐縮ではございますが、どうぞよろしく
+お願い致します。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:11>
+<TD id=ResultsTableRN:SpacerCell1:11>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:11 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:11 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:11 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:11 title=作成日>2014/04/03 16:41:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:11></SPAN><BR></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:11 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:11 title=最終更新日>2014/04/03 16:43:31</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:11 title=ステータス>作成中</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:11__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:11 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:11 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:11>
+<TD id=ResultsTableRN:SpacerCell2:11>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:11 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:11 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:11 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:11><BR><PRE>
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:12>
+<TD id=ResultsTableRN:SpacerCell1:12>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:12 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:12 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:12 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:12 title=作成日>2014/04/03 17:05:35</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:12 title=作成完了日>2014/04/03 17:05:35</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:12 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:12 title=最終更新日>2014/04/03 17:05:35</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:12 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:12__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:12 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:12 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:12>
+<TD id=ResultsTableRN:SpacerCell2:12>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:12 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:12 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:12 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:12><BR><PRE>お世話になっております。
+
+今回ご連絡頂きました内容で、間違い御座いません。
+
+同様の方法で算出したいデータが多数ある状況ですので、全てに対して毎回データベースを変更するということは現状は難しい状況ですので、算出方法があれば是非教えて頂ければと思います。
+
+メーカー回答が御座いましたら、ご連絡を頂ければと思います。
+
+宜しくお願いします。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:13>
+<TD id=ResultsTableRN:SpacerCell1:13>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:13 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:13 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:13 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:13 title=作成日>2014/04/04 19:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:13 title=作成完了日>2014/04/04 19:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:13 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:13 title=最終更新日>2014/04/04 19:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:13 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:13__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:13 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:13 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:13>
+<TD id=ResultsTableRN:SpacerCell2:13>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:13 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:13 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:13 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:13><BR><PRE>Hello, 
+
+Our customer's scenario is: 
+
+1. About customer's data 
+
+Source data : tm_order 
+- columns 
+[user_id] ... Number of customer 
+[order_no] ... Number of oder sheet 
+[coupon_id] ... Number of cupon 
+
+*data sample* 
+　　user_id order_no coupon_id 
+---------- ---------- ---------- 
+2090000012 2140507810 12046436 
+2090000018 2140405869 12225038 
+2140705773 12388501 
+2141005564 12380206 
+2141207194 NULL 
+2141400461 12486702 
+2090000114 2140604089 NULL 
+2090000136 2140301239 NULL 
+2140305929 NULL 
+2140409262 12229413 
+2140901988 NULL 
+
+
+2. Customer needs rate of coupon of orders group by user_id. 
+
+2-1. Create "Calculated Field" 
+
+Name: [COUPON USED %] 
+Formula: countd([coupon_id])/countd([order_no]) 
+
+2-2. [user_id] and [COUPON USED %] are drag and drop to "Rows" on sheet. 
+
+user_id COUPON USED % 
+---------- ------------- 
+2090000012 1 
+2090000018 0.8 
+2090000114 0 
+2090000136 0.4 
+
+
+3. Finally, Customer needs the output of the image below. 
+
+group count of users 
+--------- ------------- 
+UNDER 10% 1 
+OVER 10% 0 
+: 
+OVER 40% 1 
+: 
+OVER 70% 1 
+========== ============== 
+TOTAL 4 
+========== ============== 
+
+3-1. Create "Calculated Field" 
+
+Name: [COUPON USED %_GROUP] 
+Formula: IF [COUPON USED %] &lt; 0.1 THEN "UNDER 10%" 
+ELSEIF [COUPON USED %] &lt; 0.2 THEN "OVER 10%" 
+ELSEIF [COUPON USED %] &lt; 0.3 THEN "OVER 20%" 
+ELSEIF [COUPON USED %] &lt; 0.4 THEN "OVER 30%" 
+ELSEIF [COUPON USED %] &lt; 0.5 THEN "OVER 40%" 
+ELSEIF [COUPON USED %] &lt; 0.6 THEN "OVER 50%" 
+ELSEIF [COUPON USED %] &lt; 0.7 THEN "OVER 60%" 
+ELSE "" END 
+
+Customer tried change to "Dimensions" for [COUPON USED %_GROUP]. 
+But could not. 
+
+
+
+&lt;&lt;Question&gt;&gt; 
+
+Please tell me. 
+How do I do for I get our customer request image? 
+I will upload work book to your site. 
+
+Regards,</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:14>
+<TD id=ResultsTableRN:SpacerCell1:14>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:14 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:14 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:14 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:14 title=作成日>2014/04/10 15:48:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:14 title=作成完了日>2014/04/10 15:48:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:14 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:14 title=最終更新日>2014/04/10 15:50:08</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:14 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:14__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:14 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:14 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:14>
+<TD id=ResultsTableRN:SpacerCell2:14>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:14 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:14 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:14 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:14><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡致します。
+
+お時間を頂戴いたしておりまして大変申し訳ございません。
+メーカからの回答がまだの状況です。
+回答がまいりましたら直ちにご連絡させていただきますので
+引き続きお待ちいただけますようお願い申し上げます。
+
+以上、よろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:15>
+<TD id=ResultsTableRN:SpacerCell1:15>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:15 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:15 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:15 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:15 title=作成日>2014/04/10 16:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:15 title=作成完了日>2014/04/10 16:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:15 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:15 title=最終更新日>2014/04/10 16:01:38</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:15 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:15__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:15 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:15 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:15>
+<TD id=ResultsTableRN:SpacerCell2:15>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:15 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:15 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:15 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:15><BR><PRE>承知致しました。
+
+引続き宜しくお願いします。
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:16>
+<TD id=ResultsTableRN:SpacerCell1:16>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:16 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:16 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:16 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:16 title=作成日>2014/04/15 09:06:30</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:16 title=作成完了日>2014/04/15 09:06:49</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:16 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:16 title=最終更新日>2014/04/15 09:06:49</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:16 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:16__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:16 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:16 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:16>
+<TD id=ResultsTableRN:SpacerCell2:16>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:16 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:16 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:16 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:16><BR><PRE>Hello,
+
+Your case #00648729 has been updated. The new comment is:
+
+Hi nozomi, I am assisting Jesse with this case.
+
+It will not be possible to count user_id within the "COUPON USED %_GROUP" field because the field is a discrete aggregate.
+
+Discrete aggregate fields are not available to address in Table Calculations.
+
+The most dynamic way to create this group would be to calculate the groups in the data source as a new dimension. Otherwise, it is possible to use a manual group in addressing and partitioning.
+
+In the "Manual Groups" field, I have counted the number of user_id's within each group by manually selecting all of the user id's contained in each group and selecting the "Group" option in Tableau Desktop. The reason that this method is not dynamic is that every time a new user_id is added to the data, it will need to be added to the respective group manually in Tableau Desktop, it will not automatically fall in the relevant group.
+
+I then used a simple "Size()" calculation to count the number of user_id's within each manual Coupon Used % Group category. The result of this is on the "Manual Groups" worksheet.
+
+Again, I would not recommend using the manual workaround if you plan on adding one or more user ids in the future. I would recommend calculating the field on the underlying database to ensure Tableau Desktop can reference the discrete dimension when configuring Addressing and Partitioning.
+
+That being said, I am also going to add you to the existing feature request for the ability to use discrete aggregate calculated fields in addressing and partitioning.
+
+Given the information above, I am going to move this case into a closed status.
+
+For additional information on your support case, or to create or view a separate case, please visit: http://customer.tableausoftware.com/
+
+Please find your case summary below. To update this case via email, please reply to this message.
+
+Sincerely,
+Ain  
+Tech Support
+Tableau Software
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:17>
+<TD id=ResultsTableRN:SpacerCell1:17>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:17 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:17 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:17 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:17 title=作成日>2014/04/16 20:01:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:17></SPAN><BR></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:17 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:17 title=最終更新日>2014/04/16 20:01:57</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:17 title=ステータス>作成中</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:17__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:17 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:17 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:17>
+<TD id=ResultsTableRN:SpacerCell2:17>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:17 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:17 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:17 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:17><BR><PRE>お世話になっております。
+お時間をいただきまして、ありがとうございました。
+SR:2251511575 について、メーカより回答がございましたので、ご連絡致します。
+
+まず、結論から申し上げますとご希望の操作を簡単に実現する方法は
+無いとの事でした。
+
+「どうしても」という場合には手動でグループを作成した上で表示上
+の実現は可能になるようです。
+
+ただし、今回のお問い合せの場合ですと user_id の件数(101,534)を
+全て手動でグループにわけていく必要がございます。
+
+　●グループ作成のイメージ
+
+　　　グループ名  user_id
+　　　----------  --------
+      Under 10%   2090000114
+                  2090000155
+                  2090000163
+                   :
+                  2100086684
+ 
+      Over 10%    2090005145
+                  2090006170
+                  2090007936
+                   :
+                  2100078775
+
+      Over 20%    2090000304
+                  2090001223
+                  2090001894
+         :         :
+
+
+手動で作成するグループには、条件にあう user_id を自動でグループ
+にまとめる方法は無い為、手動で1個ずつ該当のグループに選んでいく
+必要がございます。
+
+作成したグループはディメンションとなるので、列フィールドで
+グループ名の表示を行う事が可能です。
+
+　●出力イメージ
+
+　　　グループ名
+　　　----------  -----
+　　　Under 10%     Abc
+      Over 10%      Abc
+      Over 20%      Abc
+      Over 30%      Abc
+       :
+
+このグループに対して、user_id をマーク枠の テキストボンタン上に
+ドラッグ＆ドロップし、マーク枠に表示される user_id のメニューより
+"メジャー &gt; カウント(個別)" を選ぶと、グループ毎の人数が集計され
+ご希望に近い出力になります。
+
+　●出力イメージ
+
+　　　グループ名
+　　　----------  ------
+　　　Under 10%   34,155
+      Over 10%       602
+      Over 20%     1,513
+      Over 30%     1,683
+       :            
+
+
+ただし、ソースデータ側が更新され、各ユーザの割合や user_id の数に
+に変動が発生しても作成したグループは動的に変化しません。
+お客様が変更を都度手動で作業していく必要がございます。
+
+この為、上記操作は現実的ではないのでは？ と考えます。
+
+Tableau Desktop 側での対応だけではご希望の処理の実現は難しい為
+4/3 にご連絡いたしましたように 表B にようなかたちのようなものを
+データソース側で準備する、またはデータソースが RDBMS タイプで
+あればカスタムSQL を使うなどでグループ化した形で Tableau 側に
+データを読み込ませる方法などを DB 管理者様にご相談いただく事を
+メーカでも推奨するとの事でした。
+
+ 
+念の為にグループ作成に関する参考情報をお知らせしておきます。
+
+●Use Groups to Create Categories
+http://kb.tableausoftware.com/articles/knowledgebase/use-ad-hoc-groups-categorize
+
+●Creating Groups
+http://onlinehelp.tableausoftware.com/v6.1/public/online/en-us/i1405380.html
+※v8も同様です
+
+●Tableau社 オンデマンドトレーニング
+　　Intro &gt; 分析
+http://www.tableausoftware.com/ja-jp/learn/training
+
+以上、よろしくお願い致します。
+
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:18>
+<TD id=ResultsTableRN:SpacerCell1:18>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:18 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:18 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:18 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:18 title=作成日>2014/04/17 10:26:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:18 title=作成完了日>2014/04/17 10:26:03</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:18 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:18 title=最終更新日>2014/04/17 10:28:01</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:18 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:18__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:18 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:18 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:18>
+<TD id=ResultsTableRN:SpacerCell2:18>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:18 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:18 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:18 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:18><BR><PRE>お世話になっております。
+お時間をいただきまして、ありがとうございました。
+SR:2251511575 について、メーカより回答がございましたので、ご連絡致します。
+
+まず、結論から申し上げますとご希望の操作を簡単に実現する方法は無いとの事
+でした。
+
+どうしても、という場合には手動でグループを作成した上で表示上の実現は可能
+になるようです。
+
+ただし、今回のお問い合せの場合ですと user_id の件数(51,350)を全て手動で
+グループにわけていく必要がございます。
+例えば、user_id 2090000012 は 100% なので "Over 80%" のグループに追加、
+user_id 2090000136 は 40% なので、"Over 40%" のグループに追加。という
+感じです。
+
+
+　●グループ作成のイメージ
+　　(お客様のデータの計算結果に合致しているわけではありません。
+　　 あくまでもイメージです）
+
+　　　グループ名  user_id
+　　　----------  --------
+      Under 10%   2090000114
+                  2090000155
+                  2090000163
+                   :
+                  2100086684
+ 
+      Over 10%    2090005145
+                  2090006170
+                  2090007936
+                   :
+                  2100078775
+
+      Over 20%    2090000304
+                  2090001223
+                  2090001894
+         :         :
+
+
+手動で作成するグループには、条件にあう user_id を自動でグループにまと
+める方法は無い為、手動で1個ずつ該当のグループに選んでいく必要がござい
+ます。
+
+作成したグループはディメンションとなるので、列フィールドでグループ名
+の表示を行う事が可能です。
+
+　●出力イメージ
+
+　　　グループ名
+　　　----------  -----
+　　　Under 10%     Abc
+      Over 10%      Abc
+      Over 20%      Abc
+      Over 30%      Abc
+       :
+
+このグループに対して、user_id をマーク枠の テキストボンタン上に
+ドラッグ＆ドロップし、マーク枠に表示される user_id のメニューより
+"メジャー &gt; カウント(個別)" を選ぶと、グループ毎の人数が集計され
+ご希望に近い出力になります。
+
+　●出力イメージ
+　　(お客様のデータの計算結果に合致しているわけではありません。
+　　 あくまでもイメージです）
+
+　　　グループ名
+　　　----------  ------
+　　　Under 10%   24,155
+      Over 10%       602
+      Over 20%     1,513
+      Over 30%     1,683
+       :            
+
+
+ただし、データソース側が更新され、各ユーザの割合や user_id の数に
+に変動が発生しても作成したグループは動的に変化しません。
+お客様が変更を都度手動で作業していく必要がございます。
+
+この為、上記操作は現実的ではないのでは？ と考えます。
+
+Tableau Desktop 側での対応だけではご希望の処理の実現は難しい為、4/3
+にご連絡いたしましたように 表B にようなかたちのようなものをデータ
+ソース側で準備する、またはデータソースがデータベース製品であれば、
+カスタムSQL を使うなどでグループ化した形で Tableau 側にデータを読み
+込ませる方法などをデータベース製品管理者様にご相談いただく事をメーカ
+でも推奨するとの事でした。
+
+ 
+念の為にグループ作成に関する参考情報をお知らせしておきます。
+
+●Use Groups to Create Categories
+http://kb.tableausoftware.com/articles/knowledgebase/use-ad-hoc-groups-categorize
+
+●グループの作成
+http://onlinehelp.tableausoftware.com/current/pro/online/ja-jp/help.htm#sortgroup_groups_creating.html%3FTocPath%3D%E3%83%87%E3%83%BC%E3%82%BF%20%E3%83%93%E3%83%A5%E3%83%BC%E3%81%AE%E6%A7%8B%E7%AF%89%7C%E4%B8%A6%E3%81%B9%E6%9B%BF%E3%81%88%E3%80%81%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E5%8C%96%E3%80%81%E3%82%BB%E3%83%83%E3%83%88%7C%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%7C_____1
+
+●Tableau社 オンデマンドトレーニング
+　　Intro &gt; 分析
+http://www.tableausoftware.com/ja-jp/learn/training
+
+以上、よろしくお願い致します。</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:19>
+<TD id=ResultsTableRN:SpacerCell1:19>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:19 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:19 title=タイプ>質問(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:19 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:19 title=作成日>2014/04/17 11:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:19 title=作成完了日>2014/04/17 11:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:19 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:19 title=最終更新日>2014/04/17 11:21:23</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:19 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:19__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:19 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:19 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:19>
+<TD id=ResultsTableRN:SpacerCell2:19>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:19 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:19 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:19 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:19><BR><PRE>お世話になっております。
+
+ご確認ありがとうございます。
+
+カスタムSQLはまだ使用していないので、もう少し自身でも試してみます。
+
+宜しくお願いします。
+
+
+島田
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:20>
+<TD id=ResultsTableRN:SpacerCell1:20>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:20 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:20 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:20 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:20 title=作成日>2014/04/24 09:26:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:20 title=作成完了日>2014/04/24 09:26:22</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:20 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:20 title=最終更新日>2014/04/24 09:28:04</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:20 title=ステータス>メール送信済</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:20__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:20 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:20 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:20>
+<TD id=ResultsTableRN:SpacerCell2:20>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:20 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:20 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:20 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:20><BR><PRE>お世話になっております。
+SR:2251511575 について、ご連絡致します。
+
+本件、その後の状況は如何でしょうか。
+本ケースについてのご質問が他にないようでしたら、クローズさせていただき
+たく存じますがよろしいでしょうか。
+
+お忙しいところ誠に恐縮ですが、ご連絡お待ちしております。
+
+なお、本日より10営業日以内にご連絡頂けなかった場合は、誠に勝手ながら本件
+は一旦クローズとさせていただきますのでご了承いただければと存じます。
+
+# 一旦クローズとなりましても、本 SR 番号を添えていただければ
+# 内容を引き継いで対応させていただきます。
+
+
+以上、よろしくお願い申し上げます。
+</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR>
+<TR>
+<TD class="x1l x50">
+<TABLE id=ResultsTableRN:SpacerRN1:21 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow1:21>
+<TD id=ResultsTableRN:SpacerCell1:21>
+
+</TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:QAListRN:21 cellSpacing=0 cellPadding=0 width="75%" border=0>
+<TBODY>
+<TR>
+<TD width=20>
+
+</TD>
+<TD vAlign=top width="100%">
+<TABLE cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:Type:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>タイプ</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Type:21 title=タイプ>回答(顧客)</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreatedBy:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreatedBy:21 title=作成者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:CreationDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CreationDate:21 title=作成日>2014/04/24 09:39:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:CompletionDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>作成完了日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:CompletionDate:21 title=作成完了日>2014/04/24 09:39:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdatedBy:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新者</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdatedBy:21 title=最終更新者>Z2061654</SPAN></TD></TR>
+<TR id=ResultsTableRN:LastUpdateDate:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>最終更新日</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:LastUpdateDate:21 title=最終更新日>2014/04/24 09:39:27</SPAN></TD></TR>
+<TR id=ResultsTableRN:Status:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>ステータス</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Status:21 title=ステータス>作成完了</SPAN></TD></TR>
+<TR id=ResultsTableRN:Attached:21__xc_>
+<TD vAlign=top width="25%" noWrap align=right><SPAN class=x8>添付</SPAN></TD>
+<TD width=12>
+
+</TD>
+<TD vAlign=top width="75%"><SPAN id=ResultsTableRN:Attached:21 title=添付>無</SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+
+<TABLE id=ResultsTableRN:SpacerRN2:21 cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR id=ResultsTableRN:SpacerRow2:21>
+<TD id=ResultsTableRN:SpacerCell2:21>
+
+</TD></TR></TBODY></TABLE></TD>
+<TD class="x1l x50" noWrap>
+<TABLE id=ResultsTableRN:ContentsRN:21 cellSpacing=0 cellPadding=0 align=left border=0>
+<TBODY>
+<TR id=ResultsTableRN:ContentsRow:21 align=left vAlign=top>
+<TD id=ResultsTableRN:ContentsCell:21 vAlign=top align=left><SPAN id=ResultsTableRN:ContentsFormattedTxt:21><BR><PRE>[SR概要]
+
+　　集計方法
+
+[環境情報]
+
+
+【製品名】: TABLEAU DESKTOP
+【製品バージョン】:8.1.3
+
+[質問]
+
+　購入に対してクーポンの使用頻度をセグメントし【COUPON USED %_GROUP】、ユーザ数
+　を求めたい
+
+　a) ソースデータ(trn_order) に実在する値
+
+　　　・[user_id]  　：お客様毎のユニークな番号
+　　　・[order_no] 　：注文番号
+　　　・[coupon_id]  ：クーポン番号
+
+　　[user_id] でグループ化した出力値
+
+   　●表A（本メールでの仮の呼び名）
+　　　user_id     order_no    coupon_id
+   　 ----------  ----------  ----------	
+  　  2090000012  2140507810  12046436
+  　  2090000018  2140405869  12225038
+  　              2140705773  12388501
+　                2141005564  12380206
+ 　               2141207194  NULL
+　                2141400461  12486702
+ 　   2090000114  2140604089  NULL
+　　   2090000136  2140301239  NULL
+ 　               2140305929  NULL
+ 　               2140409262  12229413
+ 　               2140901988  NULL  
+
+    各ユーザのオーダにクーポンが含まれる（紐づいている？）割合
+
+　　 ●表B（本メールでの仮の呼び名）
+
+　    2090000012： 1/1   100%  
+ 　   2090000018:  4/5    80%  
+ 　   2090000114:  0/1     0%
+ 　   2090000136:  1/4    25%
+
+
+　　出力したいイメージ
+
+　　　group      count of users
+　    ---------  -------------
+　    UNDER 10%  1 
+　    OVER  10%  0
+　     :
+　    OVER  40%  1
+ 　    :
+  　  OVER  70%  1
+  　  ========== ==============
+  　  TOTAL      4
+  　  ========== ============== 
+
+[回答]
+　
+　　(プロセス)
+
+　　　-検証
+　　　-メーカエスカレ
+　　　　・Case# 00648729
+
+　　(回答)
+
+      ・ご希望の操作を簡単に実現する方法は無い
+　　　・どうしても、という場合には手動でグループを作成した上で表示上の実現は可能
+
+　　　　今回の場合だと user_id の件数(51,350)を全て手動でグループにわけていく必要
+　　　　がある。
+
+　　　　●グループ作成のイメージ
+　　　　　(お客様のデータの計算結果に合致しているわけではありません。
+　　　　　 あくまでもイメージです）
+
+　　　　　　グループ名  user_id
+　　　　　　----------  --------
+　　　      Under 10%   2090000114
+    　　　              2090000155
+   　　　               2090000163
+            　　　       :
+            　　　      2100086684
+ 
+    　　　  Over 10%    2090005145
+       　　　           2090006170
+          　　　        2090007936
+          　　　         :
+          　　　        2100078775
+
+  　　　    Over 20%    2090000304
+  　　　                2090001223
+  　　　                2090001894
+  　　　       :         :
+
+
+　　手動で作成するグループには、条件にあう user_id を自動でグループにまと
+　　める方法は無い為、手動で1個ずつ該当のグループに選んでいく必要がある。
+
+　　作成したグループはディメンションとなるので、列フィールドでグループ名
+　　の表示を行う事が可能。
+
+　　　　●出力イメージ
+
+　　　　　　グループ名
+　　　　　　----------  -----
+　　　　　　Under 10%     Abc
+ 　　　     Over 10%      Abc
+   　　　   Over 20%      Abc
+     　　　 Over 30%      Abc
+       　　　:
+
+　　　このグループに対して、user_id をマーク枠の テキストボンタン上に
+　　　ドラッグ＆ドロップし、マーク枠に表示される user_id のメニューより
+　　　"メジャー &gt; カウント(個別)" を選ぶと、グループ毎の人数が集計され
+　　　ご希望に近い出力にる。
+
+　　　　●出力イメージ
+　　　　(お客様のデータの計算結果に合致しているわけではありません。
+　　　　 あくまでもイメージです）
+
+　　　　　　グループ名
+　　　　　　----------  ------
+　　　　　　Under 10%   24,155
+     　　　 Over 10%       602
+      　　　Over 20%     1,513
+   　　　   Over 30%     1,683
+   　　　    :            
+
+
+　　　ただし、データソース側が更新され、各ユーザの割合や user_id の数に
+　　　に変動が発生しても作成したグループは動的に変化しない。
+　　　変更を都度手動で作業していく必要がある。
+
+
+
+　Tableau Desktop 側での対応だけではご希望の処理の実現は難しい為、 表B の
+　ようなかたちのものをデータソース側で準備する、またはデータソースがデータ
+　ベース製品であれば、カスタムSQL を使うなどでグループ化した形で Tableau 
+　側にデータを読み込ませる方法などをデータベース製品管理者様にご相談いただ
+　く事をメーカでも推奨するとの事。
+
+ 
+　　念の為にグループ作成に関する参考情報を案内
+
+　　●Use Groups to Create Categories
+　　http://kb.tableausoftware.com/articles/knowledgebase/use-ad-hoc-groups-categorize
+
+　　●グループの作成
+　　http://onlinehelp.tableausoftware.com/current/pro/online/ja-jp/help.htm#sortgroup_groups_creating.html%3FTocPath%3D%E3%83%87%E3%83%BC%E3%82%BF%20%E3%83%93%E3%83%A5%E3%83%BC%E3%81%AE%E6%A7%8B%E7%AF%89%7C%E4%B8%A6%E3%81%B9%E6%9B%BF%E3%81%88%E3%80%81%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E5%8C%96%E3%80%81%E3%82%BB%E3%83%83%E3%83%88%7C%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%7C_____1
+
+　　●Tableau社 オンデマンドトレーニング
+　　　　Intro &gt; 分析
+　　http://www.tableausoftware.com/ja-jp/learn/training</PRE></SPAN></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></SPAN><SPAN id=ResultsTableRN-hv></SPAN></SPAN></DIV>
+
+<DIV>
+<DIV>
+
+</DIV>
+<DIV class=x2i>
+
+</DIV>
+<DIV>
+
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD noWrap></TD>
+<TD width="100%" align=right>
+<TABLE id=ButtonBarRN2_uixr cellSpacing=0 cellPadding=0 border=0>
+<TBODY>
+<TR>
+<TD>
+
+</TD>
+<TD><A onclick="return _chain('submitForm(\'DefaultFormName\',1,{\'evtSrcRowIdx\':\'\',\'evtSrcRowId\':\'\',event:\'MAKECSV\',source:\'CsvOutput2\'});return false;','submitForm(\'DefaultFormName\',1,{\'_FORM_SUBMIT_BUTTON\':\'CsvOutput2\'});return false',this,event,true)" id=CsvOutput2_uixr href="#"></A></TD></TR></TBODY></TABLE></TD>
+<TD></TD></TR>
+<TR>
+<TD colSpan=3>
+
+</TD></TR></TBODY></TABLE></DIV>
+</DIV>
+<TABLE cellSpacing=0 cellPadding=0 align=center border=0>
+<TBODY>
+<TR>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD>
+<TD class=x4></TD>
+<TD></TD></TR></TBODY></TABLE>
+<TABLE cellSpacing=0 cellPadding=0 width="100%" border=0>
+<TBODY>
+<TR>
+<TD>
+<DIV class=xv><SPAN id=N51>Copyright 2006 ITOCHU Techno-Solutions Corporation.</SPAN></DIV>
+<DIV class=xx></DIV></TD>
+<TD class=xw></TD></TR></TBODY></TABLE></SPAN><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$unvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_SearchButton_SEARCHQA$$serverUnvalidated><INPUT id=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_SearchButton_SEARCHQA$$processFormDataCalled><INPUT id=SearchButton$$unvalidated type=hidden value=false name=SearchButton$$unvalidated><INPUT id=SearchButton$$serverUnvalidated type=hidden value=false name=SearchButton$$serverUnvalidated><INPUT id=SearchButton$$processFormDataCalled type=hidden value=true name=SearchButton$$processFormDataCalled><INPUT id=ResultsTableRN$$unvalidated type=hidden value=false name=ResultsTableRN$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$unvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated type=hidden value=false name=_fwkActBtnName_CsvOutput2_MAKECSV$$serverUnvalidated><INPUT id=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled type=hidden value=true name=_fwkActBtnName_CsvOutput2_MAKECSV$$processFormDataCalled><INPUT id=CsvOutput2$$unvalidated type=hidden value=false name=CsvOutput2$$unvalidated><INPUT id=CsvOutput2$$serverUnvalidated type=hidden value=false name=CsvOutput2$$serverUnvalidated><INPUT id=CsvOutput2$$processFormDataCalled type=hidden value=true name=CsvOutput2$$processFormDataCalled><SPAN id=_DefaultFormName_Postscript><INPUT type=hidden name=_FORMEVENT><INPUT type=hidden name=serverValidate><INPUT type=hidden name=evtSrcRowIdx><INPUT type=hidden name=evtSrcRowId><INPUT type=hidden name=event><INPUT type=hidden name=source><INPUT type=hidden name=_FORM_SUBMIT_BUTTON><INPUT type=hidden name=partialTargets><INPUT type=hidden name=partial><INPUT type=hidden name=searchText><INPUT type=hidden name=value><INPUT type=hidden name=state>
+
+
+
+</SPAN>
+
+</FORM></SPAN><INPUT disabled id=_pprSaveLib type=hidden><INPUT disabled id=_pprSaveScript type=hidden><INPUT disabled id=_pprSavePage type=hidden>
+
+<!-- Created by Oracle UIX , Accessibility:disabled, laf:oracle.desktop (blaf) --> 
+</body></html>

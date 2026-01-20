@@ -26,7 +26,7 @@ export async function searchTopics(
     console.log('[searchTopics] 検索開始:', { queryText, limit, filters, weights, hybridConfig: config });
     
     // 並列でベクトル検索とBM25検索を実行
-    const [vectorResults, bm25Results] = await Promise.all([
+    const [vectorResultsInitial, bm25ResultsInitial] = await Promise.all([
       config.useVector
         ? findSimilarTopicsChroma(
             queryText,
@@ -50,10 +50,34 @@ export async function searchTopics(
         : Promise.resolve([]),
     ]);
 
+    let vectorResults = vectorResultsInitial;
+    let bm25Results = bm25ResultsInitial;
+    let useBM25Fallback = false;
+
+    if (!config.useBM25 && config.useVector && vectorResults.length === 0) {
+      bm25Results = await searchTopicsBM25(
+        queryText,
+        limit * 2,
+        filters
+      ).catch(error => {
+        console.warn('[searchTopics] BM25フォールバック検索エラー:', error);
+        return [];
+      });
+
+      if (bm25Results.length > 0) {
+        useBM25Fallback = true;
+        console.warn('[searchTopics] ベクトル検索が0件のためBM25にフォールバックしました');
+      }
+    }
+
     console.log('[searchTopics] 検索結果:', {
       vectorCount: vectorResults.length,
       bm25Count: bm25Results.length,
     });
+
+    const effectiveConfig = useBM25Fallback
+      ? { ...config, useBM25: true, useVector: false }
+      : config;
 
     if (vectorResults.length > 0) {
       console.log('[searchTopics] ベクトル検索結果のサンプル:', vectorResults.slice(0, 2).map(r => ({
@@ -86,12 +110,13 @@ export async function searchTopics(
       bm25Score: number;
       meetingNoteId?: string;
       regulationId?: string;
+      incidentLogId?: string;
       title?: string;
       contentSummary?: string;
       organizationId?: string;
     }> = [];
     
-    if (config.useVector && config.useBM25) {
+    if (effectiveConfig.useVector && effectiveConfig.useBM25) {
       // ハイブリッド検索: ベクトル検索とBM25検索を統合
       const vectorResultsForHybrid = vectorResults.map(r => ({
         id: r.topicId,
@@ -104,11 +129,11 @@ export async function searchTopics(
       
       // BM25検索結果が少ない場合は、ベクトル検索の重みを上げる
       const adjustedWeights = bm25Results.length < vectorResults.length / 2
-        ? { bm25: config.weights.bm25 * 0.5, vector: config.weights.vector + config.weights.bm25 * 0.5 }
-        : config.weights;
+        ? { bm25: effectiveConfig.weights.bm25 * 0.5, vector: effectiveConfig.weights.vector + effectiveConfig.weights.bm25 * 0.5 }
+        : effectiveConfig.weights;
       
       console.log('[searchTopics] ハイブリッド検索の重み調整:', {
-        original: config.weights,
+        original: effectiveConfig.weights,
         adjusted: adjustedWeights,
         bm25Count: bm25Results.length,
         vectorCount: vectorResults.length,
@@ -128,12 +153,13 @@ export async function searchTopics(
           ...r,
           meetingNoteId: vectorInfo?.meetingNoteId,
           regulationId: vectorInfo?.regulationId,
+          incidentLogId: vectorInfo?.incidentLogId,
           title: vectorInfo?.title,
           contentSummary: vectorInfo?.contentSummary,
           organizationId: vectorInfo?.organizationId,
         };
       });
-    } else if (config.useVector) {
+    } else if (effectiveConfig.useVector) {
       // ベクトル検索のみ
       combinedResults = vectorResults.map(r => ({
         id: r.topicId,
@@ -142,11 +168,12 @@ export async function searchTopics(
         bm25Score: 0,
         meetingNoteId: r.meetingNoteId,
         regulationId: r.regulationId,
+        incidentLogId: r.incidentLogId,
         title: r.title,
         contentSummary: r.contentSummary,
         organizationId: r.organizationId,
       }));
-    } else if (config.useBM25) {
+    } else if (effectiveConfig.useBM25) {
       // BM25検索のみ（ベクトル検索結果から情報を取得）
       // BM25検索結果が0件の場合は、ベクトル検索結果をフォールバックとして使用
       if (bm25Results.length === 0 && vectorResults.length > 0) {
@@ -158,6 +185,7 @@ export async function searchTopics(
           bm25Score: 0,
           meetingNoteId: r.meetingNoteId,
           regulationId: r.regulationId,
+          incidentLogId: r.incidentLogId,
           title: r.title,
           contentSummary: r.contentSummary,
           organizationId: r.organizationId,
@@ -173,6 +201,7 @@ export async function searchTopics(
             bm25Score: r.bm25Score,
             meetingNoteId: vectorInfo?.meetingNoteId,
             regulationId: vectorInfo?.regulationId,
+            incidentLogId: vectorInfo?.incidentLogId,
             title: vectorInfo?.title,
             contentSummary: vectorInfo?.contentSummary,
             organizationId: vectorInfo?.organizationId,
@@ -192,6 +221,7 @@ export async function searchTopics(
       let topicId = r.id;
       let meetingNoteId = r.meetingNoteId;
       let regulationId = r.regulationId;
+      let incidentLogId = r.incidentLogId;
       
       // topicIdが {parentId}-topic-{actualTopicId} 形式の場合、パースする
       const topicIdMatch = r.id.match(/^(.+?)-topic-(.+)$/);
@@ -200,12 +230,14 @@ export async function searchTopics(
         topicId = topicIdMatch[2];
         
         // parentIdがmeetingNoteIdかregulationIdかを判定
-        if (!meetingNoteId && !regulationId) {
+        if (!meetingNoteId && !regulationId && !incidentLogId) {
           // Graphvizの場合は meetingNoteId
           if (parentId.startsWith('graphviz_')) {
             meetingNoteId = parentId;
           } else if (parentId.startsWith('meeting_')) {
             meetingNoteId = parentId;
+          } else if (parentId.startsWith('incident_')) {
+            incidentLogId = parentId;
           } else {
             // それ以外は regulationId として扱う
             regulationId = parentId;
@@ -217,6 +249,7 @@ export async function searchTopics(
         topicId,
         meetingNoteId,
         regulationId,
+        incidentLogId,
       };
     });
 
@@ -225,14 +258,14 @@ export async function searchTopics(
 
     // トピックIDとparentIdの複合キーでマップを作成
     const topicMap = new Map(topics.map(t => {
-      const parentId = t.meetingNoteId || t.regulationId || '';
+      const parentId = t.meetingNoteId || t.regulationId || t.incidentLogId || '';
       return [`${t.topicId}-${parentId}`, t];
     }));
 
     // トピックファイル情報を一括取得
     // topicFilesテーブルのtopicIdは{meetingNoteId}-topic-{topicId}または{regulationId}-topic-{topicId}形式
-    const topicIdsForFiles = topicIdsWithParentIds.map(({ topicId, meetingNoteId, regulationId }) => {
-      const parentId = meetingNoteId || regulationId || '';
+    const topicIdsForFiles = topicIdsWithParentIds.map(({ topicId, meetingNoteId, regulationId, incidentLogId }) => {
+      const parentId = meetingNoteId || regulationId || incidentLogId || '';
       return `${parentId}-topic-${topicId}`;
     });
     const topicFiles = await getTopicFilesByTopicIds(topicIdsForFiles);
@@ -278,11 +311,12 @@ export async function searchTopics(
     // 結果を構築
     const results: KnowledgeGraphSearchResult[] = [];
 
-    for (const { id: topicId, similarity, bm25Score, meetingNoteId: chromaMeetingNoteId, regulationId: chromaRegulationId, title, contentSummary, organizationId: chromaOrgId } of combinedResults) {
-      // topicIdからmeetingNoteIdとregulationIdを抽出
-      // ChromaDBのID形式: {meetingNoteId}-topic-{topicId} または {regulationId}-topic-{topicId}
+    for (const { id: topicId, similarity, bm25Score, meetingNoteId: chromaMeetingNoteId, regulationId: chromaRegulationId, incidentLogId: chromaIncidentLogId, title, contentSummary, organizationId: chromaOrgId } of combinedResults) {
+      // topicIdからmeetingNoteId/regulationId/incidentLogIdを抽出
+      // ChromaDBのID形式: {parentId}-topic-{topicId}
       let extractedMeetingNoteId = chromaMeetingNoteId;
       let extractedRegulationId = chromaRegulationId;
+      let extractedIncidentLogId = chromaIncidentLogId;
       let actualTopicId = topicId;
       
       // topicIdが {parentId}-topic-{actualTopicId} 形式の場合、パースする
@@ -291,13 +325,15 @@ export async function searchTopics(
         const parentId = topicIdMatch[1];
         actualTopicId = topicIdMatch[2];
         
-        // parentIdがmeetingNoteIdかregulationIdかを判定
-        if (!extractedMeetingNoteId && !extractedRegulationId) {
+        // parentIdがmeetingNoteId/regulationId/incidentLogIdかを判定
+        if (!extractedMeetingNoteId && !extractedRegulationId && !extractedIncidentLogId) {
           // Graphvizの場合は meetingNoteId
           if (parentId.startsWith('graphviz_')) {
             extractedMeetingNoteId = parentId;
           } else if (parentId.startsWith('meeting_')) {
             extractedMeetingNoteId = parentId;
+          } else if (parentId.startsWith('incident_')) {
+            extractedIncidentLogId = parentId;
           } else {
             // それ以外は regulationId として扱う
             extractedRegulationId = parentId;
@@ -305,13 +341,13 @@ export async function searchTopics(
         }
       }
       
-      const parentId = extractedMeetingNoteId || extractedRegulationId || '';
+      const parentId = extractedMeetingNoteId || extractedRegulationId || extractedIncidentLogId || '';
       let topic = topicMap.get(`${actualTopicId}-${parentId}`);
       
       // トピックが見つからない場合、ChromaDBから取得した情報を直接使用
       if (!topic) {
-        const parentType = extractedMeetingNoteId ? '会議メモ' : '制度';
-        const parentIdStr = extractedMeetingNoteId || extractedRegulationId || '不明';
+        const parentType = extractedMeetingNoteId ? '会議メモ' : extractedIncidentLogId ? '障害ログ' : '制度';
+        const parentIdStr = extractedMeetingNoteId || extractedIncidentLogId || extractedRegulationId || '不明';
         console.warn(`[searchTopics] トピックID ${actualTopicId} (${parentType}ID: ${parentIdStr}) の詳細情報が見つかりませんでした。ChromaDBの情報を使用します。`);
         
         // titleが空の場合、データベースから再取得を試みる
@@ -319,7 +355,7 @@ export async function searchTopics(
         if (!finalTitle || finalTitle.trim() === '') {
           try {
             const { getTopicById } = await import('../topicApi');
-            const retryTopic = await getTopicById(actualTopicId, extractedMeetingNoteId, extractedRegulationId);
+            const retryTopic = await getTopicById(actualTopicId, extractedMeetingNoteId, extractedRegulationId, extractedIncidentLogId);
             if (retryTopic && retryTopic.title && retryTopic.title.trim() !== '') {
               finalTitle = retryTopic.title;
               console.log(`[searchTopics] データベースから再取得したタイトル: ${finalTitle}`);
@@ -350,6 +386,7 @@ export async function searchTopics(
           topicId: actualTopicId,
           meetingNoteId: extractedMeetingNoteId,
           regulationId: extractedRegulationId,
+          incidentLogId: extractedIncidentLogId,
           title: finalTitle,
           content: contentSummary || '',
           summary: contentSummary,
@@ -458,6 +495,7 @@ export async function searchTopics(
         topicId: actualTopicId,
         meetingNoteId: extractedMeetingNoteId,
         regulationId: extractedRegulationId,
+        incidentLogId: extractedIncidentLogId,
         normalizedSimilarity,
         score,
         scoreType: typeof score,
@@ -470,8 +508,8 @@ export async function searchTopics(
       const topicIdForFiles = parentId ? `${parentId}-topic-${actualTopicId}` : `-topic-${actualTopicId}`;
       const files = filesMap.get(topicIdForFiles) || [];
       
-      const parentType = extractedMeetingNoteId ? 'meetingNoteId' : 'regulationId';
-      const parentIdStr = extractedMeetingNoteId || extractedRegulationId || '不明';
+      const parentType = extractedMeetingNoteId ? 'meetingNoteId' : extractedIncidentLogId ? 'incidentLogId' : 'regulationId';
+      const parentIdStr = extractedMeetingNoteId || extractedIncidentLogId || extractedRegulationId || '不明';
       console.log(`[searchTopics] トピック ${actualTopicId} (${parentType}: ${parentIdStr}) のファイル情報:`, {
         topicIdForFiles,
         filesCount: files.length,
@@ -486,6 +524,7 @@ export async function searchTopics(
         similarity: normalizedSimilarity,
         topicId: actualTopicId,
         meetingNoteId: extractedMeetingNoteId,
+        incidentLogId: extractedIncidentLogId,
         topic: {
           topicId: topic.topicId,
           title: topic.title || title || '',
@@ -494,6 +533,7 @@ export async function searchTopics(
           keywords: topic.keywords,
           meetingNoteId: topic.meetingNoteId || extractedMeetingNoteId,
           regulationId: topic.regulationId || extractedRegulationId,
+          incidentLogId: topic.incidentLogId || extractedIncidentLogId,
           organizationId: topic.organizationId,
           files: files.length > 0 ? files.map(f => ({
             id: f.id,

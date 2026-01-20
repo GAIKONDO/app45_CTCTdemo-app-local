@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import type { KnowledgeGraphSearchResult } from '@/lib/knowledgeGraphRAG';
-import { getMeetingNoteById } from '@/lib/orgApi';
+import { getMeetingNoteById, getIncidentLogById } from '@/lib/orgApi';
 import { callTauriCommand } from '@/lib/localFirebase';
 
 interface SearchResultItemProps {
@@ -10,7 +10,7 @@ interface SearchResultItemProps {
   index: number;
   isSelected: boolean;
   onSelect: (result: KnowledgeGraphSearchResult) => void;
-  onFeedback: (resultId: string, resultType: 'entity' | 'relation' | 'topic', relevant: boolean) => void;
+  onFeedback: (resultId: string, resultType: 'entity' | 'relation' | 'topic' | 'incidentSummary', relevant: boolean) => void;
   feedbackRating?: boolean;
   entityTypeLabels: Record<string, string>;
   relationTypeLabels: Record<string, string>;
@@ -29,6 +29,15 @@ export default function SearchResultItem({
   searchResults,
 }: SearchResultItemProps) {
   const router = useRouter();
+
+  const normalizeSectionType = (value?: string) => (value || '').toLowerCase().replace(/_/g, '-');
+  const getSummaryTabId = (sectionType?: string) => {
+    const normalized = normalizeSectionType(sectionType);
+    if (normalized === 'incident-summary') return 'q1-summary';
+    if (normalized === 'response-summary') return 'q2-summary';
+    if (normalized === 'recovery-procedure') return 'q1-q3-summary';
+    return '';
+  };
 
   const handleShowInGraph = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -122,6 +131,41 @@ export default function SearchResultItem({
     }
   };
 
+  const handleShowInIncident = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const incidentLogId = result.topic?.incidentLogId || result.incidentLogId || result.incidentSummary?.incidentLogId;
+    if (!incidentLogId) return;
+    const summaryTab = getSummaryTabId(result.incidentSummary?.sectionType);
+    try {
+      const orgId = result.topic?.organizationId || result.incidentSummary?.organizationId;
+      if (orgId) {
+        const params = new URLSearchParams();
+        params.append('incidentId', incidentLogId);
+        params.append('id', orgId);
+        if (summaryTab) {
+          params.append('summaryTab', summaryTab);
+        }
+        router.push(`/organization/detail/incident?${params.toString()}`);
+        return;
+      }
+      const incidentLog = await getIncidentLogById(incidentLogId);
+      if (incidentLog && incidentLog.organizationId) {
+        const params = new URLSearchParams();
+        params.append('incidentId', incidentLogId);
+        params.append('id', incidentLog.organizationId);
+        if (summaryTab) {
+          params.append('summaryTab', summaryTab);
+        }
+        router.push(`/organization/detail/incident?${params.toString()}`);
+      } else {
+        alert('障害ログの組織IDが取得できませんでした');
+      }
+    } catch (error) {
+      console.error('障害ログの取得エラー:', error);
+      alert('障害ログの取得に失敗しました');
+    }
+  };
+
   return (
     <div
       key={`${result.type}-${result.id}-${index}`}
@@ -155,10 +199,30 @@ export default function SearchResultItem({
               borderRadius: '4px',
               fontSize: '12px',
               fontWeight: 500,
-              backgroundColor: result.type === 'entity' ? '#DBEAFE' : result.type === 'relation' ? '#E9D5FF' : '#D1FAE5',
-              color: result.type === 'entity' ? '#1E40AF' : result.type === 'relation' ? '#6B21A8' : '#065F46',
+              backgroundColor: result.type === 'entity'
+                ? '#DBEAFE'
+                : result.type === 'relation'
+                  ? '#E9D5FF'
+                  : '#D1FAE5',
+              color: result.type === 'entity'
+                ? '#1E40AF'
+                : result.type === 'relation'
+                  ? '#6B21A8'
+                  : '#065F46',
             }}>
-              {result.type === 'entity' ? 'エンティティ' : result.type === 'relation' ? 'リレーション' : 'トピック'}
+              {result.type === 'entity'
+                ? 'エンティティ'
+                : result.type === 'relation'
+                  ? 'リレーション'
+                  : result.type === 'incidentSummary'
+                    ? ((result.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'incident-summary'
+                      ? '障害サマリ'
+                      : (result.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'response-summary'
+                        ? '対応サマリ'
+                        : (result.incidentSummary?.sectionType || '').toLowerCase().replace(/_/g, '-') === 'recovery-procedure'
+                          ? '復旧手順'
+                          : '障害サマリ')
+                    : 'トピック'}
             </span>
             <span style={{ fontSize: '12px', color: '#6B7280' }}>
               スコア: {typeof result.score === 'number' && !isNaN(result.score) 
@@ -222,6 +286,121 @@ export default function SearchResultItem({
               )}
             </div>
           )}
+          {result.type === 'incidentSummary' && result.incidentSummary && (
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1F2937', margin: 0 }}>
+                  {(result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'incident-summary'
+                    ? '障害サマリ'
+                    : (result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'response-summary'
+                      ? '対応サマリ'
+                      : (result.incidentSummary.sectionType || '').toLowerCase().replace(/_/g, '-') === 'recovery-procedure'
+                        ? '復旧手順'
+                        : '障害サマリ'}
+                </h3>
+                <button
+                  onClick={handleShowInIncident}
+                  style={{
+                    padding: '4px 8px',
+                    backgroundColor: 'transparent',
+                    color: '#10B981',
+                    border: '1px solid #10B981',
+                    borderRadius: '6px',
+                    fontSize: '12px',
+                    cursor: 'pointer',
+                    fontWeight: 500,
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#10B981';
+                    e.currentTarget.style.color = '#FFFFFF';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = '#10B981';
+                  }}
+                  title="障害ログで表示"
+                >
+                  障害ログで表示
+                </button>
+              </div>
+              <div style={{ border: '1px solid #E5E7EB', borderRadius: '8px', overflow: 'hidden' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
+                  <tbody>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        サービス要求番号
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.serviceRequestNumber || '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        タイトル
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.incidentTitle || '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        担当者
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.responsiblePerson || '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        完了日
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.completedAt
+                          ? new Date(result.incidentSummary.completedAt).toLocaleDateString('ja-JP')
+                          : '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        サマリ
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.summary || result.incidentSummary.summaryText || ''}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        キーワード
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.keywords && result.incidentSummary.keywords.length > 0
+                          ? result.incidentSummary.keywords.join(', ')
+                          : '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280', borderBottom: '1px solid #E5E7EB' }}>
+                        セマンティック
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937', borderBottom: '1px solid #E5E7EB' }}>
+                        {result.incidentSummary.semanticCategory || '—'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style={{ width: '120px', backgroundColor: '#F9FAFB', padding: '8px 10px', color: '#6B7280' }}>
+                        重要度
+                      </td>
+                      <td style={{ padding: '8px 10px', color: '#1F2937' }}>
+                        {result.incidentSummary.importance || '—'}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           {result.type === 'topic' && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
@@ -280,6 +459,33 @@ export default function SearchResultItem({
                     title="制度ページで表示"
                   >
                     制度で表示
+                  </button>
+                )}
+                {(result.topic?.incidentLogId || result.incidentLogId) && (
+                  <button
+                    onClick={handleShowInIncident}
+                    style={{
+                      padding: '4px 8px',
+                      backgroundColor: 'transparent',
+                      color: '#F59E0B',
+                      border: '1px solid #F59E0B',
+                      borderRadius: '6px',
+                      fontSize: '12px',
+                      cursor: 'pointer',
+                      fontWeight: 500,
+                      transition: 'all 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = '#F59E0B';
+                      e.currentTarget.style.color = '#FFFFFF';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                      e.currentTarget.style.color = '#F59E0B';
+                    }}
+                    title="障害ログページで表示"
+                  >
+                    障害ログで表示
                   </button>
                 )}
               </div>
@@ -366,7 +572,7 @@ export default function SearchResultItem({
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => onFeedback(result.id, result.type, true)}
+              onClick={() => onFeedback(result.id, result.type as 'entity' | 'relation' | 'topic' | 'incidentSummary', true)}
               style={{
                 background: feedbackRating === true 
                   ? '#D1FAE5' 
@@ -400,7 +606,7 @@ export default function SearchResultItem({
               ✓ 関連
             </button>
             <button
-              onClick={() => onFeedback(result.id, result.type, false)}
+              onClick={() => onFeedback(result.id, result.type as 'entity' | 'relation' | 'topic' | 'incidentSummary', false)}
               style={{
                 background: feedbackRating === false 
                   ? '#FEE2E2' 

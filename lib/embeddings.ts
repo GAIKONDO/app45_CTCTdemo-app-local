@@ -430,6 +430,13 @@ async function generateEmbeddingCore(
     }
   }
 
+  if (provider === 'openai' && typeof window !== 'undefined') {
+    const savedOpenAiModel = localStorage.getItem('embeddingModel');
+    if (savedOpenAiModel && !config.model) {
+      config.model = savedOpenAiModel;
+    }
+  }
+
   try {
     if (provider === 'ollama') {
       return await generateEmbeddingWithOllama(text, config, retries);
@@ -500,6 +507,67 @@ export async function generateSeparatedEmbeddings(
  * @param config 設定（オプション）
  * @returns 埋め込みベクトル（配列）
  */
+type EmbeddingEntityLike = {
+  name?: string;
+  type?: string;
+  aliases?: string[];
+};
+
+type EmbeddingRelationLike = {
+  from?: string;
+  to?: string;
+  type?: string;
+  description?: string;
+  metadata?: Record<string, any>;
+  sourceName?: string;
+  targetName?: string;
+  relationType?: string;
+};
+
+const buildEntityRelationText = (metadata?: {
+  entities?: EmbeddingEntityLike[];
+  relations?: EmbeddingRelationLike[];
+}): { entityText?: string; relationText?: string } => {
+  const entityLines = Array.isArray(metadata?.entities)
+    ? metadata!.entities
+        .filter(entity => entity && (entity.name || entity.type))
+        .slice(0, 30)
+        .map(entity => {
+          const name = entity.name?.trim() || '';
+          if (!name) return null;
+          const parts = [name];
+          if (entity.type) parts.push(`type:${entity.type}`);
+          if (Array.isArray(entity.aliases) && entity.aliases.length > 0) {
+            parts.push(`aliases:${entity.aliases.slice(0, 3).join(',')}`);
+          }
+          return parts.join(' ');
+        })
+        .filter((line): line is string => Boolean(line))
+    : [];
+
+  const relationLines = Array.isArray(metadata?.relations)
+    ? metadata!.relations
+        .filter(relation => relation)
+        .slice(0, 30)
+        .map(relation => {
+          const from = relation.from || relation.sourceName || '';
+          const to = relation.to || relation.targetName || '';
+          if (!from || !to) return null;
+          const type = relation.type || relation.relationType;
+          const description = relation.description || relation.metadata?.description;
+          const typeLabel = type ? `(${type})` : '';
+          const descriptionLabel = description ? ` ${description}` : '';
+          return `${from} -> ${to}${typeLabel}${descriptionLabel}`.trim();
+        })
+        .filter((line): line is string => Boolean(line))
+    : [];
+
+  return {
+    entityText: entityLines.length > 0 ? `エンティティ: ${entityLines.join(' / ')}` : undefined,
+    relationText: relationLines.length > 0 ? `リレーション: ${relationLines.join(' / ')}` : undefined,
+  };
+};
+
 export async function generateEnhancedEmbedding(
   title: string,
   content: string,
@@ -508,6 +576,8 @@ export async function generateEnhancedEmbedding(
     semanticCategory?: string;
     tags?: string[];
     summary?: string;
+    entities?: EmbeddingEntityLike[];
+    relations?: EmbeddingRelationLike[];
   },
   config: EmbeddingConfig = {}
 ): Promise<number[]> {
@@ -530,6 +600,9 @@ export async function generateEnhancedEmbedding(
   if (metadata?.summary) {
     metadataParts.push(metadata.summary);
   }
+  const { entityText, relationText } = buildEntityRelationText(metadata);
+  if (entityText) metadataParts.push(entityText);
+  if (relationText) metadataParts.push(relationText);
   
   const metadataText = metadataParts.join('\n');
   
@@ -579,6 +652,8 @@ export async function generateMetadataEmbedding(
     semanticCategory?: string;
     tags?: string[];
     summary?: string;
+    entities?: EmbeddingEntityLike[];
+    relations?: EmbeddingRelationLike[];
   },
   config: EmbeddingConfig = {}
 ): Promise<number[]> {
@@ -596,6 +671,9 @@ export async function generateMetadataEmbedding(
   if (metadata.summary) {
     metadataParts.push(metadata.summary);
   }
+  const { entityText, relationText } = buildEntityRelationText(metadata);
+  if (entityText) metadataParts.push(entityText);
+  if (relationText) metadataParts.push(relationText);
   
   const metadataText = metadataParts.join('\n');
   

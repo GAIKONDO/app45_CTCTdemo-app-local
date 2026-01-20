@@ -15,7 +15,7 @@ import { PanelHeader } from './AIAssistantPanel/components/PanelHeader';
 import { ResizeHandle } from './AIAssistantPanel/components/ResizeHandle';
 import { panelStyles } from './AIAssistantPanel/styles';
 
-export default function AIAssistantPanel({ isOpen, onClose, initialQuery }: AIAssistantPanelProps) {
+export default function AIAssistantPanel({ isOpen, onClose, initialQuery, inline = false }: AIAssistantPanelProps) {
   // フックを使用
   const { panelWidth, isResizing, handleResizeStart } = usePanelResize();
   const modelSelector = useModelSelector();
@@ -42,7 +42,7 @@ export default function AIAssistantPanel({ isOpen, onClose, initialQuery }: AIAs
   return (
     <>
       {/* オーバーレイ */}
-      {isOpen && (
+      {isOpen && !inline && (
         <div
           style={{
             position: 'fixed',
@@ -64,22 +64,25 @@ export default function AIAssistantPanel({ isOpen, onClose, initialQuery }: AIAs
       <div
         className="ai-assistant-panel"
         style={{
-          position: 'fixed',
-          top: 0,
-          right: isOpen ? 0 : -panelWidth,
-          width: `${panelWidth}px`,
-          height: '100vh',
+          position: inline ? 'relative' : 'fixed',
+          top: inline ? 'auto' : 0,
+          right: inline ? 'auto' : isOpen ? 0 : -panelWidth,
+          width: inline ? '100%' : `${panelWidth}px`,
+          height: inline ? '70vh' : '100vh',
           backgroundColor: '#1a1a1a',
-          borderLeft: '1px solid rgba(255, 255, 255, 0.1)',
+          border: inline ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
+          borderLeft: inline ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(255, 255, 255, 0.1)',
+          borderRadius: inline ? '12px' : 0,
           zIndex: 1000,
           display: 'flex',
           flexDirection: 'column',
-          transition: isResizing ? 'none' : 'right 0.3s ease, width 0.3s ease',
-          boxShadow: isOpen ? '-4px 0 24px rgba(0, 0, 0, 0.5)' : 'none',
+          transition: inline ? 'none' : isResizing ? 'none' : 'right 0.3s ease, width 0.3s ease',
+          boxShadow: inline ? 'none' : isOpen ? '-4px 0 24px rgba(0, 0, 0, 0.5)' : 'none',
+          overflow: 'hidden',
         }}
       >
         {/* リサイズハンドル */}
-        <ResizeHandle isResizing={isResizing} onResizeStart={handleResizeStart} />
+        {!inline && <ResizeHandle isResizing={isResizing} onResizeStart={handleResizeStart} />}
 
         {/* ヘッダー */}
         <PanelHeader onClose={onClose} />

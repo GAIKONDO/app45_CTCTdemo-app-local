@@ -1,12 +1,12 @@
 {
-  "name": "demo-app-local",
+  "name": "ctcdemo-app-local",
   "version": "2.1.3",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3015",
+    "dev": "next dev -p 3030",
     "build": "NPM_CONFIG_SIGNAL=false next build",
     "build:direct": "./node_modules/.bin/next build",
-    "start": "next start -p 3015",
+    "start": "next start -p 3031",
     "lint": "next lint",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",

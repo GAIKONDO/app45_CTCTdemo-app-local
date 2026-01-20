@@ -134,6 +134,9 @@ export function useKnowledgeGraphFilters({
     
     for (const relation of relations) {
       let shouldInclude = true;
+      const isIncidentAi =
+        (relation.metadata && typeof relation.metadata === 'object' && (relation.metadata as any).source === 'incident-ai') ||
+        (relation.topicId && relation.topicId.startsWith('incident_ai:'));
       
       // 組織フィルター
       if (hasOrganizationFilter) {
@@ -161,6 +164,8 @@ export function useKnowledgeGraphFilters({
             } else if (topic.topicDate !== undefined) {
               matchesDateFilter = isDateInRange(topic.topicDate, dateRangeStart, dateRangeEnd);
             }
+          } else if (isIncidentAi && relation.createdAt) {
+            matchesDateFilter = isDateInRange(relation.createdAt, dateRangeStart, dateRangeEnd);
           }
         } else if (dateFilterType === 'created') {
           // 作成日でフィルタリング
@@ -179,6 +184,10 @@ export function useKnowledgeGraphFilters({
       
       // 重要度フィルター
       if (hasImportanceFilter && shouldInclude) {
+        if (isIncidentAi) {
+          // incident-aiにはトピック重要度がないため除外しない
+          shouldInclude = true;
+        } else {
         const topic = relation.topicId ? topicMap.get(relation.topicId) : null;
         if (topic && topic.importance) {
           if (!selectedImportance.has(topic.importance)) {
@@ -187,6 +196,7 @@ export function useKnowledgeGraphFilters({
         } else {
           // トピックが見つからないか重要度がない場合は除外
           shouldInclude = false;
+        }
         }
       }
       

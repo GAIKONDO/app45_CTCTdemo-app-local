@@ -11,6 +11,7 @@ import {
   generateMetadataEmbedding,
   cosineSimilarity 
 } from './embeddings';
+import type { EmbeddingConfig } from './embeddings';
 import type { TopicEmbedding, TopicMetadata, TopicSemanticCategory } from '@/types/topicMetadata';
 import { shouldUseChroma } from './chromaConfig';
 import { calculateTopicScore, adjustWeightsForQuery } from './ragSearchScoring';
@@ -26,18 +27,20 @@ export async function saveTopicEmbedding(
   organizationId: string,
   title: string,
   content: string,
-  metadata?: Partial<Pick<TopicMetadata, 'keywords' | 'semanticCategory' | 'tags' | 'summary' | 'importance'>>,
+  metadata?: Partial<Pick<TopicMetadata, 'keywords' | 'semanticCategory' | 'tags' | 'summary' | 'importance' | 'entities' | 'relations'>>,
   regulationId?: string,
-  topicDate?: string | null
+  topicDate?: string | null,
+  incidentLogId?: string,
+  embeddingConfig?: EmbeddingConfig
 ): Promise<void> {
   if (typeof window === 'undefined') {
     throw new Error('トピック埋め込みの保存はクライアント側でのみ実行可能です');
   }
   
-  // meetingNoteIdまたはregulationIdのいずれかが必要
-  const parentId = meetingNoteId || regulationId;
+  // meetingNoteIdまたはregulationIdまたはincidentLogIdのいずれかが必要
+  const parentId = meetingNoteId || regulationId || incidentLogId;
   if (!parentId) {
-    throw new Error('meetingNoteIdまたはregulationIdのいずれかが必要です');
+    throw new Error('meetingNoteIdまたはregulationIdまたはincidentLogIdのいずれかが必要です');
   }
   
   // Graphvizのトピックの場合は、専用の関数を使用
@@ -107,12 +110,19 @@ export async function saveTopicEmbedding(
       updatedAt: now,
     };
     
-    // meetingNoteIdまたはregulationIdを設定
+    // meetingNoteIdまたはregulationIdまたはincidentLogIdを設定
     if (meetingNoteId) {
       topicData.meetingNoteId = meetingNoteId;
     }
     if (regulationId) {
       topicData.regulationId = regulationId;
+    }
+    if (incidentLogId) {
+      topicData.incidentLogId = incidentLogId;
+      // 旧スキーマ互換: meetingNoteIdがNOT NULLの環境で落ちないよう補完
+      if (!meetingNoteId && !regulationId) {
+        topicData.meetingNoteId = incidentLogId;
+      }
     }
     
     // topicDate（登録日）を設定
@@ -157,7 +167,17 @@ export async function saveTopicEmbedding(
     if (shouldUseChroma()) {
       try {
         const { saveTopicEmbeddingToChroma } = await import('./topicEmbeddingsChroma');
-        await saveTopicEmbeddingToChroma(topicId, meetingNoteId, organizationId, title, content, metadata, regulationId);
+        await saveTopicEmbeddingToChroma(
+          topicId,
+          meetingNoteId,
+          organizationId,
+          title,
+          content,
+          metadata,
+          regulationId,
+          incidentLogId,
+          embeddingConfig
+        );
         
         // topicsテーブルにメタデータを保存
         try {
@@ -260,7 +280,8 @@ export async function saveTopicEmbeddingAsync(
   content: string,
   metadata?: Partial<Pick<TopicMetadata, 'keywords' | 'semanticCategory' | 'tags' | 'summary' | 'importance'>>,
   regulationId?: string,
-  topicDate?: string | null
+  topicDate?: string | null,
+  incidentLogId?: string
 ): Promise<void> {
   if (typeof window === 'undefined') {
     return;
@@ -276,7 +297,7 @@ export async function saveTopicEmbeddingAsync(
       metadataKeys: metadata ? Object.keys(metadata) : [],
       topicDate,
     });
-    await saveTopicEmbedding(topicId, meetingNoteId, organizationId, title, content, metadata, regulationId, topicDate);
+    await saveTopicEmbedding(topicId, meetingNoteId, organizationId, title, content, metadata, regulationId, topicDate, incidentLogId);
     console.log('✅ [saveTopicEmbeddingAsync] 成功:', topicId);
   } catch (error: any) {
     console.error(`❌ [saveTopicEmbeddingAsync] トピック ${topicId} の埋め込み生成エラー:`, {
@@ -566,7 +587,9 @@ export async function batchUpdateTopicEmbeddings(
           topic.title,
           topic.content,
           topic.metadata,
-          regulationId
+          regulationId,
+          undefined,
+          undefined
         );
         
         const current = ++processedCount;

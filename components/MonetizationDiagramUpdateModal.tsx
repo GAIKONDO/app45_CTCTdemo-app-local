@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { updateMonetizationDiagramWithText } from '@/lib/monetizationDiagramUpdate';
 import { saveFocusInitiative } from '@/lib/orgApi';
 import type { FocusInitiative } from '@/lib/orgApi';
-import MermaidDiagram from '@/components/pages/component-test/test-concept/MermaidDiagram';
+import MermaidDiagram from '@/components/MermaidDiagram';
 
 // Monaco Editorを動的インポート（SSRを回避）
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), { 

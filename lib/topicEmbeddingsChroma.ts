@@ -10,7 +10,8 @@ import {
   generateEnhancedEmbedding,
   generateMetadataEmbedding,
 } from './embeddings';
-import { getMeetingNoteById, getRegulationById } from './orgApi';
+import type { EmbeddingConfig, EmbeddingProvider } from './embeddings';
+import { getMeetingNoteById, getRegulationById, getIncidentLogById } from './orgApi';
 import type { TopicEmbedding, TopicMetadata } from '@/types/topicMetadata';
 
 /**
@@ -22,8 +23,10 @@ export async function saveTopicEmbeddingToChroma(
   organizationId: string,
   title: string,
   content: string,
-  metadata?: Partial<Pick<TopicMetadata, 'keywords' | 'semanticCategory' | 'tags' | 'summary' | 'importance'>>,
-  regulationId?: string
+  metadata?: Partial<Pick<TopicMetadata, 'keywords' | 'semanticCategory' | 'tags' | 'summary' | 'importance' | 'entities' | 'relations'>>,
+  regulationId?: string,
+  incidentLogId?: string,
+  embeddingConfig?: EmbeddingConfig
 ): Promise<void> {
   if (typeof window === 'undefined') {
     throw new Error('トピック埋め込みの保存はクライアント側でのみ実行可能です');
@@ -58,10 +61,18 @@ export async function saveTopicEmbeddingToChroma(
     let contentEmbedding: number[] | undefined;
     let metadataEmbedding: number[] | undefined;
 
-    if (metadata && (metadata.keywords || metadata.semanticCategory || metadata.tags)) {
+    if (
+      metadata &&
+      (metadata.keywords ||
+        metadata.semanticCategory ||
+        metadata.tags ||
+        metadata.summary ||
+        (metadata.entities && metadata.entities.length > 0) ||
+        (metadata.relations && metadata.relations.length > 0))
+    ) {
       // メタデータがある場合: 分離埋め込み + メタデータ埋め込みを生成
       try {
-        const separated = await generateSeparatedEmbeddings(title, content);
+        const separated = await generateSeparatedEmbeddings(title, content, embeddingConfig);
         titleEmbedding = separated.titleEmbedding;
         contentEmbedding = separated.contentEmbedding;
         
@@ -72,7 +83,9 @@ export async function saveTopicEmbeddingToChroma(
             semanticCategory: metadata.semanticCategory,
             tags: metadata.tags,
             summary: metadata.summary,
-          });
+            entities: metadata.entities,
+            relations: metadata.relations,
+          }, embeddingConfig);
         } catch (error) {
           console.warn('メタデータ埋め込みの生成に失敗しました:', error);
         }
@@ -86,25 +99,29 @@ export async function saveTopicEmbeddingToChroma(
             semanticCategory: metadata.semanticCategory,
             tags: metadata.tags,
             summary: metadata.summary,
-          }
+            entities: metadata.entities,
+            relations: metadata.relations,
+          },
+          embeddingConfig
         );
       } catch (error) {
         console.warn('分離埋め込みの生成に失敗しました。従来の方法を使用します:', error);
-        combinedEmbedding = await generateCombinedEmbedding(title, content);
+        combinedEmbedding = await generateCombinedEmbedding(title, content, embeddingConfig);
       }
     } else {
       // メタデータがない場合: 従来の方法
-      combinedEmbedding = await generateCombinedEmbedding(title, content);
+      combinedEmbedding = await generateCombinedEmbedding(title, content, embeddingConfig);
     }
 
-    // 埋め込みベクトルの次元数をチェック
-    if (combinedEmbedding && combinedEmbedding.length !== 1536) {
+    // 埋め込みベクトルの次元数をチェック（OpenAIのみ厳密にチェック）
+    const shouldValidateDim = (embeddingConfig?.provider || 'openai') === 'openai';
+    if (shouldValidateDim && combinedEmbedding && combinedEmbedding.length !== 1536) {
       throw new Error(`埋め込みベクトルの次元数が一致しません。期待値: 1536, 実際: ${combinedEmbedding.length}`);
     }
 
     // 議事録または制度のタイトルを取得
     let parentTitle = '';
-    const parentId = meetingNoteId || regulationId;
+    const parentId = meetingNoteId || regulationId || incidentLogId;
     
     if (meetingNoteId) {
       try {
@@ -123,6 +140,15 @@ export async function saveTopicEmbeddingToChroma(
         }
       } catch (error) {
         console.warn('制度タイトルの取得に失敗しました:', error);
+      }
+    } else if (incidentLogId) {
+      try {
+        const incidentLog = await getIncidentLogById(incidentLogId);
+        if (incidentLog && incidentLog.title) {
+          parentTitle = incidentLog.title;
+        }
+      } catch (error) {
+        console.warn('障害ログタイトルの取得に失敗しました:', error);
       }
     }
 
@@ -154,16 +180,40 @@ export async function saveTopicEmbeddingToChroma(
     if (regulationId) {
       embeddingMetadata.regulationId = regulationId;
     }
+    if (incidentLogId) {
+      embeddingMetadata.incidentLogId = incidentLogId;
+    }
 
     // Rust側のTauriコマンドを呼び出し
-    await callTauriCommand('chromadb_save_topic_embedding', {
-      topicId,
-      meetingNoteId: meetingNoteId || undefined,
-      regulationId: regulationId || undefined,
-      organizationId,
-      combinedEmbedding: combinedEmbedding || [],
-      metadata: embeddingMetadata,
-    });
+    try {
+      await callTauriCommand('chromadb_save_topic_embedding', {
+        topicId,
+        meetingNoteId: meetingNoteId || undefined,
+        regulationId: regulationId || undefined,
+        organizationId,
+        combinedEmbedding: combinedEmbedding || [],
+        metadata: embeddingMetadata,
+      });
+    } catch (error: any) {
+      const message = error?.message || String(error || '');
+      if (message.includes('acquire_write') || message.includes('no such table')) {
+        try {
+          await callTauriCommand('chromadb_reset_storage', {});
+          await callTauriCommand('chromadb_save_topic_embedding', {
+            topicId,
+            meetingNoteId: meetingNoteId || undefined,
+            regulationId: regulationId || undefined,
+            organizationId,
+            combinedEmbedding: combinedEmbedding || [],
+            metadata: embeddingMetadata,
+          });
+        } catch (retryError) {
+          throw retryError;
+        }
+      } else {
+        throw error;
+      }
+    }
   } catch (error) {
     console.error('ChromaDBへのトピック埋め込み保存エラー:', error);
     throw error;
@@ -197,13 +247,18 @@ export async function getTopicEmbeddingFromChroma(
     }
 
     const meetingNoteId = result.meetingNoteId as string | undefined || '';
+    const regulationId = result.regulationId as string | undefined || (result.metadata?.regulationId as string | undefined);
+    const incidentLogId = (result.incidentLogId as string | undefined) || (result.metadata?.incidentLogId as string | undefined);
     const title = result.title as string | undefined || '';
     const content = result.content as string | undefined || '';
     
+    const parentId = meetingNoteId || regulationId || incidentLogId || '';
     const embedding: TopicEmbedding = {
-      id: `${meetingNoteId}-topic-${topicId}`,
+      id: `${parentId}-topic-${topicId}`,
       topicId,
       meetingNoteId,
+      regulationId: regulationId || undefined,
+      incidentLogId: incidentLogId || undefined,
       organizationId,
       title,
       content,
@@ -230,7 +285,7 @@ export async function findSimilarTopicsChroma(
   limit: number = 5,
   organizationId?: string,
   semanticCategory?: string
-): Promise<Array<{ topicId: string; meetingNoteId?: string; regulationId?: string; similarity: number; title?: string; contentSummary?: string; organizationId?: string }>> {
+): Promise<Array<{ topicId: string; meetingNoteId?: string; regulationId?: string; incidentLogId?: string; similarity: number; title?: string; contentSummary?: string; organizationId?: string }>> {
   if (typeof window === 'undefined') {
     return [];
   }
@@ -240,8 +295,19 @@ export async function findSimilarTopicsChroma(
     const { generateEmbedding } = await import('./embeddings');
     const queryEmbedding = await generateEmbedding(queryText);
 
-    // 埋め込みベクトルの次元数をチェック
-    if (queryEmbedding.length !== 1536) {
+    // 埋め込みベクトルの次元数はOpenAIのみ厳密にチェック
+    let provider: EmbeddingProvider = 'openai';
+    if (typeof window !== 'undefined') {
+      const savedProvider = localStorage.getItem('embeddingProvider') as EmbeddingProvider | null;
+      if (savedProvider === 'openai' || savedProvider === 'ollama') {
+        provider = savedProvider;
+      }
+    }
+    const envProvider = process.env.NEXT_PUBLIC_EMBEDDING_PROVIDER as EmbeddingProvider | undefined;
+    if (envProvider === 'openai' || envProvider === 'ollama') {
+      provider = envProvider;
+    }
+    if (provider === 'openai' && queryEmbedding.length !== 1536) {
       throw new Error(`埋め込みベクトルの次元数が一致しません。期待値: 1536, 実際: ${queryEmbedding.length}`);
     }
 
@@ -254,6 +320,7 @@ export async function findSimilarTopicsChroma(
       topic_id: string;
       meeting_note_id?: string | null;
       regulation_id?: string | null;
+      incident_log_id?: string | null;
       similarity: number;
       title: string;
       content_summary: string;
@@ -268,6 +335,7 @@ export async function findSimilarTopicsChroma(
           topicId: result.topic_id,
           meetingNoteId: result.meeting_note_id || undefined,
           regulationId: result.regulation_id || undefined,
+          incidentLogId: result.incident_log_id || undefined,
           similarity: 0,
           title: result.title,
           contentSummary: result.content_summary,
@@ -278,6 +346,7 @@ export async function findSimilarTopicsChroma(
         topicId: result.topic_id,
         meetingNoteId: result.meeting_note_id || undefined,
         regulationId: result.regulation_id || undefined,
+        incidentLogId: result.incident_log_id || undefined,
         similarity: result.similarity,
         title: result.title,
         contentSummary: result.content_summary,

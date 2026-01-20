@@ -50,6 +50,16 @@ pub async fn chromadb_count_entities(
     chromadb::count_entities(organizationId).await
 }
 
+/// トピック埋め込みの件数を取得
+#[tauri::command]
+pub async fn chromadb_count_topics(
+    organizationId: String,
+    topicId: Option<String>,
+    incidentLogId: Option<String>,
+) -> Result<usize, String> {
+    chromadb::count_topics(organizationId, topicId, incidentLogId).await
+}
+
 /// リレーション埋め込みを保存
 #[tauri::command]
 pub async fn chromadb_save_relation_embedding(
@@ -190,6 +200,12 @@ pub async fn chromadb_delete_relation_embedding(
 #[tauri::command]
 pub async fn chromadb_clear_data_dir() -> Result<(), String> {
     chromadb::clear_chromadb_data_dir().await
+}
+
+/// ChromaDBストレージをリセット
+#[tauri::command]
+pub async fn chromadb_reset_storage() -> Result<(), String> {
+    chromadb::reset_chromadb_storage().await
 }
 
 /// 組織に関連するChromaDBコレクションを削除

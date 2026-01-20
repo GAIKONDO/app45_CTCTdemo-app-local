@@ -251,7 +251,9 @@ export async function testChromaDBForPage(): Promise<string> {
         {
           semanticCategory: 'discussion',
           keywords: ['テスト', 'トピック'],
-        }
+        },
+        undefined,
+        undefined
       );
       logs.push('✅ トピック埋め込みの保存に成功しました');
       

@@ -133,7 +133,6 @@ export default function TabBar({ sidebarOpen = false, user }: TabBarProps) {
       const lastSegment = segments[segments.length - 1];
       // 日本語のラベルに変換
       const labels: { [key: string]: string } = {
-        'business-plan': '事業計画',
         'analytics': '分析',
         'reports': 'レポート',
         'settings': '設定',

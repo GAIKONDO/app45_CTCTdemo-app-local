@@ -1,10 +1,10 @@
 {
-  "productName": "Demo App Local",
+  "productName": "CTCDEMO-APP-LOCAL",
   "version": "2.1.3",
-  "identifier": "com.demoapplocal.app",
+  "identifier": "com.ctcdemoapplocal.app",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:3015",
+    "devUrl": "http://localhost:3030",
     "beforeBuildCommand": "npm run build",
     "frontendDist": "../out"
   },
@@ -12,7 +12,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Demo App Local",
+        "title": "CTCDEMO-APP-LOCAL",
         "width": 1400,
         "height": 900,
         "resizable": true,
@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' tauri://localhost http://localhost:3015 http://127.0.0.1:3015; connect-src 'self' tauri://localhost ipc://localhost http://localhost:3015 http://localhost:3010 http://localhost:11434 http://127.0.0.1:3015 http://127.0.0.1:3010 http://127.0.0.1:11434 ws://localhost:* ws://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://*.ollama.ai https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3015 http://127.0.0.1:3015 https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' http://localhost:3015 http://127.0.0.1:3015 https://cdn.jsdelivr.net; img-src 'self' data: https: file: tauri://localhost http://localhost:3015 http://127.0.0.1:3015; font-src 'self' data: tauri://localhost http://localhost:3015 http://127.0.0.1:3015 https://cdn.jsdelivr.net;"
+      "csp": "default-src 'self' tauri://localhost http://localhost:3030 http://127.0.0.1:3030; connect-src 'self' tauri://localhost ipc://localhost http://localhost:3030 http://localhost:3010 http://localhost:11434 http://localhost:8080 http://127.0.0.1:3030 http://127.0.0.1:3010 http://127.0.0.1:11434 http://127.0.0.1:8080 ws://localhost:* ws://127.0.0.1:* https://api.openai.com https://api.anthropic.com https://generativelanguage.googleapis.com https://*.ollama.ai https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:3030 http://127.0.0.1:3030 https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' http://localhost:3030 http://127.0.0.1:3030 https://cdn.jsdelivr.net; img-src 'self' data: https: file: tauri://localhost http://localhost:3030 http://127.0.0.1:3030; font-src 'self' data: tauri://localhost http://localhost:3030 http://127.0.0.1:3030 https://cdn.jsdelivr.net;"
     }
   },
   "bundle": {
@@ -40,10 +40,10 @@
       "../out"
     ],
     "externalBin": [],
-    "copyright": "© 2025 Demo App Local",
+    "copyright": "© 2025 CTCDEMO-APP-LOCAL",
     "category": "Utility",
-    "shortDescription": "Demo App Local - Local demo application",
-    "longDescription": "Demo App Local is a desktop application for local development and testing with tab bar, sidebar, and AI assistant UI.",
+    "shortDescription": "CTCDEMO-APP-LOCAL - Local demo application",
+    "longDescription": "CTCDEMO-APP-LOCAL is a desktop application for local development and testing with tab bar, sidebar, and AI assistant UI.",
     "windows": {
       "certificateThumbprint": null,
       "digestAlgorithm": "sha256",

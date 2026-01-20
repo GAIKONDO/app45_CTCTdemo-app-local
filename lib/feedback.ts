@@ -19,7 +19,7 @@ export interface AIFeedback {
 export interface SearchFeedback {
   query: string;
   resultId: string;
-  resultType: 'entity' | 'relation' | 'topic';
+  resultType: 'entity' | 'relation' | 'topic' | 'incidentSummary';
   relevant: boolean;
   timestamp: Date;
   comment?: string; // 自由記述コメント
@@ -201,6 +201,7 @@ export interface SearchFeedbackStats {
     entity: { relevant: number; irrelevant: number };
     relation: { relevant: number; irrelevant: number };
     topic: { relevant: number; irrelevant: number };
+    incidentSummary: { relevant: number; irrelevant: number };
   };
 }
 
@@ -222,11 +223,12 @@ export function calculateSearchFeedbackStats(
       relevantCount: 0,
       irrelevantCount: 0,
       relevanceRate: 0,
-      feedbackByType: {
-        entity: { relevant: 0, irrelevant: 0 },
-        relation: { relevant: 0, irrelevant: 0 },
-        topic: { relevant: 0, irrelevant: 0 },
-      },
+    feedbackByType: {
+      entity: { relevant: 0, irrelevant: 0 },
+      relation: { relevant: 0, irrelevant: 0 },
+      topic: { relevant: 0, irrelevant: 0 },
+      incidentSummary: { relevant: 0, irrelevant: 0 },
+    },
     };
   }
 
@@ -246,6 +248,10 @@ export function calculateSearchFeedbackStats(
     topic: {
       relevant: filteredFeedback.filter(f => f.resultType === 'topic' && f.relevant).length,
       irrelevant: filteredFeedback.filter(f => f.resultType === 'topic' && !f.relevant).length,
+    },
+    incidentSummary: {
+      relevant: filteredFeedback.filter(f => f.resultType === 'incidentSummary' && f.relevant).length,
+      irrelevant: filteredFeedback.filter(f => f.resultType === 'incidentSummary' && !f.relevant).length,
     },
   };
 

@@ -124,8 +124,6 @@ export function RAGSearchTab() {
           }));
           setOrganizations(orgs);
           
-          // デフォルトでは全ての組織（選択なし）で検索
-          // 組織の自動選択は行わない
         }
       } catch (error) {
         console.error('組織データの読み込みエラー:', error);
@@ -156,7 +154,7 @@ export function RAGSearchTab() {
   };
 
   // 検索結果のフィードバックを保存
-  const handleSearchFeedback = (resultId: string, resultType: 'entity' | 'relation' | 'topic', relevant: boolean) => {
+  const handleSearchFeedback = (resultId: string, resultType: 'entity' | 'relation' | 'topic' | 'incidentSummary', relevant: boolean) => {
     if (typeof window === 'undefined') return;
     
     try {
@@ -214,6 +212,7 @@ export function RAGSearchTab() {
       entities: ragSearchHook.searchResults.filter(r => r.type === 'entity'),
       relations: ragSearchHook.searchResults.filter(r => r.type === 'relation'),
       topics: ragSearchHook.searchResults.filter(r => r.type === 'topic'),
+      summaries: ragSearchHook.searchResults.filter(r => r.type === 'incidentSummary'),
     };
     return groups;
   }, [ragSearchHook.searchResults]);
@@ -297,6 +296,7 @@ export function RAGSearchTab() {
                   results={ragSearchHook.searchResults}
                   selectedResult={selectedResult}
                   onSelectResult={setSelectedResult}
+                  onClearSelection={() => setSelectedResult(null)}
                   onFeedback={handleSearchFeedback}
                   feedbackRatings={searchFeedbackRatings}
                   entityTypeLabels={entityTypeLabels}
@@ -315,7 +315,7 @@ export function RAGSearchTab() {
           )}
 
           {/* 詳細表示 */}
-          {selectedResult && (
+          {selectedResult && viewMode === 'graph' && (
             <SearchResultDetail
               result={selectedResult}
               onClose={() => setSelectedResult(null)}

@@ -114,6 +114,7 @@ export interface TopicEmbedding {
   topicId: string;                   // トピックのユニークID
   meetingNoteId?: string;            // 親議事録ID（議事録の場合）
   regulationId?: string;             // 親制度ID（制度の場合）
+  incidentLogId?: string;            // 親障害ログID（障害ログの場合）
   organizationId: string;            // 組織ID
   
   // 基本情報（ChromaDBから取得時に必要）

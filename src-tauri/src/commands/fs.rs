@@ -8,6 +8,46 @@ use crate::database::{get_db, get_timestamp};
 use uuid::Uuid;
 
 #[tauri::command]
+pub async fn list_html_files(dir_path: String) -> Result<HashMap<String, Value>, String> {
+    let mut result = HashMap::new();
+    
+    match fs::read_dir(&dir_path) {
+        Ok(entries) => {
+            let mut files = Vec::new();
+            for entry in entries {
+                match entry {
+                    Ok(entry) => {
+                        let path = entry.path();
+                        if path.is_file() {
+                            if let Some(ext) = path.extension() {
+                                if ext == "html" || ext == "htm" {
+                                    if let Some(file_name) = path.file_name() {
+                                        if let Some(name_str) = file_name.to_str() {
+                                            files.push(Value::String(name_str.to_string()));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Err(e) => {
+                        eprintln!("ディレクトリエントリの読み込みエラー: {}", e);
+                    }
+                }
+            }
+            result.insert("success".to_string(), Value::Bool(true));
+            result.insert("files".to_string(), Value::Array(files));
+            Ok(result)
+        }
+        Err(e) => {
+            result.insert("success".to_string(), Value::Bool(false));
+            result.insert("error".to_string(), Value::String(e.to_string()));
+            Ok(result)
+        }
+    }
+}
+
+#[tauri::command]
 pub async fn read_file(file_path: String) -> Result<HashMap<String, Value>, String> {
     match fs::read_to_string(&file_path) {
         Ok(data) => {

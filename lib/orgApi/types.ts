@@ -151,6 +151,29 @@ export interface MeetingNote {
 }
 
 /**
+ * 障害ログの型定義
+ */
+export interface IncidentLog {
+  id: string;
+  organizationId: string;
+  companyId?: string; // 事業会社ID（事業会社の障害ログの場合）
+  title: string;
+  description?: string;
+  content?: string; // 詳細コンテンツ（マークダウン）
+  serviceRequestNumber?: string; // サービス要求番号
+  problemSummary?: string; // 問題要約
+  responsibleGroup?: string; // 担当者グループ
+  responsiblePerson?: string; // 担当者
+  responsiblePersonNumber?: string; // 担当者番号
+  status?: string; // ステータス
+  category1?: string; // 製品情報：カテゴリ１
+  category2?: string; // 製品情報：カテゴリ２
+  category3?: string; // 製品情報：カテゴリ３
+  createdAt?: any;
+  updatedAt?: any;
+}
+
+/**
  * 制度の型定義
  */
 export interface Regulation {
@@ -286,6 +309,7 @@ export interface TopicInfo {
   itemId: string;
   organizationId: string;
   companyId?: string; // 事業会社ID（事業会社の議事録の場合）
+  incidentLogId?: string; // 障害ログID（障害ログ由来のトピックの場合）
   topicDate?: string | null; // トピックの日時（isAllPeriodsがtrueの場合は無視される）
   isAllPeriods?: boolean; // 全期間に反映するかどうか（trueの場合は日付に関係なく全期間に表示）
   createdAt?: string; // 作成日時（topicsテーブルから取得）

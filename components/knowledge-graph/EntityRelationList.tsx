@@ -1,36 +1,26 @@
 'use client';
-
-import { useState, useEffect } from 'react';
 import type { Entity } from '@/types/entity';
 import type { Relation } from '@/types/relation';
-import type { TopicInfo } from '@/lib/orgApi';
-import { getTopicFilesByTopicIds } from '@/lib/topicApi';
+import type { IncidentAiSummaryRow } from '@/lib/incidentAiGraph';
 
 interface EntityRelationListProps {
   entities: Entity[];
   relations: Relation[];
-  topics: TopicInfo[];
+  incidentSummaries: IncidentAiSummaryRow[];
   filteredEntities: Entity[];
   filteredRelations: Relation[];
-  filteredTopics: TopicInfo[];
   paginatedEntities: Entity[];
   paginatedRelations: Relation[];
-  paginatedTopics: TopicInfo[];
   entityPage: number;
   setEntityPage: (page: number | ((prev: number) => number)) => void;
   totalEntityPages: number;
   relationPage: number;
   setRelationPage: (page: number | ((prev: number) => number)) => void;
   totalRelationPages: number;
-  topicPage: number;
-  setTopicPage: (page: number | ((prev: number) => number)) => void;
-  totalTopicPages: number;
   entitySearchQuery: string;
   setEntitySearchQuery: (query: string) => void;
   relationSearchQuery: string;
   setRelationSearchQuery: (query: string) => void;
-  topicSearchQuery: string;
-  setTopicSearchQuery: (query: string) => void;
   entityTypeFilter: string;
   setEntityTypeFilter: (filter: string) => void;
   relationTypeFilter: string;
@@ -49,28 +39,21 @@ interface EntityRelationListProps {
 export default function EntityRelationList({
   entities,
   relations,
-  topics,
+  incidentSummaries,
   filteredEntities,
   filteredRelations,
-  filteredTopics,
   paginatedEntities,
   paginatedRelations,
-  paginatedTopics,
   entityPage,
   setEntityPage,
   totalEntityPages,
   relationPage,
   setRelationPage,
   totalRelationPages,
-  topicPage,
-  setTopicPage,
-  totalTopicPages,
   entitySearchQuery,
   setEntitySearchQuery,
   relationSearchQuery,
   setRelationSearchQuery,
-  topicSearchQuery,
-  setTopicSearchQuery,
   entityTypeFilter,
   setEntityTypeFilter,
   relationTypeFilter,
@@ -85,77 +68,82 @@ export default function EntityRelationList({
   setShowDeleteEntityModal,
   setShowBulkDeleteModal,
 }: EntityRelationListProps) {
-  // トピックのファイル件数を管理
-  const [topicFileCounts, setTopicFileCounts] = useState<Map<string, number>>(new Map());
-  
-  // 表示されているトピックのファイル件数を取得
-  useEffect(() => {
-    const fetchTopicFileCounts = async () => {
-      if (paginatedTopics.length === 0) {
-        return;
-      }
-      
-      try {
-        // トピックIDを{meetingNoteId}-topic-{topicId}形式に変換
-        // Graphvizカードの場合は_dbIdを使用（topicsテーブルのidと一致）
-        const topicIdsForFiles = paginatedTopics
-          .filter(topic => topic.meetingNoteId && topic.id)
-          .map(topic => {
-            // _dbIdが存在する場合はそれを使用（Graphvizカードの場合）
-            const topicIdForFiles = (topic as any)._dbId || `${topic.meetingNoteId}-topic-${topic.id}`;
-            console.log('[EntityRelationList] トピックID変換:', {
-              topicId: topic.id,
-              meetingNoteId: topic.meetingNoteId,
-              topicIdForFiles,
-              title: topic.title,
-              hasDbId: !!(topic as any)._dbId,
-            });
-            return topicIdForFiles;
-          });
-        
-        console.log('[EntityRelationList] ファイル件数取得開始:', {
-          topicsCount: paginatedTopics.length,
-          topicIdsForFilesCount: topicIdsForFiles.length,
-          topicIdsForFiles,
-        });
-        
-        if (topicIdsForFiles.length === 0) {
-          console.warn('[EntityRelationList] トピックIDが空です');
-          return;
-        }
-        
-        // ファイル情報を一括取得
-        const files = await getTopicFilesByTopicIds(topicIdsForFiles);
-        
-        console.log('[EntityRelationList] ファイル取得結果:', {
-          filesCount: files.length,
-          files: files.map(f => ({
-            id: f.id,
-            topicId: f.topicId,
-            fileName: f.fileName,
-          })),
-        });
-        
-        // トピックIDをキーにしたファイル件数のマップを作成
-        const countsMap = new Map<string, number>();
-        for (const file of files) {
-          const count = countsMap.get(file.topicId) || 0;
-          countsMap.set(file.topicId, count + 1);
-        }
-        
-        console.log('[EntityRelationList] ファイル件数マップ:', {
-          countsMapSize: countsMap.size,
-          counts: Array.from(countsMap.entries()),
-        });
-        
-        setTopicFileCounts(countsMap);
-      } catch (error) {
-        console.error('[EntityRelationList] トピックファイル件数の取得エラー:', error);
-      }
-    };
-    
-    fetchTopicFileCounts();
-  }, [paginatedTopics]);
+  const getSummaryPreview = (text?: string) => {
+    if (!text) return '';
+    const plain = text
+      .replace(/```[\s\S]*?```/g, '')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/#+\s*/g, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\*([^*]+)\*/g, '$1')
+      .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (plain.length <= 140) return plain;
+    return `${plain.slice(0, 140)}...`;
+  };
+
+  const formatDate = (value?: string) => {
+    if (!value) return '';
+    const parsed = new Date(value);
+    if (Number.isNaN(parsed.getTime())) return '';
+    return parsed.toLocaleDateString('ja-JP');
+  };
+
+  const incidentSummaryItems = incidentSummaries.filter(item => item.sectionType === 'incident-summary');
+  const responseSummaryItems = incidentSummaries.filter(item => item.sectionType === 'response-summary');
+  const recoverySummaryItems = incidentSummaries.filter(item => item.sectionType === 'recovery-procedure');
+
+  const renderIncidentSummaryList = (title: string, items: IncidentAiSummaryRow[]) => (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+        <h2 style={{ fontSize: '18px', fontWeight: 600, color: '#1a1a1a' }}>
+          {title} ({items.length}件)
+        </h2>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '400px', overflowY: 'auto' }}>
+        {items.map((item) => (
+          <div
+            key={item.id}
+            style={{
+              padding: '12px',
+              backgroundColor: '#F9FAFB',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              fontSize: '14px',
+            }}
+          >
+            <div style={{ color: '#1a1a1a', fontWeight: 600, marginBottom: '4px' }}>
+              障害ログID: {item.incidentLogId}
+            </div>
+            {item.summaryText && (
+              <div style={{ color: '#4B5563', fontSize: '13px', marginBottom: '6px' }}>
+                {getSummaryPreview(item.summaryText)}
+              </div>
+            )}
+            {item.summary && (
+              <div style={{ color: '#6B7280', fontSize: '12px' }}>
+                要約: {getSummaryPreview(item.summary)}
+              </div>
+            )}
+            <div style={{ display: 'flex', gap: '12px', fontSize: '12px', color: '#6B7280', marginTop: '6px' }}>
+              {formatDate(item.updatedAt) && (
+                <span>🔄 更新日: {formatDate(item.updatedAt)}</span>
+              )}
+              {!formatDate(item.updatedAt) && formatDate(item.createdAt) && (
+                <span>📅 作成日: {formatDate(item.createdAt)}</span>
+              )}
+            </div>
+          </div>
+        ))}
+        {items.length === 0 && (
+          <div style={{ padding: '16px', color: '#9CA3AF', fontSize: '13px' }}>
+            表示できるデータがありません
+          </div>
+        )}
+      </div>
+    </div>
+  );
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {/* エンティティセクション */}
@@ -271,13 +259,6 @@ export default function EntityRelationList({
             ).length;
             const isSelected = selectedEntityIds.has(entity.id);
             
-            // エンティティの紐づきトピックを取得
-            let linkedTopic: TopicInfo | null = null;
-            if (entity.metadata && typeof entity.metadata === 'object' && 'topicId' in entity.metadata) {
-              const topicId = entity.metadata.topicId as string;
-              linkedTopic = topics.find(t => t.id === topicId) || null;
-            }
-            
             return (
               <div
                 key={entity.id}
@@ -344,40 +325,6 @@ export default function EntityRelationList({
                   </button>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '8px' }}>
-                  {/* 紐づきトピック情報 */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ color: '#6B7280', fontSize: '12px', fontWeight: 500 }}>
-                      紐づきトピック:
-                    </span>
-                    {linkedTopic ? (
-                      <span style={{
-                        color: '#3B82F6',
-                        fontSize: '12px',
-                        backgroundColor: '#EFF6FF',
-                        padding: '2px 8px',
-                        borderRadius: '4px',
-                        fontWeight: 500,
-                      }}>
-                        📝 {linkedTopic.title}
-                        {linkedTopic.meetingNoteTitle && (
-                          <span style={{ color: '#9CA3AF', marginLeft: '4px' }}>
-                            ({linkedTopic.meetingNoteTitle})
-                          </span>
-                        )}
-                      </span>
-                    ) : (
-                      <span style={{
-                        color: '#9CA3AF',
-                        fontSize: '12px',
-                        backgroundColor: '#F3F4F6',
-                        padding: '2px 8px',
-                        borderRadius: '4px',
-                        fontStyle: 'italic',
-                      }}>
-                        紐づき無し
-                      </span>
-                    )}
-                  </div>
                   {entity.aliases && entity.aliases.length > 0 && (
                     <div style={{ color: '#6B7280', fontSize: '12px' }}>
                       別名: {entity.aliases.join(', ')}
@@ -393,11 +340,6 @@ export default function EntityRelationList({
                     {entity.updatedAt && (
                       <span>
                         🔄 更新日: {new Date(entity.updatedAt).toLocaleDateString('ja-JP')}
-                      </span>
-                    )}
-                    {linkedTopic?.topicDate && (
-                      <span>
-                        📝 登録日: {new Date(linkedTopic.topicDate).toLocaleDateString('ja-JP')}
                       </span>
                     )}
                   </div>
@@ -514,9 +456,6 @@ export default function EntityRelationList({
             const targetName = targetEntity?.name || relation.targetEntityId || '不明';
             const relationTypeLabel = relationTypeLabels[relation.relationType] || relation.relationType;
             
-            // リレーションに関連するトピックを取得
-            const relatedTopic = topics.find(t => t.id === relation.topicId) || null;
-            
             return (
               <div
                 key={relation.id}
@@ -548,11 +487,6 @@ export default function EntityRelationList({
                   {relation.updatedAt && (
                     <span>
                       🔄 更新日: {new Date(relation.updatedAt).toLocaleDateString('ja-JP')}
-                    </span>
-                  )}
-                  {relatedTopic?.topicDate && (
-                    <span>
-                      📝 登録日: {new Date(relatedTopic.topicDate).toLocaleDateString('ja-JP')}
                     </span>
                   )}
                 </div>
@@ -603,176 +537,9 @@ export default function EntityRelationList({
         )}
       </div>
 
-      {/* トピックセクション */}
-      <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <h2 style={{ fontSize: '18px', fontWeight: 600, color: '#1a1a1a' }}>
-            📝 トピック ({filteredTopics.length}件)
-            {totalTopicPages > 1 && (
-              <span style={{ fontSize: '14px', fontWeight: 500, color: '#6B7280', marginLeft: '8px' }}>
-                (ページ {topicPage} / {totalTopicPages})
-              </span>
-            )}
-          </h2>
-        </div>
-        
-        {/* 検索 */}
-        <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
-          <input
-            type="text"
-            placeholder="トピック名で検索..."
-            value={topicSearchQuery}
-            onChange={(e) => setTopicSearchQuery(e.target.value)}
-            style={{
-              flex: 1,
-              padding: '8px 12px',
-              border: '1px solid #D1D5DB',
-              borderRadius: '6px',
-              fontSize: '14px',
-            }}
-          />
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '400px', overflowY: 'auto' }}>
-          {paginatedTopics.map((topic) => {
-            // このトピックに関連するエンティティ数を取得
-            const relatedEntitiesCount = entities.filter(e => {
-              if (e.metadata && typeof e.metadata === 'object' && 'topicId' in e.metadata) {
-                return e.metadata.topicId === topic.id;
-              }
-              return false;
-            }).length;
-            
-            // このトピックに関連するリレーション数を取得
-            const relatedRelationsCount = relations.filter(r => r.topicId === topic.id).length;
-            
-            // このトピックに紐づくファイル件数を取得
-            const topicIdForFiles = topic.meetingNoteId && topic.id 
-              ? `${topic.meetingNoteId}-topic-${topic.id}`
-              : null;
-            const fileCount = topicIdForFiles ? (topicFileCounts.get(topicIdForFiles) || 0) : 0;
-            
-            // デバッグログ（開発時のみ）
-            if (process.env.NODE_ENV === 'development' && topicIdForFiles) {
-              console.log('[EntityRelationList] トピック表示:', {
-                topicId: topic.id,
-                meetingNoteId: topic.meetingNoteId,
-                topicIdForFiles,
-                fileCount,
-                hasInMap: topicFileCounts.has(topicIdForFiles),
-                allKeys: Array.from(topicFileCounts.keys()),
-              });
-            }
-            
-            return (
-              <div
-                key={topic.id}
-                style={{
-                  padding: '12px',
-                  backgroundColor: '#F9FAFB',
-                  borderRadius: '8px',
-                  border: '1px solid #E5E7EB',
-                  fontSize: '14px',
-                }}
-              >
-                <div style={{ color: '#1a1a1a', fontWeight: 600, marginBottom: '4px' }}>
-                  📝 {topic.title || 'タイトルなし'}
-                </div>
-                {/* Graphvizカードのトピックの場合は議事録情報を表示しない */}
-                {topic.meetingNoteTitle && !topic.meetingNoteId?.startsWith('graphviz_') && (
-                  <div style={{ color: '#6B7280', fontSize: '12px', marginBottom: '4px' }}>
-                    議事録: {topic.meetingNoteTitle}
-                  </div>
-                )}
-                <div style={{ display: 'flex', gap: '12px', marginTop: '8px', fontSize: '12px', color: '#6B7280', flexWrap: 'wrap' }}>
-                  {relatedEntitiesCount > 0 && (
-                    <span>
-                      📌 エンティティ: {relatedEntitiesCount}件
-                    </span>
-                  )}
-                  {relatedRelationsCount > 0 && (
-                    <span>
-                      🔗 リレーション: {relatedRelationsCount}件
-                    </span>
-                  )}
-                  {fileCount > 0 && (
-                    <span>
-                      📎 ファイル: {fileCount}件
-                    </span>
-                  )}
-                  {topic.importance && (
-                    <span style={{
-                      color: topic.importance === 'high' ? '#EF4444' : topic.importance === 'medium' ? '#F59E0B' : '#6B7280',
-                      fontWeight: 500,
-                    }}>
-                      {topic.importance === 'high' ? '🔴 高' : topic.importance === 'medium' ? '🟡 中' : '⚪ 低'}
-                    </span>
-                  )}
-                </div>
-                {/* 日付情報 */}
-                <div style={{ display: 'flex', gap: '12px', fontSize: '12px', color: '#6B7280', marginTop: '4px' }}>
-                  {topic.createdAt && (
-                    <span>
-                      📅 作成日: {new Date(topic.createdAt).toLocaleDateString('ja-JP')}
-                    </span>
-                  )}
-                  {topic.updatedAt && (
-                    <span>
-                      🔄 更新日: {new Date(topic.updatedAt).toLocaleDateString('ja-JP')}
-                    </span>
-                  )}
-                  {topic.topicDate && (
-                    <span>
-                      📝 登録日: {new Date(topic.topicDate).toLocaleDateString('ja-JP')}
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        
-        {/* トピックのページネーションコントロール */}
-        {totalTopicPages > 1 && (
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', marginTop: '16px' }}>
-            <button
-              onClick={() => setTopicPage(prev => Math.max(1, prev - 1))}
-              disabled={topicPage === 1}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: topicPage === 1 ? '#F3F4F6' : '#3B82F6',
-                color: topicPage === 1 ? '#9CA3AF' : '#FFFFFF',
-                border: 'none',
-                borderRadius: '6px',
-                fontSize: '14px',
-                cursor: topicPage === 1 ? 'not-allowed' : 'pointer',
-                fontWeight: 500,
-              }}
-            >
-              前へ
-            </button>
-            <span style={{ fontSize: '14px', color: '#6B7280' }}>
-              {topicPage} / {totalTopicPages}
-            </span>
-            <button
-              onClick={() => setTopicPage(prev => Math.min(totalTopicPages, prev + 1))}
-              disabled={topicPage === totalTopicPages}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: topicPage === totalTopicPages ? '#F3F4F6' : '#3B82F6',
-                color: topicPage === totalTopicPages ? '#9CA3AF' : '#FFFFFF',
-                border: 'none',
-                borderRadius: '6px',
-                fontSize: '14px',
-                cursor: topicPage === totalTopicPages ? 'not-allowed' : 'pointer',
-                fontWeight: 500,
-              }}
-            >
-              次へ
-            </button>
-          </div>
-        )}
-      </div>
+      {renderIncidentSummaryList('📋 障害サマリ', incidentSummaryItems)}
+      {renderIncidentSummaryList('🛠️ 対応サマリ', responseSummaryItems)}
+      {renderIncidentSummaryList('🔁 復旧手順', recoverySummaryItems)}
     </div>
   );
 }

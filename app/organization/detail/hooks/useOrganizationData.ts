@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { getOrgTreeFromDb, findOrganizationById, getOrgMembers, getFocusInitiatives, getMeetingNotes, getRegulations, getStartups, getOrganizationContent } from '@/lib/orgApi';
+import { getOrgTreeFromDb, findOrganizationById, getOrgMembers, getFocusInitiatives, getMeetingNotes, getIncidentLogs, getRegulations, getStartups, getOrganizationContent } from '@/lib/orgApi';
 import type { OrgNodeData } from '@/components/OrgChart';
-import type { FocusInitiative, MeetingNote, Regulation, Startup, OrganizationContent } from '@/lib/orgApi';
+import type { FocusInitiative, MeetingNote, IncidentLog, Regulation, Startup, OrganizationContent } from '@/lib/orgApi';
 import { sortMembersByPosition } from '@/lib/memberSort';
 
 // 開発環境でのみログを有効化するヘルパー関数（パフォーマンス最適化）
@@ -25,6 +25,9 @@ export interface UseOrganizationDataReturn {
   meetingNotes: MeetingNote[];
   setMeetingNotes: React.Dispatch<React.SetStateAction<MeetingNote[]>>;
   meetingNotesByOrg: Map<string, { orgName: string; meetingNotes: MeetingNote[] }>;
+  incidentLogs: IncidentLog[];
+  setIncidentLogs: React.Dispatch<React.SetStateAction<IncidentLog[]>>;
+  incidentLogsByOrg: Map<string, { orgName: string; incidentLogs: IncidentLog[] }>;
   regulations: Regulation[];
   setRegulations: React.Dispatch<React.SetStateAction<Regulation[]>>;
   regulationsByOrg: Map<string, { orgName: string; regulations: Regulation[] }>;
@@ -43,6 +46,8 @@ export function useOrganizationData(organizationId: string | null): UseOrganizat
   const [initiativesByOrg, setInitiativesByOrg] = useState<Map<string, { orgName: string; initiatives: FocusInitiative[] }>>(new Map());
   const [meetingNotes, setMeetingNotes] = useState<MeetingNote[]>([]);
   const [meetingNotesByOrg, setMeetingNotesByOrg] = useState<Map<string, { orgName: string; meetingNotes: MeetingNote[] }>>(new Map());
+  const [incidentLogs, setIncidentLogs] = useState<IncidentLog[]>([]);
+  const [incidentLogsByOrg, setIncidentLogsByOrg] = useState<Map<string, { orgName: string; incidentLogs: IncidentLog[] }>>(new Map());
   const [regulations, setRegulations] = useState<Regulation[]>([]);
   const [regulationsByOrg, setRegulationsByOrg] = useState<Map<string, { orgName: string; regulations: Regulation[] }>>(new Map());
   const [startups, setStartups] = useState<Startup[]>([]);
@@ -525,6 +530,101 @@ export function useOrganizationData(organizationId: string | null): UseOrganizat
             }
             
             try {
+              const currentIncidentLogs = await getIncidentLogs(validOrganizationId);
+              
+              // 子組織のIDを収集（議事録と同じロジック）
+              const childOrgIdsForIncidentLogs: string[] = [];
+              const collectChildOrgIdsForIncidentLogs = (org: OrgNodeData) => {
+                if (org.children) {
+                  for (const child of org.children) {
+                    if (child.id) {
+                      childOrgIdsForIncidentLogs.push(child.id);
+                    }
+                    collectChildOrgIdsForIncidentLogs(child); // 再帰的に子組織を収集
+                  }
+                }
+              };
+              
+              if (updatedOrg) {
+                collectChildOrgIdsForIncidentLogs(updatedOrg);
+              }
+              
+              // 子組織の障害ログを取得
+              const childIncidentLogs: IncidentLog[] = [];
+              for (const childOrgId of childOrgIdsForIncidentLogs) {
+                try {
+                  const childIncidentLogsData = await getIncidentLogs(childOrgId);
+                  childIncidentLogs.push(...childIncidentLogsData);
+                } catch (error) {
+                  devWarn(`⚠️ [loadOrganizationData] 子組織 ${childOrgId} の障害ログ取得に失敗:`, error);
+                }
+              }
+              
+              // すべての障害ログを設定
+              const allIncidentLogs = [...currentIncidentLogs, ...childIncidentLogs];
+              setIncidentLogs(allIncidentLogs);
+              
+              // 組織ごとにグループ化
+              const incidentLogsByOrgMap = new Map<string, { orgName: string; incidentLogs: IncidentLog[] }>();
+              
+              // 現在の組織の障害ログ
+              if (currentIncidentLogs.length > 0) {
+                const findOrgName = (org: OrgNodeData, orgId: string): string | null => {
+                  if (org.id === orgId) return org.name || org.title || orgId;
+                  if (org.children) {
+                    for (const child of org.children) {
+                      const found = findOrgName(child, orgId);
+                      if (found) return found;
+                    }
+                  }
+                  return null;
+                };
+                
+                const orgName = updatedOrg ? findOrgName(updatedOrg, validOrganizationId) : null;
+                incidentLogsByOrgMap.set(validOrganizationId, {
+                  orgName: orgName || validOrganizationId,
+                  incidentLogs: currentIncidentLogs,
+                });
+              }
+              
+              // 子組織の障害ログ
+              for (const childOrgId of childOrgIdsForIncidentLogs) {
+                const childIncidentLogsForOrg = childIncidentLogs.filter(l => l.organizationId === childOrgId);
+                if (childIncidentLogsForOrg.length > 0) {
+                  const findOrgName = (org: OrgNodeData, orgId: string): string | null => {
+                    if (org.id === orgId) return org.name || org.title || orgId;
+                    if (org.children) {
+                      for (const child of org.children) {
+                        const found = findOrgName(child, orgId);
+                        if (found) return found;
+                      }
+                    }
+                    return null;
+                  };
+                  
+                  const orgName = updatedOrg ? findOrgName(updatedOrg, childOrgId) : null;
+                  incidentLogsByOrgMap.set(childOrgId, {
+                    orgName: orgName || childOrgId,
+                    incidentLogs: childIncidentLogsForOrg,
+                  });
+                }
+              }
+              
+              setIncidentLogsByOrg(incidentLogsByOrgMap);
+              
+              devLog('📋 [loadOrganizationData] 組織ごとの障害ログ:', {
+                currentOrg: validOrganizationId,
+                currentCount: currentIncidentLogs.length,
+                childOrgsCount: childOrgIdsForIncidentLogs.length,
+                childCount: childIncidentLogs.length,
+                totalCount: allIncidentLogs.length,
+                byOrgCount: incidentLogsByOrgMap.size,
+              });
+            } catch (incidentLogError: any) {
+              devWarn('障害ログの取得に失敗しました:', incidentLogError);
+            }
+            
+            try {
               const currentRegulations = await getRegulations(validOrganizationId);
               
               // 子組織のIDを収集（注力施策と同じロジック）
@@ -846,6 +946,69 @@ export function useOrganizationData(organizationId: string | null): UseOrganizat
       totalMeetingNotes: meetingNotes.length,
     });
   }, [meetingNotes, organization]);
+  
+  // incidentLogsが変更されたときにincidentLogsByOrgを再計算
+  useEffect(() => {
+    if (!organization || (incidentLogs.length === 0 && incidentLogsByOrg.size === 0)) {
+      return;
+    }
+    
+    devLog('🔄 [useEffect] incidentLogsが変更されたため、incidentLogsByOrgを再計算します:', {
+      incidentLogsCount: incidentLogs.length,
+      currentByOrgCount: incidentLogsByOrg.size,
+    });
+    
+    const incidentLogsByOrgMap = new Map<string, { orgName: string; incidentLogs: IncidentLog[] }>();
+    
+    // 現在の組織とその子組織のIDを収集
+    const allOrgIds: string[] = [];
+    const collectOrgIds = (org: OrgNodeData) => {
+      if (org.id) {
+        allOrgIds.push(org.id);
+      }
+      if (org.children) {
+        for (const child of org.children) {
+          collectOrgIds(child);
+        }
+      }
+    };
+    
+    if (organization) {
+      collectOrgIds(organization);
+    }
+    
+    // 各組織の障害ログをグループ化
+    for (const orgId of allOrgIds) {
+      const orgIncidentLogs = incidentLogs.filter(l => l.organizationId === orgId);
+      if (orgIncidentLogs.length > 0) {
+        const findOrgName = (org: OrgNodeData, targetId: string): string | null => {
+          if (org.id === targetId) {
+            return org.name || org.title || targetId;
+          }
+          if (org.children) {
+            for (const child of org.children) {
+              const found = findOrgName(child, targetId);
+              if (found) return found;
+            }
+          }
+          return null;
+        };
+        
+        const orgName = organization ? findOrgName(organization, orgId) : null;
+        incidentLogsByOrgMap.set(orgId, {
+          orgName: orgName || orgId,
+          incidentLogs: orgIncidentLogs,
+        });
+      }
+    }
+    
+    setIncidentLogsByOrg(incidentLogsByOrgMap);
+    
+    devLog('✅ [useEffect] incidentLogsByOrgを更新しました:', {
+      byOrgCount: incidentLogsByOrgMap.size,
+      totalIncidentLogs: incidentLogs.length,
+    });
+  }, [incidentLogs, organization]);
 
   // startupsが変更されたときにstartupsByOrgを再計算
   useEffect(() => {
@@ -919,7 +1082,9 @@ export function useOrganizationData(organizationId: string | null): UseOrganizat
     meetingNotes,
     setMeetingNotes,
     meetingNotesByOrg,
-    regulations,
+    incidentLogs,
+    setIncidentLogs,
+    incidentLogsByOrg,
     regulations,
     setRegulations,
     regulationsByOrg,
